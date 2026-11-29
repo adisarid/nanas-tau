@@ -21,6 +21,8 @@ f1 <- function(x, d = 1) format(round(x, d), big.mark = ",", nsmall = d)
   - סיכוי ([odds]{.en}), [logit]{.en} והמודל הלוגיסטי
   - יחס סיכויים ([odds ratio]{.en}) ופירוש המקדמים
   - אמידה בנראות מקסימלית, הפלט של `glm()` ומבחן [deviance]{.en}
+- **תרגיל מסכם בסגנון מבחן:** ביטול מנויים, עם כמה משתנים מסבירים
+- **סיווג** (אם יישאר זמן): מטריצת בלבול, רגישות וסגוליות, [precision–recall]{.en} ועקומת [ROC]{.en}
 - **רגרסיה לוגיסטית, חלק ב:** כמה משתנים מסבירים, מבחן חלקי וסיווג
 
 # רגרסיה לוגיסטית ([Logistic regression]{.en})
@@ -32,7 +34,7 @@ f1 <- function(x, d = 1) format(round(x, d), big.mark = ",", nsmall = d)
 **השאלה העסקית:** האם כמות ההאזנה בשבוע הניסיון מנבאת הרשמה? אם כן, אפשר לזהות מוקדם משתמשים "בסיכון", ולשלוח להם תזכורת או המלצה.
 
 - **התגובה:** $Y_i = 1$ אם המשתמש נרשם, $Y_i = 0$ אם לא. **משתנה בינארי**
-- **המשתנה המסביר:** $x_i$ = שעות האזנה בשבוע הניסיון
+- **המשתנה המסביר:** $x_i$, שעות האזנה בשבוע הניסיון
 - **המטרה:** לאמוד את $p(x) = P(Y = 1 \mid x)$, הסיכוי להירשם כפונקציה של שעות ההאזנה
 
 ```{r}
@@ -167,7 +169,7 @@ c(b0 = b0, b1 = b1, p_12 = plogis(b0 + 12 * b1), x_90 = (qlogis(0.9) - b0) / b1)
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-`qlogis()` היא פונקציית ה-[logit]{.en}, ו-`plogis()` היא הפונקציה הלוגיסטית (ההפוכה לה). שימו לב שהחציון, $x_{50} = 2.079 / 0.347 = 6$, נמצא בדיוק באמצע בין 2 ל-10. זה לא מקרי: 20% ו-80% סימטריים סביב 50%.
+`qlogis()` היא פונקציית ה-[logit]{.en}, ו-`plogis()` היא הפונקציה הלוגיסטית (ההפוכה לה). שימו לב שנקודת ה-50%, $x_{50} = 2.079 / 0.347 = 6$, נמצא בדיוק באמצע בין 2 ל-10. זה לא מקרי: 20% ו-80% סימטריים סביב 50%.
 :::
 
 ## פירוש המקדם: יחס סיכויים ([Odds ratio]{.en}) {.smaller}
@@ -206,7 +208,7 @@ coef(fit_b)
 exp(coef(fit_b))
 ```
 
-- $e^{\hat\beta_0}$ = ה-odds בקבוצת הבסיס (אנושי). $e^{\hat\beta_1}$ = **יחס הסיכויים**, בדיוק החישוב הידני
+- $e^{\hat\beta_0}$ הוא ה-odds בקבוצת הבסיס (אנושי). $e^{\hat\beta_1}$ הוא **יחס הסיכויים**, בדיוק החישוב הידני
 - מי שהתחיל בקול סינתטי: ה-odds שלו להירשם **כחצי**. זה מתיישב עם התרגיל המסכם בהרצאה הקודמת
 
 ## אמידה: נראות מקסימלית {.smaller}
@@ -226,29 +228,41 @@ $$
 
 **צעד 1: מציבים את $p_i$ ב-$\ell$.** משתמשים ב-$\ln\frac{p_i}{1 - p_i} = \beta_0 + \beta_1 x_i$ וב-$1 - p_i = \frac{1}{1 + e^{\beta_0 + \beta_1 x_i}}$:
 
+::: {.fragment}
 $$
 \ell = \sum_i\left[y_i \ln\frac{p_i}{1 - p_i} + \ln(1 - p_i)\right]
 = \sum_i\left[y_i(\beta_0 + \beta_1 x_i) - \ln\left(1 + e^{\beta_0 + \beta_1 x_i}\right)\right]
 $$
+:::
 
+::: {.fragment}
 **צעד 2: גוזרים.** הנגזרת של $\ln(1 + e^{\beta_0 + \beta_1 x_i})$ לפי $\beta_0$ היא $\frac{e^{\beta_0 + \beta_1 x_i}}{1 + e^{\beta_0 + \beta_1 x_i}} = p_i$, ולפי $\beta_1$ היא $x_i p_i$:
+:::
 
+::: {.fragment}
 $$
 \frac{\partial \ell}{\partial \beta_0} = \sum_i \left[y_i - \frac{e^{\beta_0 + \beta_1 x_i}}{1 + e^{\beta_0 + \beta_1 x_i}}\right] = \sum_i (y_i - p_i)
 \qquad
 \frac{\partial \ell}{\partial \beta_1} = \sum_i x_i\left[y_i - \frac{e^{\beta_0 + \beta_1 x_i}}{1 + e^{\beta_0 + \beta_1 x_i}}\right] = \sum_i x_i (y_i - p_i)
 $$
+:::
 
+::: {.fragment}
 **צעד 3: משווים לאפס.** שתי משוואות בשני נעלמים:
+:::
 
+::: {.fragment}
 $$
 \sum_i y_i = \sum_i \frac{1}{1 + e^{-(\beta_0 + \beta_1 x_i)}}
 \qquad\qquad
 \sum_i x_i y_i = \sum_i \frac{x_i}{1 + e^{-(\beta_0 + \beta_1 x_i)}}
 $$
+:::
 
+::: {.incremental}
 - **אין פתרון סגור:** המקדמים נמצאים בתוך מעריך, בתוך שבר, בתוך סכום. אי אפשר לבודד אותם כמו בריבועים פחותים. פותרים בשיטה איטרטיבית, [Newton–Raphson]{.en}. ב-R זה `Number of Fisher Scoring iterations` בפלט
 - **פירוש המשוואה הראשונה:** סכום ההסתברויות החזויות שווה למספר המצטרפים בפועל. בנתונים שלנו הסכום הוא `r f1(sum(fitted(glm(converted ~ hours, family = binomial, data = trial))), 1)`, ובפועל הצטרפו `r sum(trial$converted)` משתמשים (בודקים ב-R עם `sum(fitted(fit_h))`)
+:::
 
 ::: {.content-hidden when-format="revealjs"}
 **שיטת ניוטון–רפסון.** מתחילים מניחוש (למשל $\boldsymbol\beta = \mathbf 0$), ובכל צעד מעדכנים:
@@ -291,7 +305,13 @@ d0 <- fit_h$null.deviance; d1 <- fit_h$deviance; G <- d0 - d1
 
 - **`hours`**, $\hat\beta_1 = `r f1(bh[2], 3)`$: כל שעה מעלה את ה-[logit]{.en} ב-`r f1(bh[2], 3)`. יחס הסיכויים: $e^{`r f1(bh[2], 3)`} = `r f1(exp(bh[2]), 2)`$, כל שעה מגדילה את ה-odds ב-`r round(100 * (exp(bh[2]) - 1))`%
 - **`z value`** = `Estimate / Std. Error`: מבחן [Wald]{.en}. תחת $H_0: \beta_1 = 0$, $z \sim N(0, 1)$ בקירוב. כאן $z = `r f1(bh[2] / seh[2], 2)`$
-- **החציון:** $x_{50} = `r f1(-bh[1], 3)` / `r f1(bh[2], 3)` = `r f1(-bh[1] / bh[2], 1)`$ שעות. מתחת לזה, רוב המשתמשים לא נרשמים
+- **נקודת ה-50%:** כמה שעות צריך להאזין כדי שהסיכוי להירשם יהיה בדיוק חצי? כש-$p = 0.5$, ה-odds שווים 1 וה-[logit]{.en} שווה 0:
+
+$$
+`r f1(bh[1], 3)` + `r f1(bh[2], 3)` \cdot x = 0 \quad\Rightarrow\quad x_{50} = \frac{`r f1(-bh[1], 3)`}{`r f1(bh[2], 3)`} = `r f1(-bh[1] / bh[2], 1)` \text{ hours}
+$$
+
+- **הפירוש:** מי שהאזין פחות מ-`r f1(-bh[1] / bh[2], 1)` שעות, סביר יותר שלא יירשם. מי שהאזין יותר, סביר יותר שיירשם
 - **רווח סמך ל-OR:** קודם ל-$\beta_1$, ואז $e^{(\cdot)}$ על שני הקצוות:
 
 $$
@@ -299,6 +319,10 @@ e^{`r f1(bh[2], 4)` \pm 1.96 \cdot `r f1(seh[2], 4)`} = [`r f1(exp(bh[2] - 1.96 
 $$
 
 - **`Null deviance`, `Residual deviance`, `AIC`**: על אלה בשקף הבא
+
+::: {.content-hidden when-format="revealjs"}
+**למה $x_{50}$ נקרא לפעמים "החציון"?** העקומה הלוגיסטית עולה מ-0 ל-1, בדיוק כמו פונקציית התפלגות מצטברת. אפשר לחשוב שלכל משתמש יש "סף" אישי של שעות האזנה, שמעליו הוא נרשם. $p(x)$ הוא אחוז המשתמשים שהסף שלהם נמוך מ-$x$, ו-$x_{50}$ הוא הנקודה שבה חצי מהמשתמשים כבר עברו את הסף שלהם: החציון של התפלגות הספים. זה **לא** החציון של שעות ההאזנה בנתונים. בניסויי מינון אותו רעיון נקרא [ED50]{.en}: המינון שבו חצי מהנבדקים מגיבים.
+:::
 
 ## [Deviance]{.en} ומבחן למובהקות המודל {.smaller}
 
@@ -317,18 +341,29 @@ $$
 
 - $k = 1$ (מספר המשתנים המסבירים). $\chi^2_{0.95;\,1} = 3.84$, ו-$G = `r f1(G, 1)`$ גדול בהרבה: **המודל מובהק**
 - זה המקביל של מבחן F לכל המודל ברגרסיה לינארית
-- **`AIC`** $= D_1 + 2(k + 1) = `r f1(d1, 2)` + 4 = `r f1(AIC(fit_h), 1)`$: להשוואה בין מודלים. נמוך יותר = טוב יותר
+- **`AIC`**, להשוואה בין מודלים. נמוך יותר עדיף: $\text{AIC} = D_1 + 2(k + 1) = `r f1(d1, 2)` + 4 = `r f1(AIC(fit_h), 1)`$
 
 ## אותו מבחן ב-R {.smaller}
 
-```{r}
-#| label: trial-lrt
-anova(fit_h, test = "Chisq")
-c(G = fit_h$null.deviance - fit_h$deviance, chi2_crit = qchisq(0.95, df = 1))
+את שני ה-[deviance]{.en} קוראים מהשורות התחתונות של `summary(fit_h)`:
+
+```
+    Null deviance: `r f1(d0, 2)`  on `r fit_h$df.null`  degrees of freedom
+Residual deviance: `r f1(d1, 2)`  on `r fit_h$df.residual`  degrees of freedom
 ```
 
-- שורת `hours`: העמודה `Deviance` היא $G$, הירידה ב-[deviance]{.en} כשמוסיפים את המשתנה. `Resid. Dev` הוא $D$ אחרי ההוספה
-- כמו `anova()` של מודל לינארי, גם כאן המשתנים נכנסים **לפי הסדר** בנוסחה. עם כמה משתנים, כל שורה בודקת את התרומה של המשתנה **בנוסחה אחרי הקודמים**. נשתמש בזה בחלק ב למבחן חלקי
+```{r}
+#| label: trial-lrt
+s_h <- summary(fit_h)
+G_h  <- s_h$null.deviance - s_h$deviance
+df_h <- s_h$df.null - s_h$df.residual
+c(G = G_h, df = df_h, chi2_crit = qchisq(0.95, df_h), p_value = pchisq(G_h, df_h, lower.tail = FALSE))
+```
+
+- **דרגות החופש של המבחן** = ההפרש בין דרגות החופש של שתי השורות: $`r fit_h$df.null` - `r fit_h$df.residual` = 1$, מספר המשתנים המסבירים
+- **`summary()` לא מדפיס את ה-[p-value]{.en} של המבחן הזה.** מחשבים אותו בעצמנו עם `pchisq(G, df, lower.tail = FALSE)`
+- **עם משתנה אחד** מבחן [deviance]{.en} ומבחן [Wald]{.en} בודקים את אותה השערה ($\beta_1 = 0$). בדרך כלל הם מסכימים, אבל המספרים לא זהים: $G = `r f1(G, 1)`$ מול $z^2 = `r f1((bh[2] / seh[2])^2, 1)`$
+- **מבחן חלקי:** מתאימים שני מודלים, עם המשתנה ובלעדיו, ומשווים את ה-`Residual deviance` שלהם. נראה את זה בתרגיל המסכם
 
 ## חיזוי: מי בסיכון? {.smaller}
 
@@ -341,12 +376,362 @@ predict(fit_h, newdata = tibble(hours = c(2, 5, 8, 12)), type = "response") |> r
 - **ביד, למשתמש שהאזין 5 שעות:** $\text{logit} = `r f1(bh[1], 3)` + `r f1(bh[2], 3)` \cdot 5 = `r f1(bh[1] + 5 * bh[2], 3)`$, ולכן $p = \frac{1}{1 + e^{`r f1(-(bh[1] + 5 * bh[2]), 3)`}} = `r f1(plogis(bh[1] + 5 * bh[2]), 3)`$
 - **ההחלטה העסקית:** משתמש שהאזין עד 5 שעות נרשם בסיכוי של פחות מ-30%. הוא מועמד לתזכורת או להמלצה אישית. אבל זהירות: גם כאן אלה **נתוני תצפית**. משתמש שמאזין הרבה כנראה אוהב ספרי שמע מלכתחילה. כדי לדעת אם תזכורת **גורמת** להרשמה, צריך ניסוי
 
-## בחלק ב {.smaller}
+# תרגיל מסכם
 
-- **כמה משתנים מסבירים:** שעות האזנה **וגם** סוג הספר הראשון. פירוש של OR "כשהשאר קבוע"
-- **מבחן [deviance]{.en} חלקי:** האם משתנה אחד תורם, בנוכחות האחרים. המקביל של מבחן F חלקי
-- **סיווג:** מהסתברות להחלטה. סף, מטריצת בלבול ([confusion matrix]{.en}), רגישות וסגוליות
-- **מה יכול להשתבש:** הפרדה מלאה ([separation]{.en}), אירועים נדירים, ובלבול בין odds להסתברות
+## תרגיל: מי יבטל את המנוי? {.smaller}
+
+```{r}
+#| label: churn-data
+#| include: false
+set.seed(1130)
+churn <- tibble(hours = round(rgamma(500, shape = 2.5, scale = 4), 1),
+                plan  = factor(sample(c("basic", "premium", "family"), 500, replace = TRUE,
+                                      prob = c(0.5, 0.3, 0.2)),
+                               levels = c("basic", "premium", "family")),
+                promo = factor(ifelse(rbinom(500, 1, 0.35) == 1, "yes", "no"), levels = c("no", "yes"))) |>
+  mutate(cancelled = rbinom(n(), 1, plogis(0.6 - 0.15 * hours - 0.6 * (plan == "premium") -
+                                             1.0 * (plan == "family") + 0.6 * (promo == "yes"))))
+fit_c   <- glm(cancelled ~ hours + plan + promo, family = binomial, data = churn)
+fit_c0  <- glm(cancelled ~ hours + promo, family = binomial, data = churn)
+bc  <- coef(fit_c); sec <- sqrt(diag(vcov(fit_c)))
+Dc0 <- fit_c$null.deviance; Dc1 <- fit_c$deviance; Dred <- fit_c0$deviance
+```
+
+ליסנה רוצה לדעת **מי מבטל את המנוי בתום החודש הראשון בתשלום**, כדי לכוון הצעות שימור. נדגמו `r nrow(churn)` מנויים חדשים, מתוכם `r sum(churn$cancelled)` (`r round(100 * mean(churn$cancelled))`%) ביטלו.
+
+| משתנה | תיאור |
+|---|---|
+| `cancelled` | 1 אם המנוי ביטל בתום החודש הראשון, 0 אחרת |
+| `hours` | שעות האזנה בחודש הראשון |
+| `plan` | סוג המנוי: `basic` (בסיסי), `premium` (פרימיום), `family` (משפחתי) |
+| `promo` | `yes` אם המנוי נרשם דרך קופון הנחה, `no` אחרת |
+
+האנליסט הריץ את המודל `glm(cancelled ~ hours + plan + promo, family = binomial, data = churn)`. הפלט בשקף הבא. **בחלק מהתאים יש `???`**.
+
+::: {.content-hidden when-format="revealjs"}
+הנתונים מדומים. הקוד שמייצר אותם:
+
+```{r}
+#| label: churn-data-show
+#| eval: false
+set.seed(1130)
+churn <- tibble(hours = round(rgamma(500, shape = 2.5, scale = 4), 1),
+                plan  = factor(sample(c("basic", "premium", "family"), 500, replace = TRUE,
+                                      prob = c(0.5, 0.3, 0.2)),
+                               levels = c("basic", "premium", "family")),
+                promo = factor(ifelse(rbinom(500, 1, 0.35) == 1, "yes", "no"), levels = c("no", "yes"))) |>
+  mutate(cancelled = rbinom(n(), 1, plogis(0.6 - 0.15 * hours - 0.6 * (plan == "premium") -
+                                             1.0 * (plan == "family") + 0.6 * (promo == "yes"))))
+fit_c <- glm(cancelled ~ hours + plan + promo, family = binomial, data = churn)
+```
+:::
+
+## הפלט {.smaller}
+
+```{r}
+#| label: churn-summary-blank
+#| echo: false
+out <- capture.output(summary(fit_c))
+i <- grep("^promoyes", out)
+out[i] <- sub("^(promoyes\\s+\\S+\\s+\\S+).*$", "\\1     ???      ???", out[i])
+cat(out, sep = "\n")
+```
+
+בנוסף, האנליסט הריץ מודל **בלי** `plan` (רק `hours` ו-`promo`), וקיבל:
+
+```
+Residual deviance: `r f1(Dred, 2)`  on `r fit_c0$df.residual`  degrees of freedom
+```
+
+## השאלות {.smaller}
+
+א. רשמו את המודל המשוער. מהי קטגוריית הבסיס של `plan`? מה הסיכוי לביטול של מנוי בסיסי, בלי קופון, שלא האזין בכלל?
+
+ב. פרשו את המקדם של `hours` ואת המקדם של `planfamily` במונחי יחס סיכויים.
+
+ג. השלימו את ה-`z value` ואת ה-[p-value]{.en} של `promoyes`. האם לקופון יש קשר מובהק לביטול, ברמת מובהקות 5%?
+
+ד. חשבו רווח סמך של 95% ליחס הסיכויים בין מנוי משפחתי למנוי בסיסי.
+
+ה. מה ההסתברות שמנוי פרימיום שנרשם עם קופון והאזין 8 שעות יבטל?
+
+ו. מה יחס הסיכויים לביטול בין מנוי **משפחתי** למנוי **פרימיום**, עם אותן שעות ואותו קופון?
+
+ז. האם המודל כולו מובהק? רשמו את ההשערות, את סטטיסטי המבחן ואת ההחלטה.
+
+ח. האם סוג המנוי תורם להסבר הביטול, **בנוכחות** שעות ההאזנה והקופון?
+
+ט. מנהלת השיווק מסיקה מסעיף ג: "הקופונים גורמים לביטולים. נפסיק לחלק אותם". מה הבעיה במסקנה?
+
+## פתרון: א–ג {.smaller}
+
+**א.** $\text{logit}(\hat p) = `r f1(bc[1], 3)` `r f1(bc[2], 3)` \cdot hours `r f1(bc[3], 3)` \cdot premium `r f1(bc[4], 3)` \cdot family + `r f1(bc[5], 3)` \cdot promo$
+
+- קטגוריית הבסיס היא `basic`: אין לה שורה בפלט. ב-R הבסיס הוא הרמה הראשונה של ה-[factor]{.en}
+- מנוי בסיסי, בלי קופון, 0 שעות: כל המשתנים מתאפסים ונשאר $\hat\beta_0$, כלומר $\hat p = \frac{1}{1 + e^{`r f1(-bc[1], 3)`}} = `r f1(plogis(bc[1]), 3)`$
+
+**ב.** `hours`: $e^{`r f1(bc[2], 3)`} = `r f1(exp(bc[2]), 3)`$. כל שעת האזנה נוספת מקטינה את ה-odds לביטול ב-`r round(100 * (1 - exp(bc[2])))`%, **כשסוג המנוי והקופון קבועים**
+
+- `planfamily`: $e^{`r f1(bc[4], 3)`} = `r f1(exp(bc[4]), 3)`$. ה-odds לביטול של מנוי משפחתי הם `r f1(exp(bc[4]), 2)` מאלה של מנוי בסיסי (כשליש), עם אותן שעות ואותו קופון
+
+**ג.** $z = \dfrac{`r f1(bc[5], 4)`}{`r f1(sec[5], 4)`} = `r f1(bc[5] / sec[5], 3)`$, ולכן $p = 2\,P(Z > `r f1(bc[5] / sec[5], 2)`) = `r f1(2 * pnorm(-abs(bc[5] / sec[5])), 3)`$
+
+- $|z| > 1.96$: **דוחים את $H_0: \beta_{promo} = 0$**. מי שנרשם עם קופון מבטל יותר. $OR = e^{`r f1(bc[5], 3)`} = `r f1(exp(bc[5]), 2)`$
+
+## פתרון: ד–ו {.smaller}
+
+**ד.** קודם רווח סמך ל-$\beta_{family}$, ואז $e^{(\cdot)}$ על שני הקצוות:
+
+$$
+`r f1(bc[4], 4)` \pm 1.96 \cdot `r f1(sec[4], 4)` = [`r f1(bc[4] - 1.96 * sec[4], 3)`,\ `r f1(bc[4] + 1.96 * sec[4], 3)`]
+\;\Rightarrow\;
+OR \in [`r f1(exp(bc[4] - 1.96 * sec[4]), 2)`,\ `r f1(exp(bc[4] + 1.96 * sec[4]), 2)`]
+$$
+
+הרווח לא כולל את 1, בהתאם ל-[p-value]{.en} הקטן בפלט.
+
+**ה.** מציבים $hours = 8$, $premium = 1$, $family = 0$, $promo = 1$:
+
+$$
+\text{logit} = `r f1(bc[1], 4)` `r f1(bc[2], 4)` \cdot 8 `r f1(bc[3], 4)` + `r f1(bc[5], 4)` = `r f1(bc[1] + 8 * bc[2] + bc[3] + bc[5], 3)`
+\;\Rightarrow\;
+\hat p = \frac{1}{1 + e^{`r f1(-(bc[1] + 8 * bc[2] + bc[3] + bc[5]), 3)`}} = `r f1(plogis(bc[1] + 8 * bc[2] + bc[3] + bc[5]), 3)`
+$$
+
+**ו.** בשני הפרופילים $hours$ ו-$promo$ זהים, ולכן הם מתבטלים בהפרש ה-[logit]{.en}:
+
+$$
+OR_{family:premium} = e^{\hat\beta_{family} - \hat\beta_{premium}} = e^{`r f1(bc[4], 3)` - (`r f1(bc[3], 3)`)} = e^{`r f1(bc[4] - bc[3], 3)`} = `r f1(exp(bc[4] - bc[3]), 2)`
+$$
+
+```{r}
+#| label: churn-check
+predict(fit_c, tibble(hours = 8, plan = "premium", promo = "yes"), type = "response")
+exp(confint.default(fit_c)["planfamily", ])
+```
+
+::: {.content-hidden when-format="revealjs"}
+`confint.default()` מחשב את רווח הסמך של [Wald]{.en}, $\hat\beta \pm 1.96 \cdot SE$, כמו בחישוב הידני. `confint()` בלי `.default` מחשב רווח סמך מבוסס נראות ([profile likelihood]{.en}). הוא מדויק יותר, אבל לא יוצא בדיוק אותו דבר כמו החישוב הידני.
+
+לשאלה ו אין שורה בפלט, כי `premium` הוא לא הבסיס. אפשר לקבל אותה ישירות אם משנים את קטגוריית הבסיס: `relevel(churn$plan, ref = "premium")`. אבל [p-value]{.en} להשוואה הזו אי אפשר לחשב מהפלט בלבד: צריך את הקווריאנס בין שני המקדמים, שלא מודפס ב-`summary()`.
+:::
+
+## פתרון: ז–ח {.smaller}
+
+**ז.** $H_0: \beta_{hours} = \beta_{premium} = \beta_{family} = \beta_{promo} = 0$ מול $H_1$: לפחות אחד שונה מ-0.
+
+$$
+G = D_0 - D_1 = `r f1(Dc0, 2)` - `r f1(Dc1, 2)` = `r f1(Dc0 - Dc1, 2)`, \qquad df = `r fit_c$df.null` - `r fit_c$df.residual` = 4, \qquad \chi^2_{0.95;\,4} = 9.49
+$$
+
+$G > 9.49$: **המודל מובהק**. שימו לב ש-`plan` תופס **שתי** דרגות חופש: יש לו שני מקדמים.
+
+**ח.** מבחן [deviance]{.en} **חלקי**: משווים את המודל המלא למודל המצומצם, בלי `plan`. $H_0: \beta_{premium} = \beta_{family} = 0$:
+
+$$
+G = D_{\text{reduced}} - D_{\text{full}} = `r f1(Dred, 2)` - `r f1(Dc1, 2)` = `r f1(Dred - Dc1, 2)`, \qquad df = `r fit_c0$df.residual` - `r fit_c$df.residual` = 2, \qquad \chi^2_{0.95;\,2} = 5.99
+$$
+
+$G > 5.99$: **סוג המנוי תורם** גם אחרי שעות ההאזנה והקופון. זה המקביל של מבחן F חלקי ברגרסיה לינארית.
+
+```{r}
+#| label: churn-lrt
+G_all <- summary(fit_c)$null.deviance - summary(fit_c)$deviance
+G_plan <- summary(fit_c0)$deviance - summary(fit_c)$deviance
+c(p_model = pchisq(G_all, df = 4, lower.tail = FALSE), p_plan = pchisq(G_plan, df = 2, lower.tail = FALSE))
+```
+
+::: {.content-hidden when-format="revealjs"}
+למה לא להסתפק בשני מבחני ה-[Wald]{.en} של `planpremium` ושל `planfamily`? כי כל אחד מהם בודק השוואה אחת לבסיס. השאלה "האם סוג המנוי משנה" היא השערה על שני המקדמים יחד, ולכן צריך מבחן אחד עם שתי דרגות חופש. זה אותו היגיון כמו ב-ANOVA: לא מחליפים את מבחן F בסדרה של מבחני t.
+:::
+
+## פתרון: ט, והתמונה המלאה {.smaller}
+
+```{r}
+#| label: churn-plot
+#| echo: false
+#| fig-height: 3.2
+grid_c <- expand_grid(hours = seq(0, 30, by = 0.2), plan = levels(churn$plan), promo = c("no", "yes")) |>
+  mutate(plan = factor(plan, levels = levels(churn$plan)))
+grid_c$p <- predict(fit_c, grid_c, type = "response")
+ggplot(grid_c, aes(hours, p, colour = plan, linetype = promo)) +
+  geom_line(linewidth = 1.1) +
+  scale_colour_manual(values = unname(nanas_pal[c("accent", "primary", "green")])) +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(title = "הסיכוי לבטל יורד עם שעות ההאזנה, בכל סוג מנוי",
+       subtitle = "קו מלא: בלי קופון. קו מקווקו: עם קופון",
+       x = "Listening hours in the first month", y = "P(cancel)", colour = "plan", linetype = "promo")
+```
+
+**ט.** אלה **נתוני תצפית**: הקופון לא חולק באקראי. מי שנרשם דרך קופון הוא כנראה צייד מבצעים, שמראש פחות מחויב לשירות. ייתכן שבלי הקופון הוא לא היה נרשם בכלל. ה-OR מתאר **קשר**, לא סיבה. כדי לדעת אם הקופון **גורם** לביטולים, צריך ניסוי: לחלק קופונים באקראי ולהשוות.
+
+# סיווג ([Classification]{.en})
+
+## מהסתברות להחלטה {.smaller}
+
+המודל נותן **הסתברות** לביטול. צוות השימור צריך **החלטה**: למי לשלוח הצעת שימור? כלל פשוט: בוחרים **סף** ([threshold]{.en}) $t$, ומסווגים "יבטל" כל מנוי עם $\hat p_i \ge t$.
+
+```{r}
+#| label: churn-confusion
+churn$p_hat <- fitted(fit_c)                        # predicted probability per subscriber
+churn$pred  <- as.integer(churn$p_hat >= 0.5)       # threshold 0.5
+table(actual = churn$cancelled, predicted = churn$pred)
+```
+
+```{r}
+#| label: churn-confusion-hidden
+#| include: false
+cm <- table(actual = churn$cancelled, predicted = churn$pred)
+TP <- cm["1", "1"]; FN <- cm["1", "0"]; FP <- cm["0", "1"]; TN <- cm["0", "0"]
+```
+
+**מטריצת הבלבול** ([confusion matrix]{.en}): כל מנוי נופל באחד מארבעה תאים.
+
+| | חזוי: לא יבטל (0) | חזוי: יבטל (1) |
+|---|---|---|
+| **בפועל: לא ביטל (0)** | [TN]{.en} = `r TN`: שלילי אמיתי | [FP]{.en} = `r FP`: חיובי שגוי, הצעה מיותרת |
+| **בפועל: ביטל (1)** | [FN]{.en} = `r FN`: שלילי שגוי, **מנוי שאיבדנו** | [TP]{.en} = `r TP`: חיובי אמיתי |
+
+## מדדים ממטריצת הבלבול {.smaller}
+
+| מדד | נוסחה | השאלה שהוא עונה עליה | בסף 0.5 |
+|---|---|---|---|
+| **דיוק** ([accuracy]{.en}) | $\frac{TP + TN}{n}$ | כמה מהסיווגים נכונים? | $\frac{`r TP` + `r TN`}{`r nrow(churn)`} = `r f1((TP + TN) / nrow(churn), 3)`$ |
+| **רגישות** ([sensitivity, recall, TPR]{.en}) | $\frac{TP}{TP + FN}$ | כמה מהמבטלים תפסנו? | $\frac{`r TP`}{`r TP + FN`} = `r f1(TP / (TP + FN), 3)`$ |
+| **סגוליות** ([specificity, TNR]{.en}) | $\frac{TN}{TN + FP}$ | כמה מהנשארים זיהינו כנשארים? | $\frac{`r TN`}{`r TN + FP`} = `r f1(TN / (TN + FP), 3)`$ |
+| **דיוק חיובי** ([precision, PPV]{.en}) | $\frac{TP}{TP + FP}$ | מתוך מי שסימנו, כמה באמת ביטלו? | $\frac{`r TP`}{`r TP + FP`} = `r f1(TP / (TP + FP), 3)`$ |
+
+- **הדיוק מטעה כאן:** `r round(100 * mean(churn$cancelled))`% מהמנויים ביטלו. "מודל" שאומר תמיד "לא יבטל" מקבל דיוק של `r f1(1 - mean(churn$cancelled), 3)`, **יותר** מהמודל שלנו, ולא תופס אף מבטל
+- **בסף 0.5 תפסנו רק `r round(100 * TP / (TP + FN))`% מהמבטלים.** מעט מאוד מנויים מגיעים להסתברות חזויה של חצי
+- **שיעור החיוביים השגויים** ([false positive rate]{.en}): $\text{FPR} = \frac{FP}{FP + TN} = 1 - \text{specificity}$. נצטרך אותו לעקומת ROC
+
+## הזזת הסף {.smaller}
+
+```{r}
+#| label: churn-thresholds
+metrics_at <- function(t) {
+  pred <- churn$p_hat >= t; y <- churn$cancelled == 1
+  tibble(threshold = t, TP = sum(pred & y), FN = sum(!pred & y), FP = sum(pred & !y), TN = sum(!pred & !y)) |>
+    mutate(accuracy = (TP + TN) / nrow(churn), sensitivity = TP / (TP + FN),
+           specificity = TN / (TN + FP), precision = TP / (TP + FP))
+}
+map_dfr(c(0.2, 0.3, 0.4, 0.5), metrics_at) |> mutate(across(accuracy:precision, \(x) round(x, 3)))
+```
+
+- **הורדת הסף:** מסמנים יותר מנויים. הרגישות עולה, והסגוליות והדיוק החיובי יורדים. אין סף שמשפר את כולם
+- **הסף הוא החלטה עסקית, לא סטטיסטית.** אם הצעת שימור עולה 10 ₪ ומנוי שאבד עולה 300 ₪, חיובי שגוי זול בהרבה משלילי שגוי. כדאי סף נמוך, למשל 0.3
+- **0.5 הוא לא "הסף הנכון".** הוא מתאים רק כששתי הטעויות עולות אותו דבר
+
+## עקומת [ROC]{.en} {.smaller}
+
+```{r}
+#| label: churn-roc-data
+#| include: false
+pos <- churn$p_hat[churn$cancelled == 1]; neg <- churn$p_hat[churn$cancelled == 0]
+curves <- tibble(threshold = c(Inf, sort(unique(churn$p_hat), decreasing = TRUE))) |>
+  mutate(tpr = map_dbl(threshold, \(t) mean(pos >= t)),
+         fpr = map_dbl(threshold, \(t) mean(neg >= t)),
+         precision = map_dbl(threshold, \(t) mean(churn$cancelled[churn$p_hat >= t])))
+marks <- map_dfr(c(0.3, 0.5), metrics_at) |>
+  mutate(tpr = sensitivity, fpr = 1 - specificity, label = paste0("t = ", threshold))
+r_all <- rank(churn$p_hat); n1 <- length(pos); n0 <- length(neg)
+auc <- (sum(r_all[churn$cancelled == 1]) - n1 * (n1 + 1) / 2) / (n1 * n0)
+```
+
+```{r}
+#| label: churn-roc-plot
+#| echo: false
+#| fig-height: 3.4
+ggplot(curves, aes(fpr, tpr)) +
+  geom_abline(colour = nanas_pal[["grey"]], linetype = "dotted") +
+  geom_path(colour = nanas_pal[["primary"]], linewidth = 1.1) +
+  geom_point(data = marks, colour = nanas_pal[["accent"]], size = 3) +
+  geom_text(data = marks, aes(label = label), colour = nanas_pal[["accent"]], hjust = -0.2, vjust = 1.2) +
+  coord_equal() +
+  labs(title = "כל סף הוא נקודה אחת על העקומה",
+       subtitle = paste0("AUC = ", f1(auc, 3), ". הקו המקווקו: ניחוש אקראי"),
+       x = "False positive rate (1 - specificity)", y = "True positive rate (sensitivity)")
+```
+
+- **[ROC]{.en}:** הרגישות (ציר אנכי) מול שיעור החיוביים השגויים (ציר אופקי), **לכל הספים**. מתחילים ב-$(0, 0)$ (סף 1: אף אחד לא מסומן) ומגיעים ל-$(1, 1)$ (סף 0: כולם מסומנים)
+- **[AUC]{.en}** (השטח מתחת לעקומה): 0.5 = ניחוש אקראי, 1 = הפרדה מושלמת. כאן `r f1(auc, 2)`
+
+## מה [AUC]{.en} מודד? {.smaller}
+
+**[AUC]{.en} = ההסתברות שמבטל אקראי יקבל מהמודל הסתברות גבוהה יותר מנשאר אקראי.**
+
+זה בדיוק הסטטיסטי של [Mann–Whitney]{.en} מההרצאה הראשונה, מחולק במספר הזוגות:
+
+$$
+AUC = \frac{U}{n_1 n_0}, \qquad U = R_1 - \frac{n_1(n_1 + 1)}{2}
+$$
+
+כש-$R_1$ הוא סכום הדרגות של המבטלים בדירוג המשותף של כל ה-$\hat p_i$.
+
+```{r}
+#| label: churn-auc
+r_all <- rank(churn$p_hat)
+n1 <- sum(churn$cancelled == 1); n0 <- sum(churn$cancelled == 0)
+U <- sum(r_all[churn$cancelled == 1]) - n1 * (n1 + 1) / 2
+c(U = U, n1 = n1, n0 = n0, AUC = U / (n1 * n0))
+```
+
+- **[AUC]{.en} לא תלוי בסף.** הוא מודד כמה טוב המודל **מדרג** את המנויים. הוא לא אומר באיזה סף להשתמש
+- **[AUC]{.en} של `r f1(auc, 2)`:** בערך ב-`r round(100 * auc)`% מהזוגות (מבטל, נשאר), המבטל דורג גבוה יותר. מודל סביר, רחוק ממושלם
+
+## עקומת [Precision–Recall]{.en} {.smaller}
+
+```{r}
+#| label: churn-pr-plot
+#| echo: false
+#| fig-height: 3.4
+ggplot(filter(curves, is.finite(threshold)), aes(tpr, precision)) +
+  geom_hline(yintercept = mean(churn$cancelled), colour = nanas_pal[["grey"]], linetype = "dotted") +
+  geom_path(colour = nanas_pal[["green"]], linewidth = 1.1) +
+  geom_point(data = marks, aes(x = sensitivity, y = precision), colour = nanas_pal[["accent"]], size = 3) +
+  geom_text(data = marks, aes(x = sensitivity, y = precision, label = label),
+            colour = nanas_pal[["accent"]], hjust = -0.2, vjust = -0.6) +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(title = "ככל שתופסים יותר מבטלים, יותר מהמסומנים הם אזעקות שווא",
+       subtitle = "הקו המקווקו: שיעור המבטלים בנתונים, ה-precision של ניחוש אקראי",
+       x = "Recall (sensitivity)", y = "Precision")
+```
+
+- **הציר האופקי:** כמה מהמבטלים תפסנו. **הציר האנכי:** כמה מהמסומנים באמת ביטלו
+- **מתי להעדיף אותה על [ROC]{.en}:** כשהמקרים החיוביים **נדירים** (הונאות, תקלות, מחלות נדירות). [ROC]{.en} יכולה להיראות מצוין גם כשרוב הסימונים הם אזעקות שווא, כי ה-FPR מחולק במספר עצום של שליליים
+- **קו הבסיס** הוא שיעור החיוביים, לא 0.5. כאן `r f1(mean(churn$cancelled), 2)`
+
+## תרגיל: זיהוי הונאות {.smaller}
+
+מודל לוגיסטי לזיהוי עסקאות חשודות הופעל על 10,000 עסקאות, מתוכן 100 הונאות. בסף 0.2 התקבל:
+
+| | חזוי: תקינה | חזוי: הונאה |
+|---|---|---|
+| **בפועל: תקינה** | 9,405 | 495 |
+| **בפועל: הונאה** | 20 | 80 |
+
+1. חשבו דיוק, רגישות, סגוליות ו-[precision]{.en}
+2. מנהל הסיכונים אומר: "דיוק של 95%, מצוין". מה דעתכם?
+3. כל בדיקה ידנית של עסקה מסומנת עולה 20 ₪, וכל הונאה שלא נתפסה עולה 2,000 ₪. מה העלות הכוללת? מה העלות אם לא מסמנים אף עסקה?
+
+::: {.fragment}
+**פתרון.**
+
+1. דיוק: $\frac{80 + 9405}{10000} = 0.949$. רגישות: $\frac{80}{100} = 0.80$. סגוליות: $\frac{9405}{9900} = 0.95$. דיוק חיובי: $\frac{80}{575} = 0.139$
+2. "לא לסמן אף עסקה" נותן דיוק של **0.99**. הדיוק חסר משמעות כשהחיוביים נדירים. הבעיה האמיתית: רק 14% מהמסומנים הם הונאות, כלומר 6 מכל 7 בדיקות מיותרות
+3. עם המודל: $575 \cdot 20 + 20 \cdot 2000 = 51{,}500$ ₪. בלי סימון: $100 \cdot 2000 = 200{,}000$ ₪. **המודל משתלם**, למרות ה-[precision]{.en} הנמוך
+:::
+
+## מה יכול להשתבש בסיווג {.smaller}
+
+- **הערכה על נתוני האימון:** כל המדדים כאן חושבו על אותם נתונים שעליהם אמדנו את המודל. זו הערכה **אופטימית**. בפועל מחלקים לנתוני אימון ובדיקה ([train/test split]{.en}), ומדווחים את המדדים על נתוני הבדיקה
+- **דיוק עם קבוצות לא מאוזנות:** כשהחיוביים נדירים, דיוק גבוה לא אומר כלום. מדווחים רגישות ו-[precision]{.en}, או את שתי העקומות
+- **סף 0.5 כברירת מחדל:** הסף צריך לשקף את העלויות של שתי הטעויות ואת התקציב (כמה הצעות שימור אפשר לשלוח)
+- **[AUC]{.en} גבוה ≠ הסתברויות נכונות:** [AUC]{.en} בודק רק את **הסדר**. אם מתכננים תקציב לפי ההסתברויות עצמן, צריך לבדוק גם שהן מכוילות ([calibration]{.en}): בין המנויים עם $\hat p \approx 0.3$, האם באמת כ-30% ביטלו?
+
+::: {.content-hidden when-format="revealjs"}
+**חבילות ב-R.** כאן חישבנו הכול ידנית, כדי לראות מה כל מדד סופר. בעבודה אמיתית נוח להשתמש ב-`yardstick` (חלק מ-`tidymodels`) או ב-`pROC`, שמחשבות את העקומות, את [AUC]{.en} ורווח סמך ל-[AUC]{.en}.
+:::
 
 # סיכום
 
@@ -356,5 +741,8 @@ predict(fit_h, newdata = tibble(hours = c(2, 5, 8, 12)), type = "response") |> r
 |---|---|---|
 | תגובה בינארית | $\text{logit}(p) = \beta_0 + \beta_1 x$, $OR = e^{\beta_1}$ | `glm(y ~ x, family = binomial)` |
 | מה המשמעות של המקדם? | $e^{\beta_1}$ מכפיל את ה-odds, לא את ההסתברות | `exp(coef(fit))` |
-| האם המודל הלוגיסטי מובהק? | $G = D_0 - D_1 \sim \chi^2_k$ | `anova(fit, test = "Chisq")` |
+| האם המודל הלוגיסטי מובהק? | $G = D_0 - D_1 \sim \chi^2_k$ | `summary(fit)`, ואז `pchisq(G, k, lower.tail = FALSE)` |
+| האם משתנה תורם בנוכחות האחרים? | $G = D_{\text{reduced}} - D_{\text{full}} \sim \chi^2_{\Delta df}$ | `Residual deviance` של שני המודלים |
 | מה ההסתברות למשתמש חדש? | $p = 1 / (1 + e^{-(\hat\beta_0 + \hat\beta_1 x)})$ | `predict(fit, type = "response")` |
+| איך מהסתברות להחלטה? | סף $t$, מטריצת בלבול, רגישות, סגוליות, [precision]{.en} | `table(actual, p_hat >= t)` |
+| כמה טוב המודל מדרג? | [ROC]{.en}, $AUC = U / (n_1 n_0)$ | `rank()` על ההסתברויות החזויות |
