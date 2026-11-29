@@ -6066,21 +6066,21 @@
     "href": "lectures/08-logistic-regression.html",
     "title": "8. רגרסיה לוגיסטית",
     "section": "",
-    "text": "רגרסיה לוגיסטית (logistic regression), חלק א: כשהתגובה היא כן או לא\n\nסיכוי (odds), logit והמודל הלוגיסטי\nיחס סיכויים (odds ratio) ופירוש המקדמים\nאמידה בנראות מקסימלית, הפלט של glm() ומבחן deviance\n\nרגרסיה לוגיסטית, חלק ב: כמה משתנים מסבירים, מבחן חלקי וסיווג"
+    "text": "רגרסיה לוגיסטית (logistic regression), חלק א: כשהתגובה היא כן או לא\n\nסיכוי (odds), logit והמודל הלוגיסטי\nיחס סיכויים (odds ratio) ופירוש המקדמים\nאמידה בנראות מקסימלית, הפלט של glm() ומבחן deviance\n\nתרגיל מסכם בסגנון מבחן: ביטול מנויים, עם כמה משתנים מסבירים\nסיווג (אם יישאר זמן): מטריצת בלבול, רגישות וסגוליות, precision–recall ועקומת ROC\nרגרסיה לוגיסטית, חלק ב: כמה משתנים מסבירים, מבחן חלקי וסיווג"
   },
   {
     "objectID": "lectures/08-logistic-regression.html#על-מה-נדבר-היום",
     "href": "lectures/08-logistic-regression.html#על-מה-נדבר-היום",
     "title": "8. רגרסיה לוגיסטית",
     "section": "",
-    "text": "רגרסיה לוגיסטית (logistic regression), חלק א: כשהתגובה היא כן או לא\n\nסיכוי (odds), logit והמודל הלוגיסטי\nיחס סיכויים (odds ratio) ופירוש המקדמים\nאמידה בנראות מקסימלית, הפלט של glm() ומבחן deviance\n\nרגרסיה לוגיסטית, חלק ב: כמה משתנים מסבירים, מבחן חלקי וסיווג"
+    "text": "רגרסיה לוגיסטית (logistic regression), חלק א: כשהתגובה היא כן או לא\n\nסיכוי (odds), logit והמודל הלוגיסטי\nיחס סיכויים (odds ratio) ופירוש המקדמים\nאמידה בנראות מקסימלית, הפלט של glm() ומבחן deviance\n\nתרגיל מסכם בסגנון מבחן: ביטול מנויים, עם כמה משתנים מסבירים\nסיווג (אם יישאר זמן): מטריצת בלבול, רגישות וסגוליות, precision–recall ועקומת ROC\nרגרסיה לוגיסטית, חלק ב: כמה משתנים מסבירים, מבחן חלקי וסיווג"
   },
   {
     "objectID": "lectures/08-logistic-regression.html#השאלה-מי-יהפוך-למנוי",
     "href": "lectures/08-logistic-regression.html#השאלה-מי-יהפוך-למנוי",
     "title": "8. רגרסיה לוגיסטית",
     "section": "השאלה: מי יהפוך למנוי?",
-    "text": "השאלה: מי יהפוך למנוי?\nליסנה, חנות ספרי השמע מהתרגיל המסכם בהרצאה הקודמת, השיקה. כל משתמש חדש מקבל שבוע ניסיון חינם, ובסופו מחליט אם להירשם למנוי בתשלום.\nהשאלה העסקית: האם כמות ההאזנה בשבוע הניסיון מנבאת הרשמה? אם כן, אפשר לזהות מוקדם משתמשים “בסיכון”, ולשלוח להם תזכורת או המלצה.\n\nהתגובה: \\(Y_i = 1\\) אם המשתמש נרשם, \\(Y_i = 0\\) אם לא. משתנה בינארי\nהמשתנה המסביר: \\(x_i\\) = שעות האזנה בשבוע הניסיון\nהמטרה: לאמוד את \\(p(x) = P(Y = 1 \\mid x)\\), הסיכוי להירשם כפונקציה של שעות ההאזנה\n\n\n\nקוד\nset.seed(1123)\ntrial &lt;- tibble(hours = round(rgamma(400, shape = 2, scale = 2.5), 1),\n                first_ai = rbinom(400, 1, 0.4)) |&gt;\n  mutate(converted  = rbinom(n(), 1, plogis(-2.4 + 0.38 * hours - 0.7 * first_ai)),\n         first_book = factor(ifelse(first_ai == 1, \"ai\", \"human\"), levels = c(\"human\", \"ai\"))) |&gt;\n  select(hours, first_book, converted)\n\n\n400 משתמשי ניסיון, מתוכם 121 (30%) נרשמו."
+    "text": "השאלה: מי יהפוך למנוי?\nליסנה, חנות ספרי השמע מהתרגיל המסכם בהרצאה הקודמת, השיקה. כל משתמש חדש מקבל שבוע ניסיון חינם, ובסופו מחליט אם להירשם למנוי בתשלום.\nהשאלה העסקית: האם כמות ההאזנה בשבוע הניסיון מנבאת הרשמה? אם כן, אפשר לזהות מוקדם משתמשים “בסיכון”, ולשלוח להם תזכורת או המלצה.\n\nהתגובה: \\(Y_i = 1\\) אם המשתמש נרשם, \\(Y_i = 0\\) אם לא. משתנה בינארי\nהמשתנה המסביר: \\(x_i\\), שעות האזנה בשבוע הניסיון\nהמטרה: לאמוד את \\(p(x) = P(Y = 1 \\mid x)\\), הסיכוי להירשם כפונקציה של שעות ההאזנה\n\n\n\nקוד\nset.seed(1123)\ntrial &lt;- tibble(hours = round(rgamma(400, shape = 2, scale = 2.5), 1),\n                first_ai = rbinom(400, 1, 0.4)) |&gt;\n  mutate(converted  = rbinom(n(), 1, plogis(-2.4 + 0.38 * hours - 0.7 * first_ai)),\n         first_book = factor(ifelse(first_ai == 1, \"ai\", \"human\"), levels = c(\"human\", \"ai\"))) |&gt;\n  select(hours, first_book, converted)\n\n\n400 משתמשי ניסיון, מתוכם 121 (30%) נרשמו."
   },
   {
     "objectID": "lectures/08-logistic-regression.html#למה-לא-רגרסיה-לינארית",
@@ -6122,7 +6122,7 @@
     "href": "lectures/08-logistic-regression.html#פתרון",
     "title": "8. רגרסיה לוגיסטית",
     "section": "פתרון",
-    "text": "פתרון\n1. \\(\\text{logit}(0.2) = \\ln\\frac{0.2}{0.8} = -1.386\\), \\(\\text{logit}(0.8) = 1.386\\):\n\\[\n\\begin{cases} \\beta_0 + 2\\beta_1 = -1.386 \\\\ \\beta_0 + 10\\beta_1 = 1.386 \\end{cases}\n\\quad\\Rightarrow\\quad\n\\beta_1 = \\frac{1.386 - (-1.386)}{10 - 2} = 0.347, \\qquad \\beta_0 = -1.386 - 2 \\cdot 0.347 = -2.079\n\\]\n2. \\(\\text{logit} = -2.079 + 0.347 \\cdot 12 = 2.079\\), ולכן \\(p = \\dfrac{1}{1 + e^{-2.079}} = 0.889\\)\n3. \\(\\text{logit}(0.9) = \\ln 9 = 2.197\\). צריך \\(-2.079 + 0.347x \\ge 2.197\\), כלומר \\(x \\ge 12.3\\) שעות\n\n\nקוד\nb1 &lt;- (qlogis(0.8) - qlogis(0.2)) / (10 - 2); b0 &lt;- qlogis(0.2) - 2 * b1\nc(b0 = b0, b1 = b1, p_12 = plogis(b0 + 12 * b1), x_90 = (qlogis(0.9) - b0) / b1)\n\n\n     b0      b1    p_12    x_90 \n-2.0794  0.3466  0.8889 12.3399 \n\n\nqlogis() היא פונקציית ה-logit, ו-plogis() היא הפונקציה הלוגיסטית (ההפוכה לה). שימו לב שהחציון, \\(x_{50} = 2.079 / 0.347 = 6\\), נמצא בדיוק באמצע בין 2 ל-10. זה לא מקרי: 20% ו-80% סימטריים סביב 50%."
+    "text": "פתרון\n1. \\(\\text{logit}(0.2) = \\ln\\frac{0.2}{0.8} = -1.386\\), \\(\\text{logit}(0.8) = 1.386\\):\n\\[\n\\begin{cases} \\beta_0 + 2\\beta_1 = -1.386 \\\\ \\beta_0 + 10\\beta_1 = 1.386 \\end{cases}\n\\quad\\Rightarrow\\quad\n\\beta_1 = \\frac{1.386 - (-1.386)}{10 - 2} = 0.347, \\qquad \\beta_0 = -1.386 - 2 \\cdot 0.347 = -2.079\n\\]\n2. \\(\\text{logit} = -2.079 + 0.347 \\cdot 12 = 2.079\\), ולכן \\(p = \\dfrac{1}{1 + e^{-2.079}} = 0.889\\)\n3. \\(\\text{logit}(0.9) = \\ln 9 = 2.197\\). צריך \\(-2.079 + 0.347x \\ge 2.197\\), כלומר \\(x \\ge 12.3\\) שעות\n\n\nקוד\nb1 &lt;- (qlogis(0.8) - qlogis(0.2)) / (10 - 2); b0 &lt;- qlogis(0.2) - 2 * b1\nc(b0 = b0, b1 = b1, p_12 = plogis(b0 + 12 * b1), x_90 = (qlogis(0.9) - b0) / b1)\n\n\n     b0      b1    p_12    x_90 \n-2.0794  0.3466  0.8889 12.3399 \n\n\nqlogis() היא פונקציית ה-logit, ו-plogis() היא הפונקציה הלוגיסטית (ההפוכה לה). שימו לב שנקודת ה-50%, \\(x_{50} = 2.079 / 0.347 = 6\\), נמצא בדיוק באמצע בין 2 ל-10. זה לא מקרי: 20% ו-80% סימטריים סביב 50%."
   },
   {
     "objectID": "lectures/08-logistic-regression.html#פירוש-המקדם-יחס-סיכויים-odds-ratio",
@@ -6136,7 +6136,7 @@
     "href": "lectures/08-logistic-regression.html#משתנה-מסביר-בינארי-טבלת-22",
     "title": "8. רגרסיה לוגיסטית",
     "section": "משתנה מסביר בינארי: טבלת 2×2",
-    "text": "משתנה מסביר בינארי: טבלת 2×2\nהאם הספר הראשון ששמעו (קריין אנושי או קול סינתטי) קשור להרשמה?\n\n\nקוד\ntab2 &lt;- with(trial, table(first_book, converted))\ntab2\n\n\n          converted\nfirst_book   0   1\n     human 151  85\n     ai    128  36\n\n\nביד: \\(\\text{odds}_{human} = \\frac{85}{151} = 0.563\\), \\(\\text{odds}_{ai} = \\frac{36}{128} = 0.281\\), \\(\\quad OR = \\frac{0.281}{0.563} = 0.500\\)\n\n\nקוד\nfit_b &lt;- glm(converted ~ first_book, family = binomial, data = trial)\ncoef(fit_b)\n\n\n (Intercept) first_bookai \n     -0.5746      -0.6939 \n\n\nקוד\nexp(coef(fit_b))\n\n\n (Intercept) first_bookai \n      0.5629       0.4996 \n\n\n\n\\(e^{\\hat\\beta_0}\\) = ה-odds בקבוצת הבסיס (אנושי). \\(e^{\\hat\\beta_1}\\) = יחס הסיכויים, בדיוק החישוב הידני\nמי שהתחיל בקול סינתטי: ה-odds שלו להירשם כחצי. זה מתיישב עם התרגיל המסכם בהרצאה הקודמת"
+    "text": "משתנה מסביר בינארי: טבלת 2×2\nהאם הספר הראשון ששמעו (קריין אנושי או קול סינתטי) קשור להרשמה?\n\n\nקוד\ntab2 &lt;- with(trial, table(first_book, converted))\ntab2\n\n\n          converted\nfirst_book   0   1\n     human 151  85\n     ai    128  36\n\n\nביד: \\(\\text{odds}_{human} = \\frac{85}{151} = 0.563\\), \\(\\text{odds}_{ai} = \\frac{36}{128} = 0.281\\), \\(\\quad OR = \\frac{0.281}{0.563} = 0.500\\)\n\n\nקוד\nfit_b &lt;- glm(converted ~ first_book, family = binomial, data = trial)\ncoef(fit_b)\n\n\n (Intercept) first_bookai \n     -0.5746      -0.6939 \n\n\nקוד\nexp(coef(fit_b))\n\n\n (Intercept) first_bookai \n      0.5629       0.4996 \n\n\n\n\\(e^{\\hat\\beta_0}\\) הוא ה-odds בקבוצת הבסיס (אנושי). \\(e^{\\hat\\beta_1}\\) הוא יחס הסיכויים, בדיוק החישוב הידני\nמי שהתחיל בקול סינתטי: ה-odds שלו להירשם כחצי. זה מתיישב עם התרגיל המסכם בהרצאה הקודמת"
   },
   {
     "objectID": "lectures/08-logistic-regression.html#אמידה-נראות-מקסימלית",
@@ -6150,7 +6150,7 @@
     "href": "lectures/08-logistic-regression.html#הנגזרות-איפה-המקדמים",
     "title": "8. רגרסיה לוגיסטית",
     "section": "הנגזרות: איפה המקדמים?",
-    "text": "הנגזרות: איפה המקדמים?\nצעד 1: מציבים את \\(p_i\\) ב-\\(\\ell\\). משתמשים ב-\\(\\ln\\frac{p_i}{1 - p_i} = \\beta_0 + \\beta_1 x_i\\) וב-\\(1 - p_i = \\frac{1}{1 + e^{\\beta_0 + \\beta_1 x_i}}\\):\n\\[\n\\ell = \\sum_i\\left[y_i \\ln\\frac{p_i}{1 - p_i} + \\ln(1 - p_i)\\right]\n= \\sum_i\\left[y_i(\\beta_0 + \\beta_1 x_i) - \\ln\\left(1 + e^{\\beta_0 + \\beta_1 x_i}\\right)\\right]\n\\]\nצעד 2: גוזרים. הנגזרת של \\(\\ln(1 + e^{\\beta_0 + \\beta_1 x_i})\\) לפי \\(\\beta_0\\) היא \\(\\frac{e^{\\beta_0 + \\beta_1 x_i}}{1 + e^{\\beta_0 + \\beta_1 x_i}} = p_i\\), ולפי \\(\\beta_1\\) היא \\(x_i p_i\\):\n\\[\n\\frac{\\partial \\ell}{\\partial \\beta_0} = \\sum_i \\left[y_i - \\frac{e^{\\beta_0 + \\beta_1 x_i}}{1 + e^{\\beta_0 + \\beta_1 x_i}}\\right] = \\sum_i (y_i - p_i)\n\\qquad\n\\frac{\\partial \\ell}{\\partial \\beta_1} = \\sum_i x_i\\left[y_i - \\frac{e^{\\beta_0 + \\beta_1 x_i}}{1 + e^{\\beta_0 + \\beta_1 x_i}}\\right] = \\sum_i x_i (y_i - p_i)\n\\]\nצעד 3: משווים לאפס. שתי משוואות בשני נעלמים:\n\\[\n\\sum_i y_i = \\sum_i \\frac{1}{1 + e^{-(\\beta_0 + \\beta_1 x_i)}}\n\\qquad\\qquad\n\\sum_i x_i y_i = \\sum_i \\frac{x_i}{1 + e^{-(\\beta_0 + \\beta_1 x_i)}}\n\\]\n\nאין פתרון סגור: המקדמים נמצאים בתוך מעריך, בתוך שבר, בתוך סכום. אי אפשר לבודד אותם כמו בריבועים פחותים. פותרים בשיטה איטרטיבית, Newton–Raphson. ב-R זה Number of Fisher Scoring iterations בפלט\nפירוש המשוואה הראשונה: סכום ההסתברויות החזויות שווה למספר המצטרפים בפועל. בנתונים שלנו הסכום הוא 121.0, ובפועל הצטרפו 121 משתמשים (בודקים ב-R עם sum(fitted(fit_h)))\n\nשיטת ניוטון–רפסון. מתחילים מניחוש (למשל \\(\\boldsymbol\\beta = \\mathbf 0\\)), ובכל צעד מעדכנים:\n\\[\n\\boldsymbol\\beta^{(t+1)} = \\boldsymbol\\beta^{(t)} + (X'WX)^{-1}X'(\\mathbf y - \\mathbf p), \\qquad W = \\text{diag}\\big(p_i(1 - p_i)\\big)\n\\]\n\\(X'(\\mathbf y - \\mathbf p)\\) הוא הגרדיאנט של \\(\\ell\\), ו-\\(-X'WX\\) היא מטריצת הנגזרות השניות. ברגרסיה לוגיסטית ניוטון–רפסון ו-Fisher scoring הם אותה שיטה. כמה איטרציות מספיקות:\n\n\nקוד\nX &lt;- cbind(1, trial$hours); y &lt;- trial$converted; beta &lt;- c(0, 0)\nfor (it in 1:6) {\n  p &lt;- plogis(X %*% beta)\n  beta &lt;- beta + solve(t(X) %*% (X * as.vector(p * (1 - p))), t(X) %*% (y - p))\n  cat(it, round(beta, 5), \"\\n\")\n}\n\n\n1 -2.056 0.2632 \n2 -2.743 0.3679 \n3 -2.887 0.3899 \n4 -2.892 0.3908 \n5 -2.892 0.3908 \n6 -2.892 0.3908 \n\n\nאחרי 4–5 איטרציות המקדמים כבר לא זזים, והם זהים לפלט של glm() בשקף הבא. שגיאות התקן בפלט הן השורשים של האלכסון של \\((X'WX)^{-1}\\) בנקודת המקסימום. בבחינה צריך לדעת לרשום את פונקציית הנראות ואת המשוואות, ולהסביר את הרעיון של השיטה האיטרטיבית. לא צריך לבצע אותה ביד."
+    "text": "הנגזרות: איפה המקדמים?\nצעד 1: מציבים את \\(p_i\\) ב-\\(\\ell\\). משתמשים ב-\\(\\ln\\frac{p_i}{1 - p_i} = \\beta_0 + \\beta_1 x_i\\) וב-\\(1 - p_i = \\frac{1}{1 + e^{\\beta_0 + \\beta_1 x_i}}\\):\n\n\\[\n\\ell = \\sum_i\\left[y_i \\ln\\frac{p_i}{1 - p_i} + \\ln(1 - p_i)\\right]\n= \\sum_i\\left[y_i(\\beta_0 + \\beta_1 x_i) - \\ln\\left(1 + e^{\\beta_0 + \\beta_1 x_i}\\right)\\right]\n\\]\n\n\nצעד 2: גוזרים. הנגזרת של \\(\\ln(1 + e^{\\beta_0 + \\beta_1 x_i})\\) לפי \\(\\beta_0\\) היא \\(\\frac{e^{\\beta_0 + \\beta_1 x_i}}{1 + e^{\\beta_0 + \\beta_1 x_i}} = p_i\\), ולפי \\(\\beta_1\\) היא \\(x_i p_i\\):\n\n\n\\[\n\\frac{\\partial \\ell}{\\partial \\beta_0} = \\sum_i \\left[y_i - \\frac{e^{\\beta_0 + \\beta_1 x_i}}{1 + e^{\\beta_0 + \\beta_1 x_i}}\\right] = \\sum_i (y_i - p_i)\n\\qquad\n\\frac{\\partial \\ell}{\\partial \\beta_1} = \\sum_i x_i\\left[y_i - \\frac{e^{\\beta_0 + \\beta_1 x_i}}{1 + e^{\\beta_0 + \\beta_1 x_i}}\\right] = \\sum_i x_i (y_i - p_i)\n\\]\n\n\nצעד 3: משווים לאפס. שתי משוואות בשני נעלמים:\n\n\n\\[\n\\sum_i y_i = \\sum_i \\frac{1}{1 + e^{-(\\beta_0 + \\beta_1 x_i)}}\n\\qquad\\qquad\n\\sum_i x_i y_i = \\sum_i \\frac{x_i}{1 + e^{-(\\beta_0 + \\beta_1 x_i)}}\n\\]\n\n\n\nאין פתרון סגור: המקדמים נמצאים בתוך מעריך, בתוך שבר, בתוך סכום. אי אפשר לבודד אותם כמו בריבועים פחותים. פותרים בשיטה איטרטיבית, Newton–Raphson. ב-R זה Number of Fisher Scoring iterations בפלט\nפירוש המשוואה הראשונה: סכום ההסתברויות החזויות שווה למספר המצטרפים בפועל. בנתונים שלנו הסכום הוא 121.0, ובפועל הצטרפו 121 משתמשים (בודקים ב-R עם sum(fitted(fit_h)))\n\n\nשיטת ניוטון–רפסון. מתחילים מניחוש (למשל \\(\\boldsymbol\\beta = \\mathbf 0\\)), ובכל צעד מעדכנים:\n\\[\n\\boldsymbol\\beta^{(t+1)} = \\boldsymbol\\beta^{(t)} + (X'WX)^{-1}X'(\\mathbf y - \\mathbf p), \\qquad W = \\text{diag}\\big(p_i(1 - p_i)\\big)\n\\]\n\\(X'(\\mathbf y - \\mathbf p)\\) הוא הגרדיאנט של \\(\\ell\\), ו-\\(-X'WX\\) היא מטריצת הנגזרות השניות. ברגרסיה לוגיסטית ניוטון–רפסון ו-Fisher scoring הם אותה שיטה. כמה איטרציות מספיקות:\n\n\nקוד\nX &lt;- cbind(1, trial$hours); y &lt;- trial$converted; beta &lt;- c(0, 0)\nfor (it in 1:6) {\n  p &lt;- plogis(X %*% beta)\n  beta &lt;- beta + solve(t(X) %*% (X * as.vector(p * (1 - p))), t(X) %*% (y - p))\n  cat(it, round(beta, 5), \"\\n\")\n}\n\n\n1 -2.056 0.2632 \n2 -2.743 0.3679 \n3 -2.887 0.3899 \n4 -2.892 0.3908 \n5 -2.892 0.3908 \n6 -2.892 0.3908 \n\n\nאחרי 4–5 איטרציות המקדמים כבר לא זזים, והם זהים לפלט של glm() בשקף הבא. שגיאות התקן בפלט הן השורשים של האלכסון של \\((X'WX)^{-1}\\) בנקודת המקסימום. בבחינה צריך לדעת לרשום את פונקציית הנראות ואת המשוואות, ולהסביר את הרעיון של השיטה האיטרטיבית. לא צריך לבצע אותה ביד."
   },
   {
     "objectID": "lectures/08-logistic-regression.html#ב-r-glm",
@@ -6164,21 +6164,21 @@
     "href": "lectures/08-logistic-regression.html#איך-קוראים-את-הפלט",
     "title": "8. רגרסיה לוגיסטית",
     "section": "איך קוראים את הפלט",
-    "text": "איך קוראים את הפלט\n\nhours, \\(\\hat\\beta_1 = 0.391\\): כל שעה מעלה את ה-logit ב-0.391. יחס הסיכויים: \\(e^{0.391} = 1.48\\), כל שעה מגדילה את ה-odds ב-48%\nz value = Estimate / Std. Error: מבחן Wald. תחת \\(H_0: \\beta_1 = 0\\), \\(z \\sim N(0, 1)\\) בקירוב. כאן \\(z = 8.65\\)\nהחציון: \\(x_{50} = 2.892 / 0.391 = 7.4\\) שעות. מתחת לזה, רוב המשתמשים לא נרשמים\nרווח סמך ל-OR: קודם ל-\\(\\beta_1\\), ואז \\(e^{(\\cdot)}\\) על שני הקצוות:\n\n\\[\ne^{0.3908 \\pm 1.96 \\cdot 0.0452} = [1.35,\\ 1.61]\n\\]\n\nNull deviance, Residual deviance, AIC: על אלה בשקף הבא"
+    "text": "איך קוראים את הפלט\n\nhours, \\(\\hat\\beta_1 = 0.391\\): כל שעה מעלה את ה-logit ב-0.391. יחס הסיכויים: \\(e^{0.391} = 1.48\\), כל שעה מגדילה את ה-odds ב-48%\nz value = Estimate / Std. Error: מבחן Wald. תחת \\(H_0: \\beta_1 = 0\\), \\(z \\sim N(0, 1)\\) בקירוב. כאן \\(z = 8.65\\)\nנקודת ה-50%: כמה שעות צריך להאזין כדי שהסיכוי להירשם יהיה בדיוק חצי? כש-\\(p = 0.5\\), ה-odds שווים 1 וה-logit שווה 0:\n\n\\[\n-2.892 + 0.391 \\cdot x = 0 \\quad\\Rightarrow\\quad x_{50} = \\frac{2.892}{0.391} = 7.4 \\text{ hours}\n\\]\n\nהפירוש: מי שהאזין פחות מ-7.4 שעות, סביר יותר שלא יירשם. מי שהאזין יותר, סביר יותר שיירשם\nרווח סמך ל-OR: קודם ל-\\(\\beta_1\\), ואז \\(e^{(\\cdot)}\\) על שני הקצוות:\n\n\\[\ne^{0.3908 \\pm 1.96 \\cdot 0.0452} = [1.35,\\ 1.61]\n\\]\n\nNull deviance, Residual deviance, AIC: על אלה בשקף הבא\n\nלמה \\(x_{50}\\) נקרא לפעמים “החציון”? העקומה הלוגיסטית עולה מ-0 ל-1, בדיוק כמו פונקציית התפלגות מצטברת. אפשר לחשוב שלכל משתמש יש “סף” אישי של שעות האזנה, שמעליו הוא נרשם. \\(p(x)\\) הוא אחוז המשתמשים שהסף שלהם נמוך מ-\\(x\\), ו-\\(x_{50}\\) הוא הנקודה שבה חצי מהמשתמשים כבר עברו את הסף שלהם: החציון של התפלגות הספים. זה לא החציון של שעות ההאזנה בנתונים. בניסויי מינון אותו רעיון נקרא ED50: המינון שבו חצי מהנבדקים מגיבים."
   },
   {
     "objectID": "lectures/08-logistic-regression.html#deviance-ומבחן-למובהקות-המודל",
     "href": "lectures/08-logistic-regression.html#deviance-ומבחן-למובהקות-המודל",
     "title": "8. רגרסיה לוגיסטית",
     "section": "Deviance ומבחן למובהקות המודל",
-    "text": "Deviance ומבחן למובהקות המודל\nDeviance: \\(D = -2\\ell(\\hat{\\boldsymbol\\beta})\\), כש-\\(\\ell\\) היא הלוג-נראות במקסימום. ככל שהמודל מתאים יותר, \\(D\\) קטן יותר. זה המקביל של \\(SS_E\\).\n\n\n\n\n\n\n\n\n\nמודל\nמה יש בו\nDeviance\ndf\n\n\n\n\nמודל האפס (null)\nרק \\(\\beta_0\\): אותה הסתברות לכולם\n\\(D_0 = 490.37\\)\n\\(n - 1 = 399\\)\n\n\nהמודל שלנו\n\\(\\beta_0 + \\beta_1 x\\)\n\\(D_1 = 379.38\\)\n\\(n - 2 = 398\\)\n\n\n\nמבחן יחס הנראות (likelihood ratio test) ל-\\(H_0: \\beta_1 = \\dots = \\beta_k = 0\\):\n\\[\nG = D_0 - D_1 = 490.37 - 379.38 = 111.00 \\;\\sim\\; \\chi^2_k \\text{ תחת } H_0\n\\]\n\n\\(k = 1\\) (מספר המשתנים המסבירים). \\(\\chi^2_{0.95;\\,1} = 3.84\\), ו-\\(G = 111.0\\) גדול בהרבה: המודל מובהק\nזה המקביל של מבחן F לכל המודל ברגרסיה לינארית\nAIC \\(= D_1 + 2(k + 1) = 379.38 + 4 = 383.4\\): להשוואה בין מודלים. נמוך יותר = טוב יותר"
+    "text": "Deviance ומבחן למובהקות המודל\nDeviance: \\(D = -2\\ell(\\hat{\\boldsymbol\\beta})\\), כש-\\(\\ell\\) היא הלוג-נראות במקסימום. ככל שהמודל מתאים יותר, \\(D\\) קטן יותר. זה המקביל של \\(SS_E\\).\n\n\n\n\n\n\n\n\n\nמודל\nמה יש בו\nDeviance\ndf\n\n\n\n\nמודל האפס (null)\nרק \\(\\beta_0\\): אותה הסתברות לכולם\n\\(D_0 = 490.37\\)\n\\(n - 1 = 399\\)\n\n\nהמודל שלנו\n\\(\\beta_0 + \\beta_1 x\\)\n\\(D_1 = 379.38\\)\n\\(n - 2 = 398\\)\n\n\n\nמבחן יחס הנראות (likelihood ratio test) ל-\\(H_0: \\beta_1 = \\dots = \\beta_k = 0\\):\n\\[\nG = D_0 - D_1 = 490.37 - 379.38 = 111.00 \\;\\sim\\; \\chi^2_k \\text{ תחת } H_0\n\\]\n\n\\(k = 1\\) (מספר המשתנים המסבירים). \\(\\chi^2_{0.95;\\,1} = 3.84\\), ו-\\(G = 111.0\\) גדול בהרבה: המודל מובהק\nזה המקביל של מבחן F לכל המודל ברגרסיה לינארית\nAIC, להשוואה בין מודלים. נמוך יותר עדיף: \\(\\text{AIC} = D_1 + 2(k + 1) = 379.38 + 4 = 383.4\\)"
   },
   {
     "objectID": "lectures/08-logistic-regression.html#אותו-מבחן-ב-r",
     "href": "lectures/08-logistic-regression.html#אותו-מבחן-ב-r",
     "title": "8. רגרסיה לוגיסטית",
     "section": "אותו מבחן ב-R",
-    "text": "אותו מבחן ב-R\n\n\nקוד\nanova(fit_h, test = \"Chisq\")\n\n\nAnalysis of Deviance Table\n\nModel: binomial, link: logit\n\nResponse: converted\n\nTerms added sequentially (first to last)\n\n      Df Deviance Resid. Df Resid. Dev Pr(&gt;Chi)    \nNULL                    399        490             \nhours  1      111       398        379   &lt;2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nקוד\nc(G = fit_h$null.deviance - fit_h$deviance, chi2_crit = qchisq(0.95, df = 1))\n\n\n        G chi2_crit \n  110.997     3.841 \n\n\n\nשורת hours: העמודה Deviance היא \\(G\\), הירידה ב-deviance כשמוסיפים את המשתנה. Resid. Dev הוא \\(D\\) אחרי ההוספה\nכמו anova() של מודל לינארי, גם כאן המשתנים נכנסים לפי הסדר בנוסחה. עם כמה משתנים, כל שורה בודקת את התרומה של המשתנה בנוסחה אחרי הקודמים. נשתמש בזה בחלק ב למבחן חלקי"
+    "text": "אותו מבחן ב-R\nאת שני ה-deviance קוראים מהשורות התחתונות של summary(fit_h):\n    Null deviance: 490.37  on 399  degrees of freedom\nResidual deviance: 379.38  on 398  degrees of freedom\n\n\nקוד\ns_h &lt;- summary(fit_h)\nG_h  &lt;- s_h$null.deviance - s_h$deviance\ndf_h &lt;- s_h$df.null - s_h$df.residual\nc(G = G_h, df = df_h, chi2_crit = qchisq(0.95, df_h), p_value = pchisq(G_h, df_h, lower.tail = FALSE))\n\n\n        G        df chi2_crit   p_value \n1.110e+02 1.000e+00 3.841e+00 5.926e-26 \n\n\n\nדרגות החופש של המבחן = ההפרש בין דרגות החופש של שתי השורות: \\(399 - 398 = 1\\), מספר המשתנים המסבירים\nsummary() לא מדפיס את ה-p-value של המבחן הזה. מחשבים אותו בעצמנו עם pchisq(G, df, lower.tail = FALSE)\nעם משתנה אחד מבחן deviance ומבחן Wald בודקים את אותה השערה (\\(\\beta_1 = 0\\)). בדרך כלל הם מסכימים, אבל המספרים לא זהים: \\(G = 111.0\\) מול \\(z^2 = 74.9\\)\nמבחן חלקי: מתאימים שני מודלים, עם המשתנה ובלעדיו, ומשווים את ה-Residual deviance שלהם. נראה את זה בתרגיל המסכם"
   },
   {
     "objectID": "lectures/08-logistic-regression.html#חיזוי-מי-בסיכון",
@@ -6188,32 +6188,130 @@
     "text": "חיזוי: מי בסיכון?\n\n\nקוד\npredict(fit_h, newdata = tibble(hours = c(2, 5, 8, 12)), type = \"response\") |&gt; round(3)\n\n\n    1     2     3     4 \n0.108 0.281 0.558 0.858 \n\n\n\ntype = \"response\" מחזיר הסתברות. בלי זה, predict() מחזיר את ה-logit\nביד, למשתמש שהאזין 5 שעות: \\(\\text{logit} = -2.892 + 0.391 \\cdot 5 = -0.938\\), ולכן \\(p = \\frac{1}{1 + e^{0.938}} = 0.281\\)\nההחלטה העסקית: משתמש שהאזין עד 5 שעות נרשם בסיכוי של פחות מ-30%. הוא מועמד לתזכורת או להמלצה אישית. אבל זהירות: גם כאן אלה נתוני תצפית. משתמש שמאזין הרבה כנראה אוהב ספרי שמע מלכתחילה. כדי לדעת אם תזכורת גורמת להרשמה, צריך ניסוי"
   },
   {
-    "objectID": "lectures/08-logistic-regression.html#בחלק-ב",
-    "href": "lectures/08-logistic-regression.html#בחלק-ב",
+    "objectID": "lectures/08-logistic-regression.html#תרגיל-מי-יבטל-את-המנוי",
+    "href": "lectures/08-logistic-regression.html#תרגיל-מי-יבטל-את-המנוי",
     "title": "8. רגרסיה לוגיסטית",
-    "section": "בחלק ב",
-    "text": "בחלק ב\n\nכמה משתנים מסבירים: שעות האזנה וגם סוג הספר הראשון. פירוש של OR “כשהשאר קבוע”\nמבחן deviance חלקי: האם משתנה אחד תורם, בנוכחות האחרים. המקביל של מבחן F חלקי\nסיווג: מהסתברות להחלטה. סף, מטריצת בלבול (confusion matrix), רגישות וסגוליות\nמה יכול להשתבש: הפרדה מלאה (separation), אירועים נדירים, ובלבול בין odds להסתברות"
+    "section": "תרגיל: מי יבטל את המנוי?",
+    "text": "תרגיל: מי יבטל את המנוי?\nליסנה רוצה לדעת מי מבטל את המנוי בתום החודש הראשון בתשלום, כדי לכוון הצעות שימור. נדגמו 500 מנויים חדשים, מתוכם 153 (31%) ביטלו.\n\n\n\n\n\n\n\nמשתנה\nתיאור\n\n\n\n\ncancelled\n1 אם המנוי ביטל בתום החודש הראשון, 0 אחרת\n\n\nhours\nשעות האזנה בחודש הראשון\n\n\nplan\nסוג המנוי: basic (בסיסי), premium (פרימיום), family (משפחתי)\n\n\npromo\nyes אם המנוי נרשם דרך קופון הנחה, no אחרת\n\n\n\nהאנליסט הריץ את המודל glm(cancelled ~ hours + plan + promo, family = binomial, data = churn). הפלט בשקף הבא. בחלק מהתאים יש ???.\nהנתונים מדומים. הקוד שמייצר אותם:\n\n\nקוד\nset.seed(1130)\nchurn &lt;- tibble(hours = round(rgamma(500, shape = 2.5, scale = 4), 1),\n                plan  = factor(sample(c(\"basic\", \"premium\", \"family\"), 500, replace = TRUE,\n                                      prob = c(0.5, 0.3, 0.2)),\n                               levels = c(\"basic\", \"premium\", \"family\")),\n                promo = factor(ifelse(rbinom(500, 1, 0.35) == 1, \"yes\", \"no\"), levels = c(\"no\", \"yes\"))) |&gt;\n  mutate(cancelled = rbinom(n(), 1, plogis(0.6 - 0.15 * hours - 0.6 * (plan == \"premium\") -\n                                             1.0 * (plan == \"family\") + 0.6 * (promo == \"yes\"))))\nfit_c &lt;- glm(cancelled ~ hours + plan + promo, family = binomial, data = churn)"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression.html#הפלט",
+    "href": "lectures/08-logistic-regression.html#הפלט",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "הפלט",
+    "text": "הפלט\n\n\n\nCall:\nglm(formula = cancelled ~ hours + plan + promo, family = binomial, \n    data = churn)\n\nCoefficients:\n            Estimate Std. Error z value Pr(&gt;|z|)    \n(Intercept)   0.5054     0.2474    2.04  0.04108 *  \nhours        -0.1256     0.0227   -5.54    3e-08 ***\nplanpremium  -0.6455     0.2377   -2.72  0.00661 ** \nplanfamily   -1.0275     0.3101   -3.31  0.00092 ***\npromoyes      0.4645     0.2124     ???      ???\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n(Dispersion parameter for binomial family taken to be 1)\n\n    Null deviance: 615.86  on 499  degrees of freedom\nResidual deviance: 557.79  on 495  degrees of freedom\nAIC: 567.8\n\nNumber of Fisher Scoring iterations: 4\n\n\nבנוסף, האנליסט הריץ מודל בלי plan (רק hours ו-promo), וקיבל:\nResidual deviance: 573.39  on 497  degrees of freedom"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression.html#השאלות",
+    "href": "lectures/08-logistic-regression.html#השאלות",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "השאלות",
+    "text": "השאלות\nא. רשמו את המודל המשוער. מהי קטגוריית הבסיס של plan? מה הסיכוי לביטול של מנוי בסיסי, בלי קופון, שלא האזין בכלל?\nב. פרשו את המקדם של hours ואת המקדם של planfamily במונחי יחס סיכויים.\nג. השלימו את ה-z value ואת ה-p-value של promoyes. האם לקופון יש קשר מובהק לביטול, ברמת מובהקות 5%?\nד. חשבו רווח סמך של 95% ליחס הסיכויים בין מנוי משפחתי למנוי בסיסי.\nה. מה ההסתברות שמנוי פרימיום שנרשם עם קופון והאזין 8 שעות יבטל?\nו. מה יחס הסיכויים לביטול בין מנוי משפחתי למנוי פרימיום, עם אותן שעות ואותו קופון?\nז. האם המודל כולו מובהק? רשמו את ההשערות, את סטטיסטי המבחן ואת ההחלטה.\nח. האם סוג המנוי תורם להסבר הביטול, בנוכחות שעות ההאזנה והקופון?\nט. מנהלת השיווק מסיקה מסעיף ג: “הקופונים גורמים לביטולים. נפסיק לחלק אותם”. מה הבעיה במסקנה?"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression.html#פתרון-אג",
+    "href": "lectures/08-logistic-regression.html#פתרון-אג",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "פתרון: א–ג",
+    "text": "פתרון: א–ג\nא. \\(\\text{logit}(\\hat p) = 0.505 -0.126 \\cdot hours -0.646 \\cdot premium -1.027 \\cdot family + 0.465 \\cdot promo\\)\n\nקטגוריית הבסיס היא basic: אין לה שורה בפלט. ב-R הבסיס הוא הרמה הראשונה של ה-factor\nמנוי בסיסי, בלי קופון, 0 שעות: כל המשתנים מתאפסים ונשאר \\(\\hat\\beta_0\\), כלומר \\(\\hat p = \\frac{1}{1 + e^{-0.505}} = 0.624\\)\n\nב. hours: \\(e^{-0.126} = 0.882\\). כל שעת האזנה נוספת מקטינה את ה-odds לביטול ב-12%, כשסוג המנוי והקופון קבועים\n\nplanfamily: \\(e^{-1.027} = 0.358\\). ה-odds לביטול של מנוי משפחתי הם 0.36 מאלה של מנוי בסיסי (כשליש), עם אותן שעות ואותו קופון\n\nג. \\(z = \\dfrac{0.4645}{0.2124} = 2.187\\), ולכן \\(p = 2\\,P(Z &gt; 2.19) = 0.029\\)\n\n\\(|z| &gt; 1.96\\): דוחים את \\(H_0: \\beta_{promo} = 0\\). מי שנרשם עם קופון מבטל יותר. \\(OR = e^{0.465} = 1.59\\)"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression.html#פתרון-דו",
+    "href": "lectures/08-logistic-regression.html#פתרון-דו",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "פתרון: ד–ו",
+    "text": "פתרון: ד–ו\nד. קודם רווח סמך ל-\\(\\beta_{family}\\), ואז \\(e^{(\\cdot)}\\) על שני הקצוות:\n\\[\n-1.0275 \\pm 1.96 \\cdot 0.3101 = [-1.635,\\ -0.420]\n\\;\\Rightarrow\\;\nOR \\in [0.19,\\ 0.66]\n\\]\nהרווח לא כולל את 1, בהתאם ל-p-value הקטן בפלט.\nה. מציבים \\(hours = 8\\), \\(premium = 1\\), \\(family = 0\\), \\(promo = 1\\):\n\\[\n\\text{logit} = 0.5054 -0.1256 \\cdot 8 -0.6455 + 0.4645 = -0.680\n\\;\\Rightarrow\\;\n\\hat p = \\frac{1}{1 + e^{0.680}} = 0.336\n\\]\nו. בשני הפרופילים \\(hours\\) ו-\\(promo\\) זהים, ולכן הם מתבטלים בהפרש ה-logit:\n\\[\nOR_{family:premium} = e^{\\hat\\beta_{family} - \\hat\\beta_{premium}} = e^{-1.027 - (-0.646)} = e^{-0.382} = 0.68\n\\]\n\n\nקוד\npredict(fit_c, tibble(hours = 8, plan = \"premium\", promo = \"yes\"), type = \"response\")\n\n\n     1 \n0.3362 \n\n\nקוד\nexp(confint.default(fit_c)[\"planfamily\", ])\n\n\n 2.5 % 97.5 % \n0.1949 0.6573 \n\n\nconfint.default() מחשב את רווח הסמך של Wald, \\(\\hat\\beta \\pm 1.96 \\cdot SE\\), כמו בחישוב הידני. confint() בלי .default מחשב רווח סמך מבוסס נראות (profile likelihood). הוא מדויק יותר, אבל לא יוצא בדיוק אותו דבר כמו החישוב הידני.\nלשאלה ו אין שורה בפלט, כי premium הוא לא הבסיס. אפשר לקבל אותה ישירות אם משנים את קטגוריית הבסיס: relevel(churn$plan, ref = \"premium\"). אבל p-value להשוואה הזו אי אפשר לחשב מהפלט בלבד: צריך את הקווריאנס בין שני המקדמים, שלא מודפס ב-summary()."
+  },
+  {
+    "objectID": "lectures/08-logistic-regression.html#פתרון-זח",
+    "href": "lectures/08-logistic-regression.html#פתרון-זח",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "פתרון: ז–ח",
+    "text": "פתרון: ז–ח\nז. \\(H_0: \\beta_{hours} = \\beta_{premium} = \\beta_{family} = \\beta_{promo} = 0\\) מול \\(H_1\\): לפחות אחד שונה מ-0.\n\\[\nG = D_0 - D_1 = 615.86 - 557.79 = 58.07, \\qquad df = 499 - 495 = 4, \\qquad \\chi^2_{0.95;\\,4} = 9.49\n\\]\n\\(G &gt; 9.49\\): המודל מובהק. שימו לב ש-plan תופס שתי דרגות חופש: יש לו שני מקדמים.\nח. מבחן deviance חלקי: משווים את המודל המלא למודל המצומצם, בלי plan. \\(H_0: \\beta_{premium} = \\beta_{family} = 0\\):\n\\[\nG = D_{\\text{reduced}} - D_{\\text{full}} = 573.39 - 557.79 = 15.59, \\qquad df = 497 - 495 = 2, \\qquad \\chi^2_{0.95;\\,2} = 5.99\n\\]\n\\(G &gt; 5.99\\): סוג המנוי תורם גם אחרי שעות ההאזנה והקופון. זה המקביל של מבחן F חלקי ברגרסיה לינארית.\n\n\nקוד\nG_all &lt;- summary(fit_c)$null.deviance - summary(fit_c)$deviance\nG_plan &lt;- summary(fit_c0)$deviance - summary(fit_c)$deviance\nc(p_model = pchisq(G_all, df = 4, lower.tail = FALSE), p_plan = pchisq(G_plan, df = 2, lower.tail = FALSE))\n\n\n  p_model    p_plan \n7.383e-12 4.111e-04 \n\n\nלמה לא להסתפק בשני מבחני ה-Wald של planpremium ושל planfamily? כי כל אחד מהם בודק השוואה אחת לבסיס. השאלה “האם סוג המנוי משנה” היא השערה על שני המקדמים יחד, ולכן צריך מבחן אחד עם שתי דרגות חופש. זה אותו היגיון כמו ב-ANOVA: לא מחליפים את מבחן F בסדרה של מבחני t."
+  },
+  {
+    "objectID": "lectures/08-logistic-regression.html#פתרון-ט-והתמונה-המלאה",
+    "href": "lectures/08-logistic-regression.html#פתרון-ט-והתמונה-המלאה",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "פתרון: ט, והתמונה המלאה",
+    "text": "פתרון: ט, והתמונה המלאה\n\n\n\n\n\n\n\n\n\nט. אלה נתוני תצפית: הקופון לא חולק באקראי. מי שנרשם דרך קופון הוא כנראה צייד מבצעים, שמראש פחות מחויב לשירות. ייתכן שבלי הקופון הוא לא היה נרשם בכלל. ה-OR מתאר קשר, לא סיבה. כדי לדעת אם הקופון גורם לביטולים, צריך ניסוי: לחלק קופונים באקראי ולהשוות."
+  },
+  {
+    "objectID": "lectures/08-logistic-regression.html#מהסתברות-להחלטה",
+    "href": "lectures/08-logistic-regression.html#מהסתברות-להחלטה",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "מהסתברות להחלטה",
+    "text": "מהסתברות להחלטה\nהמודל נותן הסתברות לביטול. צוות השימור צריך החלטה: למי לשלוח הצעת שימור? כלל פשוט: בוחרים סף (threshold) \\(t\\), ומסווגים “יבטל” כל מנוי עם \\(\\hat p_i \\ge t\\).\n\n\nקוד\nchurn$p_hat &lt;- fitted(fit_c)                        # predicted probability per subscriber\nchurn$pred  &lt;- as.integer(churn$p_hat &gt;= 0.5)       # threshold 0.5\ntable(actual = churn$cancelled, predicted = churn$pred)\n\n\n      predicted\nactual   0   1\n     0 320  27\n     1 127  26\n\n\nמטריצת הבלבול (confusion matrix): כל מנוי נופל באחד מארבעה תאים.\n\n\n\n\n\n\n\n\n\nחזוי: לא יבטל (0)\nחזוי: יבטל (1)\n\n\n\n\nבפועל: לא ביטל (0)\nTN = 320: שלילי אמיתי\nFP = 27: חיובי שגוי, הצעה מיותרת\n\n\nבפועל: ביטל (1)\nFN = 127: שלילי שגוי, מנוי שאיבדנו\nTP = 26: חיובי אמיתי"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression.html#מדדים-ממטריצת-הבלבול",
+    "href": "lectures/08-logistic-regression.html#מדדים-ממטריצת-הבלבול",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "מדדים ממטריצת הבלבול",
+    "text": "מדדים ממטריצת הבלבול\n\n\n\n\n\n\n\n\n\nמדד\nנוסחה\nהשאלה שהוא עונה עליה\nבסף 0.5\n\n\n\n\nדיוק (accuracy)\n\\(\\frac{TP + TN}{n}\\)\nכמה מהסיווגים נכונים?\n\\(\\frac{26 + 320}{500} = 0.692\\)\n\n\nרגישות (sensitivity, recall, TPR)\n\\(\\frac{TP}{TP + FN}\\)\nכמה מהמבטלים תפסנו?\n\\(\\frac{26}{153} = 0.170\\)\n\n\nסגוליות (specificity, TNR)\n\\(\\frac{TN}{TN + FP}\\)\nכמה מהנשארים זיהינו כנשארים?\n\\(\\frac{320}{347} = 0.922\\)\n\n\nדיוק חיובי (precision, PPV)\n\\(\\frac{TP}{TP + FP}\\)\nמתוך מי שסימנו, כמה באמת ביטלו?\n\\(\\frac{26}{53} = 0.491\\)\n\n\n\n\nהדיוק מטעה כאן: 31% מהמנויים ביטלו. “מודל” שאומר תמיד “לא יבטל” מקבל דיוק של 0.694, יותר מהמודל שלנו, ולא תופס אף מבטל\nבסף 0.5 תפסנו רק 17% מהמבטלים. מעט מאוד מנויים מגיעים להסתברות חזויה של חצי\nשיעור החיוביים השגויים (false positive rate): \\(\\text{FPR} = \\frac{FP}{FP + TN} = 1 - \\text{specificity}\\). נצטרך אותו לעקומת ROC"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression.html#הזזת-הסף",
+    "href": "lectures/08-logistic-regression.html#הזזת-הסף",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "הזזת הסף",
+    "text": "הזזת הסף\n\n\nקוד\nmetrics_at &lt;- function(t) {\n  pred &lt;- churn$p_hat &gt;= t; y &lt;- churn$cancelled == 1\n  tibble(threshold = t, TP = sum(pred & y), FN = sum(!pred & y), FP = sum(pred & !y), TN = sum(!pred & !y)) |&gt;\n    mutate(accuracy = (TP + TN) / nrow(churn), sensitivity = TP / (TP + FN),\n           specificity = TN / (TN + FP), precision = TP / (TP + FP))\n}\nmap_dfr(c(0.2, 0.3, 0.4, 0.5), metrics_at) |&gt; mutate(across(accuracy:precision, \\(x) round(x, 3)))\n\n\n# A tibble: 4 × 9\n  threshold    TP    FN    FP    TN accuracy sensitivity specificity precision\n      &lt;dbl&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt;    &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;     &lt;dbl&gt;\n1       0.2   131    22   219   128    0.518       0.856       0.369     0.374\n2       0.3   114    39   142   205    0.638       0.745       0.591     0.445\n3       0.4    76    77    72   275    0.702       0.497       0.793     0.514\n4       0.5    26   127    27   320    0.692       0.17        0.922     0.491\n\n\n\nהורדת הסף: מסמנים יותר מנויים. הרגישות עולה, והסגוליות והדיוק החיובי יורדים. אין סף שמשפר את כולם\nהסף הוא החלטה עסקית, לא סטטיסטית. אם הצעת שימור עולה 10 ₪ ומנוי שאבד עולה 300 ₪, חיובי שגוי זול בהרבה משלילי שגוי. כדאי סף נמוך, למשל 0.3\n0.5 הוא לא “הסף הנכון”. הוא מתאים רק כששתי הטעויות עולות אותו דבר"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression.html#עקומת-roc",
+    "href": "lectures/08-logistic-regression.html#עקומת-roc",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "עקומת ROC",
+    "text": "עקומת ROC\n\n\n\n\n\n\n\n\n\n\nROC: הרגישות (ציר אנכי) מול שיעור החיוביים השגויים (ציר אופקי), לכל הספים. מתחילים ב-\\((0, 0)\\) (סף 1: אף אחד לא מסומן) ומגיעים ל-\\((1, 1)\\) (סף 0: כולם מסומנים)\nAUC (השטח מתחת לעקומה): 0.5 = ניחוש אקראי, 1 = הפרדה מושלמת. כאן 0.70"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression.html#מה-auc-מודד",
+    "href": "lectures/08-logistic-regression.html#מה-auc-מודד",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "מה AUC מודד?",
+    "text": "מה AUC מודד?\nAUC = ההסתברות שמבטל אקראי יקבל מהמודל הסתברות גבוהה יותר מנשאר אקראי.\nזה בדיוק הסטטיסטי של Mann–Whitney מההרצאה הראשונה, מחולק במספר הזוגות:\n\\[\nAUC = \\frac{U}{n_1 n_0}, \\qquad U = R_1 - \\frac{n_1(n_1 + 1)}{2}\n\\]\nכש-\\(R_1\\) הוא סכום הדרגות של המבטלים בדירוג המשותף של כל ה-\\(\\hat p_i\\).\n\n\nקוד\nr_all &lt;- rank(churn$p_hat)\nn1 &lt;- sum(churn$cancelled == 1); n0 &lt;- sum(churn$cancelled == 0)\nU &lt;- sum(r_all[churn$cancelled == 1]) - n1 * (n1 + 1) / 2\nc(U = U, n1 = n1, n0 = n0, AUC = U / (n1 * n0))\n\n\n        U        n1        n0       AUC \n37376.500   153.000   347.000     0.704 \n\n\n\nAUC לא תלוי בסף. הוא מודד כמה טוב המודל מדרג את המנויים. הוא לא אומר באיזה סף להשתמש\nAUC של 0.70: בערך ב-70% מהזוגות (מבטל, נשאר), המבטל דורג גבוה יותר. מודל סביר, רחוק ממושלם"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression.html#עקומת-precisionrecall",
+    "href": "lectures/08-logistic-regression.html#עקומת-precisionrecall",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "עקומת Precision–Recall",
+    "text": "עקומת Precision–Recall\n\n\n\n\n\n\n\n\n\n\nהציר האופקי: כמה מהמבטלים תפסנו. הציר האנכי: כמה מהמסומנים באמת ביטלו\nמתי להעדיף אותה על ROC: כשהמקרים החיוביים נדירים (הונאות, תקלות, מחלות נדירות). ROC יכולה להיראות מצוין גם כשרוב הסימונים הם אזעקות שווא, כי ה-FPR מחולק במספר עצום של שליליים\nקו הבסיס הוא שיעור החיוביים, לא 0.5. כאן 0.31"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression.html#תרגיל-זיהוי-הונאות",
+    "href": "lectures/08-logistic-regression.html#תרגיל-זיהוי-הונאות",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "תרגיל: זיהוי הונאות",
+    "text": "תרגיל: זיהוי הונאות\nמודל לוגיסטי לזיהוי עסקאות חשודות הופעל על 10,000 עסקאות, מתוכן 100 הונאות. בסף 0.2 התקבל:\n\n\n\n\nחזוי: תקינה\nחזוי: הונאה\n\n\n\n\nבפועל: תקינה\n9,405\n495\n\n\nבפועל: הונאה\n20\n80\n\n\n\n\nחשבו דיוק, רגישות, סגוליות ו-precision\nמנהל הסיכונים אומר: “דיוק של 95%, מצוין”. מה דעתכם?\nכל בדיקה ידנית של עסקה מסומנת עולה 20 ₪, וכל הונאה שלא נתפסה עולה 2,000 ₪. מה העלות הכוללת? מה העלות אם לא מסמנים אף עסקה?\n\n\nפתרון.\n\nדיוק: \\(\\frac{80 + 9405}{10000} = 0.949\\). רגישות: \\(\\frac{80}{100} = 0.80\\). סגוליות: \\(\\frac{9405}{9900} = 0.95\\). דיוק חיובי: \\(\\frac{80}{575} = 0.139\\)\n“לא לסמן אף עסקה” נותן דיוק של 0.99. הדיוק חסר משמעות כשהחיוביים נדירים. הבעיה האמיתית: רק 14% מהמסומנים הם הונאות, כלומר 6 מכל 7 בדיקות מיותרות\nעם המודל: \\(575 \\cdot 20 + 20 \\cdot 2000 = 51{,}500\\) ₪. בלי סימון: \\(100 \\cdot 2000 = 200{,}000\\) ₪. המודל משתלם, למרות ה-precision הנמוך"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression.html#מה-יכול-להשתבש-בסיווג",
+    "href": "lectures/08-logistic-regression.html#מה-יכול-להשתבש-בסיווג",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "מה יכול להשתבש בסיווג",
+    "text": "מה יכול להשתבש בסיווג\n\nהערכה על נתוני האימון: כל המדדים כאן חושבו על אותם נתונים שעליהם אמדנו את המודל. זו הערכה אופטימית. בפועל מחלקים לנתוני אימון ובדיקה (train/test split), ומדווחים את המדדים על נתוני הבדיקה\nדיוק עם קבוצות לא מאוזנות: כשהחיוביים נדירים, דיוק גבוה לא אומר כלום. מדווחים רגישות ו-precision, או את שתי העקומות\nסף 0.5 כברירת מחדל: הסף צריך לשקף את העלויות של שתי הטעויות ואת התקציב (כמה הצעות שימור אפשר לשלוח)\nAUC גבוה ≠ הסתברויות נכונות: AUC בודק רק את הסדר. אם מתכננים תקציב לפי ההסתברויות עצמן, צריך לבדוק גם שהן מכוילות (calibration): בין המנויים עם \\(\\hat p \\approx 0.3\\), האם באמת כ-30% ביטלו?\n\nחבילות ב-R. כאן חישבנו הכול ידנית, כדי לראות מה כל מדד סופר. בעבודה אמיתית נוח להשתמש ב-yardstick (חלק מ-tidymodels) או ב-pROC, שמחשבות את העקומות, את AUC ורווח סמך ל-AUC."
   },
   {
     "objectID": "lectures/08-logistic-regression.html#מה-לקחת-מההרצאה",
     "href": "lectures/08-logistic-regression.html#מה-לקחת-מההרצאה",
     "title": "8. רגרסיה לוגיסטית",
     "section": "מה לקחת מההרצאה",
-    "text": "מה לקחת מההרצאה\n\n\n\n\n\n\n\n\nהשאלה\nהכלי\nב-R\n\n\n\n\nתגובה בינארית\n\\(\\text{logit}(p) = \\beta_0 + \\beta_1 x\\), \\(OR = e^{\\beta_1}\\)\nglm(y ~ x, family = binomial)\n\n\nמה המשמעות של המקדם?\n\\(e^{\\beta_1}\\) מכפיל את ה-odds, לא את ההסתברות\nexp(coef(fit))\n\n\nהאם המודל הלוגיסטי מובהק?\n\\(G = D_0 - D_1 \\sim \\chi^2_k\\)\nanova(fit, test = \"Chisq\")\n\n\nמה ההסתברות למשתמש חדש?\n\\(p = 1 / (1 + e^{-(\\hat\\beta_0 + \\hat\\beta_1 x)})\\)\npredict(fit, type = \"response\")"
+    "text": "מה לקחת מההרצאה\n\n\n\n\n\n\n\n\nהשאלה\nהכלי\nב-R\n\n\n\n\nתגובה בינארית\n\\(\\text{logit}(p) = \\beta_0 + \\beta_1 x\\), \\(OR = e^{\\beta_1}\\)\nglm(y ~ x, family = binomial)\n\n\nמה המשמעות של המקדם?\n\\(e^{\\beta_1}\\) מכפיל את ה-odds, לא את ההסתברות\nexp(coef(fit))\n\n\nהאם המודל הלוגיסטי מובהק?\n\\(G = D_0 - D_1 \\sim \\chi^2_k\\)\nsummary(fit), ואז pchisq(G, k, lower.tail = FALSE)\n\n\nהאם משתנה תורם בנוכחות האחרים?\n\\(G = D_{\\text{reduced}} - D_{\\text{full}} \\sim \\chi^2_{\\Delta df}\\)\nResidual deviance של שני המודלים\n\n\nמה ההסתברות למשתמש חדש?\n\\(p = 1 / (1 + e^{-(\\hat\\beta_0 + \\hat\\beta_1 x)})\\)\npredict(fit, type = \"response\")\n\n\nאיך מהסתברות להחלטה?\nסף \\(t\\), מטריצת בלבול, רגישות, סגוליות, precision\ntable(actual, p_hat &gt;= t)\n\n\nכמה טוב המודל מדרג?\nROC, \\(AUC = U / (n_1 n_0)\\)\nrank() על ההסתברויות החזויות"
   },
   {
     "objectID": "lectures/08-logistic-regression-slides.html#על-מה-נדבר-היום",
     "href": "lectures/08-logistic-regression-slides.html#על-מה-נדבר-היום",
     "title": "8. רגרסיה לוגיסטית",
     "section": "על מה נדבר היום",
-    "text": "על מה נדבר היום\n\nרגרסיה לוגיסטית (logistic regression), חלק א: כשהתגובה היא כן או לא\n\nסיכוי (odds), logit והמודל הלוגיסטי\nיחס סיכויים (odds ratio) ופירוש המקדמים\nאמידה בנראות מקסימלית, הפלט של glm() ומבחן deviance\n\nרגרסיה לוגיסטית, חלק ב: כמה משתנים מסבירים, מבחן חלקי וסיווג"
+    "text": "על מה נדבר היום\n\nרגרסיה לוגיסטית (logistic regression), חלק א: כשהתגובה היא כן או לא\n\nסיכוי (odds), logit והמודל הלוגיסטי\nיחס סיכויים (odds ratio) ופירוש המקדמים\nאמידה בנראות מקסימלית, הפלט של glm() ומבחן deviance\n\nתרגיל מסכם בסגנון מבחן: ביטול מנויים, עם כמה משתנים מסבירים\nסיווג (אם יישאר זמן): מטריצת בלבול, רגישות וסגוליות, precision–recall ועקומת ROC\nרגרסיה לוגיסטית, חלק ב: כמה משתנים מסבירים, מבחן חלקי וסיווג"
   },
   {
     "objectID": "lectures/08-logistic-regression-slides.html#השאלה-מי-יהפוך-למנוי",
     "href": "lectures/08-logistic-regression-slides.html#השאלה-מי-יהפוך-למנוי",
     "title": "8. רגרסיה לוגיסטית",
     "section": "השאלה: מי יהפוך למנוי?",
-    "text": "השאלה: מי יהפוך למנוי?\nליסנה, חנות ספרי השמע מהתרגיל המסכם בהרצאה הקודמת, השיקה. כל משתמש חדש מקבל שבוע ניסיון חינם, ובסופו מחליט אם להירשם למנוי בתשלום.\nהשאלה העסקית: האם כמות ההאזנה בשבוע הניסיון מנבאת הרשמה? אם כן, אפשר לזהות מוקדם משתמשים “בסיכון”, ולשלוח להם תזכורת או המלצה.\n\nהתגובה: \\(Y_i = 1\\) אם המשתמש נרשם, \\(Y_i = 0\\) אם לא. משתנה בינארי\nהמשתנה המסביר: \\(x_i\\) = שעות האזנה בשבוע הניסיון\nהמטרה: לאמוד את \\(p(x) = P(Y = 1 \\mid x)\\), הסיכוי להירשם כפונקציה של שעות ההאזנה\n\n\nset.seed(1123)\ntrial &lt;- tibble(hours = round(rgamma(400, shape = 2, scale = 2.5), 1),\n                first_ai = rbinom(400, 1, 0.4)) |&gt;\n  mutate(converted  = rbinom(n(), 1, plogis(-2.4 + 0.38 * hours - 0.7 * first_ai)),\n         first_book = factor(ifelse(first_ai == 1, \"ai\", \"human\"), levels = c(\"human\", \"ai\"))) |&gt;\n  select(hours, first_book, converted)\n\n400 משתמשי ניסיון, מתוכם 121 (30%) נרשמו."
+    "text": "השאלה: מי יהפוך למנוי?\nליסנה, חנות ספרי השמע מהתרגיל המסכם בהרצאה הקודמת, השיקה. כל משתמש חדש מקבל שבוע ניסיון חינם, ובסופו מחליט אם להירשם למנוי בתשלום.\nהשאלה העסקית: האם כמות ההאזנה בשבוע הניסיון מנבאת הרשמה? אם כן, אפשר לזהות מוקדם משתמשים “בסיכון”, ולשלוח להם תזכורת או המלצה.\n\nהתגובה: \\(Y_i = 1\\) אם המשתמש נרשם, \\(Y_i = 0\\) אם לא. משתנה בינארי\nהמשתנה המסביר: \\(x_i\\), שעות האזנה בשבוע הניסיון\nהמטרה: לאמוד את \\(p(x) = P(Y = 1 \\mid x)\\), הסיכוי להירשם כפונקציה של שעות ההאזנה\n\n\nset.seed(1123)\ntrial &lt;- tibble(hours = round(rgamma(400, shape = 2, scale = 2.5), 1),\n                first_ai = rbinom(400, 1, 0.4)) |&gt;\n  mutate(converted  = rbinom(n(), 1, plogis(-2.4 + 0.38 * hours - 0.7 * first_ai)),\n         first_book = factor(ifelse(first_ai == 1, \"ai\", \"human\"), levels = c(\"human\", \"ai\"))) |&gt;\n  select(hours, first_book, converted)\n\n400 משתמשי ניסיון, מתוכם 121 (30%) נרשמו."
   },
   {
     "objectID": "lectures/08-logistic-regression-slides.html#למה-לא-רגרסיה-לינארית",
@@ -6269,7 +6367,7 @@
     "href": "lectures/08-logistic-regression-slides.html#משתנה-מסביר-בינארי-טבלת-22",
     "title": "8. רגרסיה לוגיסטית",
     "section": "משתנה מסביר בינארי: טבלת 2×2",
-    "text": "משתנה מסביר בינארי: טבלת 2×2\nהאם הספר הראשון ששמעו (קריין אנושי או קול סינתטי) קשור להרשמה?\n\ntab2 &lt;- with(trial, table(first_book, converted))\ntab2\n\n          converted\nfirst_book   0   1\n     human 151  85\n     ai    128  36\n\n\nביד: \\(\\text{odds}_{human} = \\frac{85}{151} = 0.563\\), \\(\\text{odds}_{ai} = \\frac{36}{128} = 0.281\\), \\(\\quad OR = \\frac{0.281}{0.563} = 0.500\\)\n\nfit_b &lt;- glm(converted ~ first_book, family = binomial, data = trial)\ncoef(fit_b)\n\n (Intercept) first_bookai \n     -0.5746      -0.6939 \n\nexp(coef(fit_b))\n\n (Intercept) first_bookai \n      0.5629       0.4996 \n\n\n\n\\(e^{\\hat\\beta_0}\\) = ה-odds בקבוצת הבסיס (אנושי). \\(e^{\\hat\\beta_1}\\) = יחס הסיכויים, בדיוק החישוב הידני\nמי שהתחיל בקול סינתטי: ה-odds שלו להירשם כחצי. זה מתיישב עם התרגיל המסכם בהרצאה הקודמת"
+    "text": "משתנה מסביר בינארי: טבלת 2×2\nהאם הספר הראשון ששמעו (קריין אנושי או קול סינתטי) קשור להרשמה?\n\ntab2 &lt;- with(trial, table(first_book, converted))\ntab2\n\n          converted\nfirst_book   0   1\n     human 151  85\n     ai    128  36\n\n\nביד: \\(\\text{odds}_{human} = \\frac{85}{151} = 0.563\\), \\(\\text{odds}_{ai} = \\frac{36}{128} = 0.281\\), \\(\\quad OR = \\frac{0.281}{0.563} = 0.500\\)\n\nfit_b &lt;- glm(converted ~ first_book, family = binomial, data = trial)\ncoef(fit_b)\n\n (Intercept) first_bookai \n     -0.5746      -0.6939 \n\nexp(coef(fit_b))\n\n (Intercept) first_bookai \n      0.5629       0.4996 \n\n\n\n\\(e^{\\hat\\beta_0}\\) הוא ה-odds בקבוצת הבסיס (אנושי). \\(e^{\\hat\\beta_1}\\) הוא יחס הסיכויים, בדיוק החישוב הידני\nמי שהתחיל בקול סינתטי: ה-odds שלו להירשם כחצי. זה מתיישב עם התרגיל המסכם בהרצאה הקודמת"
   },
   {
     "objectID": "lectures/08-logistic-regression-slides.html#אמידה-נראות-מקסימלית",
@@ -6283,7 +6381,7 @@
     "href": "lectures/08-logistic-regression-slides.html#הנגזרות-איפה-המקדמים",
     "title": "8. רגרסיה לוגיסטית",
     "section": "הנגזרות: איפה המקדמים?",
-    "text": "הנגזרות: איפה המקדמים?\nצעד 1: מציבים את \\(p_i\\) ב-\\(\\ell\\). משתמשים ב-\\(\\ln\\frac{p_i}{1 - p_i} = \\beta_0 + \\beta_1 x_i\\) וב-\\(1 - p_i = \\frac{1}{1 + e^{\\beta_0 + \\beta_1 x_i}}\\):\n\\[\n\\ell = \\sum_i\\left[y_i \\ln\\frac{p_i}{1 - p_i} + \\ln(1 - p_i)\\right]\n= \\sum_i\\left[y_i(\\beta_0 + \\beta_1 x_i) - \\ln\\left(1 + e^{\\beta_0 + \\beta_1 x_i}\\right)\\right]\n\\]\nצעד 2: גוזרים. הנגזרת של \\(\\ln(1 + e^{\\beta_0 + \\beta_1 x_i})\\) לפי \\(\\beta_0\\) היא \\(\\frac{e^{\\beta_0 + \\beta_1 x_i}}{1 + e^{\\beta_0 + \\beta_1 x_i}} = p_i\\), ולפי \\(\\beta_1\\) היא \\(x_i p_i\\):\n\\[\n\\frac{\\partial \\ell}{\\partial \\beta_0} = \\sum_i \\left[y_i - \\frac{e^{\\beta_0 + \\beta_1 x_i}}{1 + e^{\\beta_0 + \\beta_1 x_i}}\\right] = \\sum_i (y_i - p_i)\n\\qquad\n\\frac{\\partial \\ell}{\\partial \\beta_1} = \\sum_i x_i\\left[y_i - \\frac{e^{\\beta_0 + \\beta_1 x_i}}{1 + e^{\\beta_0 + \\beta_1 x_i}}\\right] = \\sum_i x_i (y_i - p_i)\n\\]\nצעד 3: משווים לאפס. שתי משוואות בשני נעלמים:\n\\[\n\\sum_i y_i = \\sum_i \\frac{1}{1 + e^{-(\\beta_0 + \\beta_1 x_i)}}\n\\qquad\\qquad\n\\sum_i x_i y_i = \\sum_i \\frac{x_i}{1 + e^{-(\\beta_0 + \\beta_1 x_i)}}\n\\]\n\nאין פתרון סגור: המקדמים נמצאים בתוך מעריך, בתוך שבר, בתוך סכום. אי אפשר לבודד אותם כמו בריבועים פחותים. פותרים בשיטה איטרטיבית, Newton–Raphson. ב-R זה Number of Fisher Scoring iterations בפלט\nפירוש המשוואה הראשונה: סכום ההסתברויות החזויות שווה למספר המצטרפים בפועל. בנתונים שלנו הסכום הוא 121.0, ובפועל הצטרפו 121 משתמשים (בודקים ב-R עם sum(fitted(fit_h)))"
+    "text": "הנגזרות: איפה המקדמים?\nצעד 1: מציבים את \\(p_i\\) ב-\\(\\ell\\). משתמשים ב-\\(\\ln\\frac{p_i}{1 - p_i} = \\beta_0 + \\beta_1 x_i\\) וב-\\(1 - p_i = \\frac{1}{1 + e^{\\beta_0 + \\beta_1 x_i}}\\):\n\n\\[\n\\ell = \\sum_i\\left[y_i \\ln\\frac{p_i}{1 - p_i} + \\ln(1 - p_i)\\right]\n= \\sum_i\\left[y_i(\\beta_0 + \\beta_1 x_i) - \\ln\\left(1 + e^{\\beta_0 + \\beta_1 x_i}\\right)\\right]\n\\]\n\n\nצעד 2: גוזרים. הנגזרת של \\(\\ln(1 + e^{\\beta_0 + \\beta_1 x_i})\\) לפי \\(\\beta_0\\) היא \\(\\frac{e^{\\beta_0 + \\beta_1 x_i}}{1 + e^{\\beta_0 + \\beta_1 x_i}} = p_i\\), ולפי \\(\\beta_1\\) היא \\(x_i p_i\\):\n\n\n\\[\n\\frac{\\partial \\ell}{\\partial \\beta_0} = \\sum_i \\left[y_i - \\frac{e^{\\beta_0 + \\beta_1 x_i}}{1 + e^{\\beta_0 + \\beta_1 x_i}}\\right] = \\sum_i (y_i - p_i)\n\\qquad\n\\frac{\\partial \\ell}{\\partial \\beta_1} = \\sum_i x_i\\left[y_i - \\frac{e^{\\beta_0 + \\beta_1 x_i}}{1 + e^{\\beta_0 + \\beta_1 x_i}}\\right] = \\sum_i x_i (y_i - p_i)\n\\]\n\n\nצעד 3: משווים לאפס. שתי משוואות בשני נעלמים:\n\n\n\\[\n\\sum_i y_i = \\sum_i \\frac{1}{1 + e^{-(\\beta_0 + \\beta_1 x_i)}}\n\\qquad\\qquad\n\\sum_i x_i y_i = \\sum_i \\frac{x_i}{1 + e^{-(\\beta_0 + \\beta_1 x_i)}}\n\\]\n\n\nאין פתרון סגור: המקדמים נמצאים בתוך מעריך, בתוך שבר, בתוך סכום. אי אפשר לבודד אותם כמו בריבועים פחותים. פותרים בשיטה איטרטיבית, Newton–Raphson. ב-R זה Number of Fisher Scoring iterations בפלט\nפירוש המשוואה הראשונה: סכום ההסתברויות החזויות שווה למספר המצטרפים בפועל. בנתונים שלנו הסכום הוא 121.0, ובפועל הצטרפו 121 משתמשים (בודקים ב-R עם sum(fitted(fit_h)))"
   },
   {
     "objectID": "lectures/08-logistic-regression-slides.html#ב-r-glm",
@@ -6297,21 +6395,21 @@
     "href": "lectures/08-logistic-regression-slides.html#איך-קוראים-את-הפלט",
     "title": "8. רגרסיה לוגיסטית",
     "section": "איך קוראים את הפלט",
-    "text": "איך קוראים את הפלט\n\nhours, \\(\\hat\\beta_1 = 0.391\\): כל שעה מעלה את ה-logit ב-0.391. יחס הסיכויים: \\(e^{0.391} = 1.48\\), כל שעה מגדילה את ה-odds ב-48%\nz value = Estimate / Std. Error: מבחן Wald. תחת \\(H_0: \\beta_1 = 0\\), \\(z \\sim N(0, 1)\\) בקירוב. כאן \\(z = 8.65\\)\nהחציון: \\(x_{50} = 2.892 / 0.391 = 7.4\\) שעות. מתחת לזה, רוב המשתמשים לא נרשמים\nרווח סמך ל-OR: קודם ל-\\(\\beta_1\\), ואז \\(e^{(\\cdot)}\\) על שני הקצוות:\n\n\\[\ne^{0.3908 \\pm 1.96 \\cdot 0.0452} = [1.35,\\ 1.61]\n\\]\n\nNull deviance, Residual deviance, AIC: על אלה בשקף הבא"
+    "text": "איך קוראים את הפלט\n\nhours, \\(\\hat\\beta_1 = 0.391\\): כל שעה מעלה את ה-logit ב-0.391. יחס הסיכויים: \\(e^{0.391} = 1.48\\), כל שעה מגדילה את ה-odds ב-48%\nz value = Estimate / Std. Error: מבחן Wald. תחת \\(H_0: \\beta_1 = 0\\), \\(z \\sim N(0, 1)\\) בקירוב. כאן \\(z = 8.65\\)\nנקודת ה-50%: כמה שעות צריך להאזין כדי שהסיכוי להירשם יהיה בדיוק חצי? כש-\\(p = 0.5\\), ה-odds שווים 1 וה-logit שווה 0:\n\n\\[\n-2.892 + 0.391 \\cdot x = 0 \\quad\\Rightarrow\\quad x_{50} = \\frac{2.892}{0.391} = 7.4 \\text{ hours}\n\\]\n\nהפירוש: מי שהאזין פחות מ-7.4 שעות, סביר יותר שלא יירשם. מי שהאזין יותר, סביר יותר שיירשם\nרווח סמך ל-OR: קודם ל-\\(\\beta_1\\), ואז \\(e^{(\\cdot)}\\) על שני הקצוות:\n\n\\[\ne^{0.3908 \\pm 1.96 \\cdot 0.0452} = [1.35,\\ 1.61]\n\\]\n\nNull deviance, Residual deviance, AIC: על אלה בשקף הבא"
   },
   {
     "objectID": "lectures/08-logistic-regression-slides.html#deviance-ומבחן-למובהקות-המודל",
     "href": "lectures/08-logistic-regression-slides.html#deviance-ומבחן-למובהקות-המודל",
     "title": "8. רגרסיה לוגיסטית",
     "section": "Deviance ומבחן למובהקות המודל",
-    "text": "Deviance ומבחן למובהקות המודל\nDeviance: \\(D = -2\\ell(\\hat{\\boldsymbol\\beta})\\), כש-\\(\\ell\\) היא הלוג-נראות במקסימום. ככל שהמודל מתאים יותר, \\(D\\) קטן יותר. זה המקביל של \\(SS_E\\).\n\n\n\n\n\n\n\n\n\nמודל\nמה יש בו\nDeviance\ndf\n\n\n\n\nמודל האפס (null)\nרק \\(\\beta_0\\): אותה הסתברות לכולם\n\\(D_0 = 490.37\\)\n\\(n - 1 = 399\\)\n\n\nהמודל שלנו\n\\(\\beta_0 + \\beta_1 x\\)\n\\(D_1 = 379.38\\)\n\\(n - 2 = 398\\)\n\n\n\nמבחן יחס הנראות (likelihood ratio test) ל-\\(H_0: \\beta_1 = \\dots = \\beta_k = 0\\):\n\\[\nG = D_0 - D_1 = 490.37 - 379.38 = 111.00 \\;\\sim\\; \\chi^2_k \\text{ תחת } H_0\n\\]\n\n\\(k = 1\\) (מספר המשתנים המסבירים). \\(\\chi^2_{0.95;\\,1} = 3.84\\), ו-\\(G = 111.0\\) גדול בהרבה: המודל מובהק\nזה המקביל של מבחן F לכל המודל ברגרסיה לינארית\nAIC \\(= D_1 + 2(k + 1) = 379.38 + 4 = 383.4\\): להשוואה בין מודלים. נמוך יותר = טוב יותר"
+    "text": "Deviance ומבחן למובהקות המודל\nDeviance: \\(D = -2\\ell(\\hat{\\boldsymbol\\beta})\\), כש-\\(\\ell\\) היא הלוג-נראות במקסימום. ככל שהמודל מתאים יותר, \\(D\\) קטן יותר. זה המקביל של \\(SS_E\\).\n\n\n\n\n\n\n\n\n\nמודל\nמה יש בו\nDeviance\ndf\n\n\n\n\nמודל האפס (null)\nרק \\(\\beta_0\\): אותה הסתברות לכולם\n\\(D_0 = 490.37\\)\n\\(n - 1 = 399\\)\n\n\nהמודל שלנו\n\\(\\beta_0 + \\beta_1 x\\)\n\\(D_1 = 379.38\\)\n\\(n - 2 = 398\\)\n\n\n\nמבחן יחס הנראות (likelihood ratio test) ל-\\(H_0: \\beta_1 = \\dots = \\beta_k = 0\\):\n\\[\nG = D_0 - D_1 = 490.37 - 379.38 = 111.00 \\;\\sim\\; \\chi^2_k \\text{ תחת } H_0\n\\]\n\n\\(k = 1\\) (מספר המשתנים המסבירים). \\(\\chi^2_{0.95;\\,1} = 3.84\\), ו-\\(G = 111.0\\) גדול בהרבה: המודל מובהק\nזה המקביל של מבחן F לכל המודל ברגרסיה לינארית\nAIC, להשוואה בין מודלים. נמוך יותר עדיף: \\(\\text{AIC} = D_1 + 2(k + 1) = 379.38 + 4 = 383.4\\)"
   },
   {
     "objectID": "lectures/08-logistic-regression-slides.html#אותו-מבחן-ב-r",
     "href": "lectures/08-logistic-regression-slides.html#אותו-מבחן-ב-r",
     "title": "8. רגרסיה לוגיסטית",
     "section": "אותו מבחן ב-R",
-    "text": "אותו מבחן ב-R\n\nanova(fit_h, test = \"Chisq\")\n\nAnalysis of Deviance Table\n\nModel: binomial, link: logit\n\nResponse: converted\n\nTerms added sequentially (first to last)\n\n      Df Deviance Resid. Df Resid. Dev Pr(&gt;Chi)    \nNULL                    399        490             \nhours  1      111       398        379   &lt;2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nc(G = fit_h$null.deviance - fit_h$deviance, chi2_crit = qchisq(0.95, df = 1))\n\n        G chi2_crit \n  110.997     3.841 \n\n\n\nשורת hours: העמודה Deviance היא \\(G\\), הירידה ב-deviance כשמוסיפים את המשתנה. Resid. Dev הוא \\(D\\) אחרי ההוספה\nכמו anova() של מודל לינארי, גם כאן המשתנים נכנסים לפי הסדר בנוסחה. עם כמה משתנים, כל שורה בודקת את התרומה של המשתנה בנוסחה אחרי הקודמים. נשתמש בזה בחלק ב למבחן חלקי"
+    "text": "אותו מבחן ב-R\nאת שני ה-deviance קוראים מהשורות התחתונות של summary(fit_h):\n    Null deviance: 490.37  on 399  degrees of freedom\nResidual deviance: 379.38  on 398  degrees of freedom\n\ns_h &lt;- summary(fit_h)\nG_h  &lt;- s_h$null.deviance - s_h$deviance\ndf_h &lt;- s_h$df.null - s_h$df.residual\nc(G = G_h, df = df_h, chi2_crit = qchisq(0.95, df_h), p_value = pchisq(G_h, df_h, lower.tail = FALSE))\n\n        G        df chi2_crit   p_value \n1.110e+02 1.000e+00 3.841e+00 5.926e-26 \n\n\n\nדרגות החופש של המבחן = ההפרש בין דרגות החופש של שתי השורות: \\(399 - 398 = 1\\), מספר המשתנים המסבירים\nsummary() לא מדפיס את ה-p-value של המבחן הזה. מחשבים אותו בעצמנו עם pchisq(G, df, lower.tail = FALSE)\nעם משתנה אחד מבחן deviance ומבחן Wald בודקים את אותה השערה (\\(\\beta_1 = 0\\)). בדרך כלל הם מסכימים, אבל המספרים לא זהים: \\(G = 111.0\\) מול \\(z^2 = 74.9\\)\nמבחן חלקי: מתאימים שני מודלים, עם המשתנה ובלעדיו, ומשווים את ה-Residual deviance שלהם. נראה את זה בתרגיל המסכם"
   },
   {
     "objectID": "lectures/08-logistic-regression-slides.html#חיזוי-מי-בסיכון",
@@ -6321,17 +6419,115 @@
     "text": "חיזוי: מי בסיכון?\n\npredict(fit_h, newdata = tibble(hours = c(2, 5, 8, 12)), type = \"response\") |&gt; round(3)\n\n    1     2     3     4 \n0.108 0.281 0.558 0.858 \n\n\n\ntype = \"response\" מחזיר הסתברות. בלי זה, predict() מחזיר את ה-logit\nביד, למשתמש שהאזין 5 שעות: \\(\\text{logit} = -2.892 + 0.391 \\cdot 5 = -0.938\\), ולכן \\(p = \\frac{1}{1 + e^{0.938}} = 0.281\\)\nההחלטה העסקית: משתמש שהאזין עד 5 שעות נרשם בסיכוי של פחות מ-30%. הוא מועמד לתזכורת או להמלצה אישית. אבל זהירות: גם כאן אלה נתוני תצפית. משתמש שמאזין הרבה כנראה אוהב ספרי שמע מלכתחילה. כדי לדעת אם תזכורת גורמת להרשמה, צריך ניסוי"
   },
   {
-    "objectID": "lectures/08-logistic-regression-slides.html#בחלק-ב",
-    "href": "lectures/08-logistic-regression-slides.html#בחלק-ב",
+    "objectID": "lectures/08-logistic-regression-slides.html#תרגיל-מי-יבטל-את-המנוי",
+    "href": "lectures/08-logistic-regression-slides.html#תרגיל-מי-יבטל-את-המנוי",
     "title": "8. רגרסיה לוגיסטית",
-    "section": "בחלק ב",
-    "text": "בחלק ב\n\nכמה משתנים מסבירים: שעות האזנה וגם סוג הספר הראשון. פירוש של OR “כשהשאר קבוע”\nמבחן deviance חלקי: האם משתנה אחד תורם, בנוכחות האחרים. המקביל של מבחן F חלקי\nסיווג: מהסתברות להחלטה. סף, מטריצת בלבול (confusion matrix), רגישות וסגוליות\nמה יכול להשתבש: הפרדה מלאה (separation), אירועים נדירים, ובלבול בין odds להסתברות"
+    "section": "תרגיל: מי יבטל את המנוי?",
+    "text": "תרגיל: מי יבטל את המנוי?\nליסנה רוצה לדעת מי מבטל את המנוי בתום החודש הראשון בתשלום, כדי לכוון הצעות שימור. נדגמו 500 מנויים חדשים, מתוכם 153 (31%) ביטלו.\n\n\n\n\n\n\n\nמשתנה\nתיאור\n\n\n\n\ncancelled\n1 אם המנוי ביטל בתום החודש הראשון, 0 אחרת\n\n\nhours\nשעות האזנה בחודש הראשון\n\n\nplan\nסוג המנוי: basic (בסיסי), premium (פרימיום), family (משפחתי)\n\n\npromo\nyes אם המנוי נרשם דרך קופון הנחה, no אחרת\n\n\n\nהאנליסט הריץ את המודל glm(cancelled ~ hours + plan + promo, family = binomial, data = churn). הפלט בשקף הבא. בחלק מהתאים יש ???."
+  },
+  {
+    "objectID": "lectures/08-logistic-regression-slides.html#הפלט",
+    "href": "lectures/08-logistic-regression-slides.html#הפלט",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "הפלט",
+    "text": "הפלט\n\n\n\nCall:\nglm(formula = cancelled ~ hours + plan + promo, family = binomial, \n    data = churn)\n\nCoefficients:\n            Estimate Std. Error z value Pr(&gt;|z|)    \n(Intercept)   0.5054     0.2474    2.04  0.04108 *  \nhours        -0.1256     0.0227   -5.54    3e-08 ***\nplanpremium  -0.6455     0.2377   -2.72  0.00661 ** \nplanfamily   -1.0275     0.3101   -3.31  0.00092 ***\npromoyes      0.4645     0.2124     ???      ???\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n(Dispersion parameter for binomial family taken to be 1)\n\n    Null deviance: 615.86  on 499  degrees of freedom\nResidual deviance: 557.79  on 495  degrees of freedom\nAIC: 567.8\n\nNumber of Fisher Scoring iterations: 4\n\n\nבנוסף, האנליסט הריץ מודל בלי plan (רק hours ו-promo), וקיבל:\nResidual deviance: 573.39  on 497  degrees of freedom"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression-slides.html#השאלות",
+    "href": "lectures/08-logistic-regression-slides.html#השאלות",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "השאלות",
+    "text": "השאלות\nא. רשמו את המודל המשוער. מהי קטגוריית הבסיס של plan? מה הסיכוי לביטול של מנוי בסיסי, בלי קופון, שלא האזין בכלל?\nב. פרשו את המקדם של hours ואת המקדם של planfamily במונחי יחס סיכויים.\nג. השלימו את ה-z value ואת ה-p-value של promoyes. האם לקופון יש קשר מובהק לביטול, ברמת מובהקות 5%?\nד. חשבו רווח סמך של 95% ליחס הסיכויים בין מנוי משפחתי למנוי בסיסי.\nה. מה ההסתברות שמנוי פרימיום שנרשם עם קופון והאזין 8 שעות יבטל?\nו. מה יחס הסיכויים לביטול בין מנוי משפחתי למנוי פרימיום, עם אותן שעות ואותו קופון?\nז. האם המודל כולו מובהק? רשמו את ההשערות, את סטטיסטי המבחן ואת ההחלטה.\nח. האם סוג המנוי תורם להסבר הביטול, בנוכחות שעות ההאזנה והקופון?\nט. מנהלת השיווק מסיקה מסעיף ג: “הקופונים גורמים לביטולים. נפסיק לחלק אותם”. מה הבעיה במסקנה?"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression-slides.html#פתרון-אג",
+    "href": "lectures/08-logistic-regression-slides.html#פתרון-אג",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "פתרון: א–ג",
+    "text": "פתרון: א–ג\nא. \\(\\text{logit}(\\hat p) = 0.505 -0.126 \\cdot hours -0.646 \\cdot premium -1.027 \\cdot family + 0.465 \\cdot promo\\)\n\nקטגוריית הבסיס היא basic: אין לה שורה בפלט. ב-R הבסיס הוא הרמה הראשונה של ה-factor\nמנוי בסיסי, בלי קופון, 0 שעות: כל המשתנים מתאפסים ונשאר \\(\\hat\\beta_0\\), כלומר \\(\\hat p = \\frac{1}{1 + e^{-0.505}} = 0.624\\)\n\nב. hours: \\(e^{-0.126} = 0.882\\). כל שעת האזנה נוספת מקטינה את ה-odds לביטול ב-12%, כשסוג המנוי והקופון קבועים\n\nplanfamily: \\(e^{-1.027} = 0.358\\). ה-odds לביטול של מנוי משפחתי הם 0.36 מאלה של מנוי בסיסי (כשליש), עם אותן שעות ואותו קופון\n\nג. \\(z = \\dfrac{0.4645}{0.2124} = 2.187\\), ולכן \\(p = 2\\,P(Z &gt; 2.19) = 0.029\\)\n\n\\(|z| &gt; 1.96\\): דוחים את \\(H_0: \\beta_{promo} = 0\\). מי שנרשם עם קופון מבטל יותר. \\(OR = e^{0.465} = 1.59\\)"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression-slides.html#פתרון-דו",
+    "href": "lectures/08-logistic-regression-slides.html#פתרון-דו",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "פתרון: ד–ו",
+    "text": "פתרון: ד–ו\nד. קודם רווח סמך ל-\\(\\beta_{family}\\), ואז \\(e^{(\\cdot)}\\) על שני הקצוות:\n\\[\n-1.0275 \\pm 1.96 \\cdot 0.3101 = [-1.635,\\ -0.420]\n\\;\\Rightarrow\\;\nOR \\in [0.19,\\ 0.66]\n\\]\nהרווח לא כולל את 1, בהתאם ל-p-value הקטן בפלט.\nה. מציבים \\(hours = 8\\), \\(premium = 1\\), \\(family = 0\\), \\(promo = 1\\):\n\\[\n\\text{logit} = 0.5054 -0.1256 \\cdot 8 -0.6455 + 0.4645 = -0.680\n\\;\\Rightarrow\\;\n\\hat p = \\frac{1}{1 + e^{0.680}} = 0.336\n\\]\nו. בשני הפרופילים \\(hours\\) ו-\\(promo\\) זהים, ולכן הם מתבטלים בהפרש ה-logit:\n\\[\nOR_{family:premium} = e^{\\hat\\beta_{family} - \\hat\\beta_{premium}} = e^{-1.027 - (-0.646)} = e^{-0.382} = 0.68\n\\]\n\npredict(fit_c, tibble(hours = 8, plan = \"premium\", promo = \"yes\"), type = \"response\")\n\n     1 \n0.3362 \n\nexp(confint.default(fit_c)[\"planfamily\", ])\n\n 2.5 % 97.5 % \n0.1949 0.6573"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression-slides.html#פתרון-זח",
+    "href": "lectures/08-logistic-regression-slides.html#פתרון-זח",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "פתרון: ז–ח",
+    "text": "פתרון: ז–ח\nז. \\(H_0: \\beta_{hours} = \\beta_{premium} = \\beta_{family} = \\beta_{promo} = 0\\) מול \\(H_1\\): לפחות אחד שונה מ-0.\n\\[\nG = D_0 - D_1 = 615.86 - 557.79 = 58.07, \\qquad df = 499 - 495 = 4, \\qquad \\chi^2_{0.95;\\,4} = 9.49\n\\]\n\\(G &gt; 9.49\\): המודל מובהק. שימו לב ש-plan תופס שתי דרגות חופש: יש לו שני מקדמים.\nח. מבחן deviance חלקי: משווים את המודל המלא למודל המצומצם, בלי plan. \\(H_0: \\beta_{premium} = \\beta_{family} = 0\\):\n\\[\nG = D_{\\text{reduced}} - D_{\\text{full}} = 573.39 - 557.79 = 15.59, \\qquad df = 497 - 495 = 2, \\qquad \\chi^2_{0.95;\\,2} = 5.99\n\\]\n\\(G &gt; 5.99\\): סוג המנוי תורם גם אחרי שעות ההאזנה והקופון. זה המקביל של מבחן F חלקי ברגרסיה לינארית.\n\nG_all &lt;- summary(fit_c)$null.deviance - summary(fit_c)$deviance\nG_plan &lt;- summary(fit_c0)$deviance - summary(fit_c)$deviance\nc(p_model = pchisq(G_all, df = 4, lower.tail = FALSE), p_plan = pchisq(G_plan, df = 2, lower.tail = FALSE))\n\n  p_model    p_plan \n7.383e-12 4.111e-04"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression-slides.html#פתרון-ט-והתמונה-המלאה",
+    "href": "lectures/08-logistic-regression-slides.html#פתרון-ט-והתמונה-המלאה",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "פתרון: ט, והתמונה המלאה",
+    "text": "פתרון: ט, והתמונה המלאה\n\nט. אלה נתוני תצפית: הקופון לא חולק באקראי. מי שנרשם דרך קופון הוא כנראה צייד מבצעים, שמראש פחות מחויב לשירות. ייתכן שבלי הקופון הוא לא היה נרשם בכלל. ה-OR מתאר קשר, לא סיבה. כדי לדעת אם הקופון גורם לביטולים, צריך ניסוי: לחלק קופונים באקראי ולהשוות."
+  },
+  {
+    "objectID": "lectures/08-logistic-regression-slides.html#מהסתברות-להחלטה",
+    "href": "lectures/08-logistic-regression-slides.html#מהסתברות-להחלטה",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "מהסתברות להחלטה",
+    "text": "מהסתברות להחלטה\nהמודל נותן הסתברות לביטול. צוות השימור צריך החלטה: למי לשלוח הצעת שימור? כלל פשוט: בוחרים סף (threshold) \\(t\\), ומסווגים “יבטל” כל מנוי עם \\(\\hat p_i \\ge t\\).\n\nchurn$p_hat &lt;- fitted(fit_c)                        # predicted probability per subscriber\nchurn$pred  &lt;- as.integer(churn$p_hat &gt;= 0.5)       # threshold 0.5\ntable(actual = churn$cancelled, predicted = churn$pred)\n\n      predicted\nactual   0   1\n     0 320  27\n     1 127  26\n\n\nמטריצת הבלבול (confusion matrix): כל מנוי נופל באחד מארבעה תאים.\n\n\n\n\n\n\n\n\n\nחזוי: לא יבטל (0)\nחזוי: יבטל (1)\n\n\n\n\nבפועל: לא ביטל (0)\nTN = 320: שלילי אמיתי\nFP = 27: חיובי שגוי, הצעה מיותרת\n\n\nבפועל: ביטל (1)\nFN = 127: שלילי שגוי, מנוי שאיבדנו\nTP = 26: חיובי אמיתי"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression-slides.html#מדדים-ממטריצת-הבלבול",
+    "href": "lectures/08-logistic-regression-slides.html#מדדים-ממטריצת-הבלבול",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "מדדים ממטריצת הבלבול",
+    "text": "מדדים ממטריצת הבלבול\n\n\n\n\n\n\n\n\n\nמדד\nנוסחה\nהשאלה שהוא עונה עליה\nבסף 0.5\n\n\n\n\nדיוק (accuracy)\n\\(\\frac{TP + TN}{n}\\)\nכמה מהסיווגים נכונים?\n\\(\\frac{26 + 320}{500} = 0.692\\)\n\n\nרגישות (sensitivity, recall, TPR)\n\\(\\frac{TP}{TP + FN}\\)\nכמה מהמבטלים תפסנו?\n\\(\\frac{26}{153} = 0.170\\)\n\n\nסגוליות (specificity, TNR)\n\\(\\frac{TN}{TN + FP}\\)\nכמה מהנשארים זיהינו כנשארים?\n\\(\\frac{320}{347} = 0.922\\)\n\n\nדיוק חיובי (precision, PPV)\n\\(\\frac{TP}{TP + FP}\\)\nמתוך מי שסימנו, כמה באמת ביטלו?\n\\(\\frac{26}{53} = 0.491\\)\n\n\n\n\nהדיוק מטעה כאן: 31% מהמנויים ביטלו. “מודל” שאומר תמיד “לא יבטל” מקבל דיוק של 0.694, יותר מהמודל שלנו, ולא תופס אף מבטל\nבסף 0.5 תפסנו רק 17% מהמבטלים. מעט מאוד מנויים מגיעים להסתברות חזויה של חצי\nשיעור החיוביים השגויים (false positive rate): \\(\\text{FPR} = \\frac{FP}{FP + TN} = 1 - \\text{specificity}\\). נצטרך אותו לעקומת ROC"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression-slides.html#הזזת-הסף",
+    "href": "lectures/08-logistic-regression-slides.html#הזזת-הסף",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "הזזת הסף",
+    "text": "הזזת הסף\n\nmetrics_at &lt;- function(t) {\n  pred &lt;- churn$p_hat &gt;= t; y &lt;- churn$cancelled == 1\n  tibble(threshold = t, TP = sum(pred & y), FN = sum(!pred & y), FP = sum(pred & !y), TN = sum(!pred & !y)) |&gt;\n    mutate(accuracy = (TP + TN) / nrow(churn), sensitivity = TP / (TP + FN),\n           specificity = TN / (TN + FP), precision = TP / (TP + FP))\n}\nmap_dfr(c(0.2, 0.3, 0.4, 0.5), metrics_at) |&gt; mutate(across(accuracy:precision, \\(x) round(x, 3)))\n\n# A tibble: 4 × 9\n  threshold    TP    FN    FP    TN accuracy sensitivity specificity precision\n      &lt;dbl&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt;    &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;     &lt;dbl&gt;\n1       0.2   131    22   219   128    0.518       0.856       0.369     0.374\n2       0.3   114    39   142   205    0.638       0.745       0.591     0.445\n3       0.4    76    77    72   275    0.702       0.497       0.793     0.514\n4       0.5    26   127    27   320    0.692       0.17        0.922     0.491\n\n\n\nהורדת הסף: מסמנים יותר מנויים. הרגישות עולה, והסגוליות והדיוק החיובי יורדים. אין סף שמשפר את כולם\nהסף הוא החלטה עסקית, לא סטטיסטית. אם הצעת שימור עולה 10 ₪ ומנוי שאבד עולה 300 ₪, חיובי שגוי זול בהרבה משלילי שגוי. כדאי סף נמוך, למשל 0.3\n0.5 הוא לא “הסף הנכון”. הוא מתאים רק כששתי הטעויות עולות אותו דבר"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression-slides.html#עקומת-roc",
+    "href": "lectures/08-logistic-regression-slides.html#עקומת-roc",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "עקומת ROC",
+    "text": "עקומת ROC\n\n\nROC: הרגישות (ציר אנכי) מול שיעור החיוביים השגויים (ציר אופקי), לכל הספים. מתחילים ב-\\((0, 0)\\) (סף 1: אף אחד לא מסומן) ומגיעים ל-\\((1, 1)\\) (סף 0: כולם מסומנים)\nAUC (השטח מתחת לעקומה): 0.5 = ניחוש אקראי, 1 = הפרדה מושלמת. כאן 0.70"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression-slides.html#מה-auc-מודד",
+    "href": "lectures/08-logistic-regression-slides.html#מה-auc-מודד",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "מה AUC מודד?",
+    "text": "מה AUC מודד?\nAUC = ההסתברות שמבטל אקראי יקבל מהמודל הסתברות גבוהה יותר מנשאר אקראי.\nזה בדיוק הסטטיסטי של Mann–Whitney מההרצאה הראשונה, מחולק במספר הזוגות:\n\\[\nAUC = \\frac{U}{n_1 n_0}, \\qquad U = R_1 - \\frac{n_1(n_1 + 1)}{2}\n\\]\nכש-\\(R_1\\) הוא סכום הדרגות של המבטלים בדירוג המשותף של כל ה-\\(\\hat p_i\\).\n\nr_all &lt;- rank(churn$p_hat)\nn1 &lt;- sum(churn$cancelled == 1); n0 &lt;- sum(churn$cancelled == 0)\nU &lt;- sum(r_all[churn$cancelled == 1]) - n1 * (n1 + 1) / 2\nc(U = U, n1 = n1, n0 = n0, AUC = U / (n1 * n0))\n\n        U        n1        n0       AUC \n37376.500   153.000   347.000     0.704 \n\n\n\nAUC לא תלוי בסף. הוא מודד כמה טוב המודל מדרג את המנויים. הוא לא אומר באיזה סף להשתמש\nAUC של 0.70: בערך ב-70% מהזוגות (מבטל, נשאר), המבטל דורג גבוה יותר. מודל סביר, רחוק ממושלם"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression-slides.html#עקומת-precisionrecall",
+    "href": "lectures/08-logistic-regression-slides.html#עקומת-precisionrecall",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "עקומת Precision–Recall",
+    "text": "עקומת Precision–Recall\n\n\nהציר האופקי: כמה מהמבטלים תפסנו. הציר האנכי: כמה מהמסומנים באמת ביטלו\nמתי להעדיף אותה על ROC: כשהמקרים החיוביים נדירים (הונאות, תקלות, מחלות נדירות). ROC יכולה להיראות מצוין גם כשרוב הסימונים הם אזעקות שווא, כי ה-FPR מחולק במספר עצום של שליליים\nקו הבסיס הוא שיעור החיוביים, לא 0.5. כאן 0.31"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression-slides.html#תרגיל-זיהוי-הונאות",
+    "href": "lectures/08-logistic-regression-slides.html#תרגיל-זיהוי-הונאות",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "תרגיל: זיהוי הונאות",
+    "text": "תרגיל: זיהוי הונאות\nמודל לוגיסטי לזיהוי עסקאות חשודות הופעל על 10,000 עסקאות, מתוכן 100 הונאות. בסף 0.2 התקבל:\n\n\n\n\nחזוי: תקינה\nחזוי: הונאה\n\n\n\n\nבפועל: תקינה\n9,405\n495\n\n\nבפועל: הונאה\n20\n80\n\n\n\n\nחשבו דיוק, רגישות, סגוליות ו-precision\nמנהל הסיכונים אומר: “דיוק של 95%, מצוין”. מה דעתכם?\nכל בדיקה ידנית של עסקה מסומנת עולה 20 ₪, וכל הונאה שלא נתפסה עולה 2,000 ₪. מה העלות הכוללת? מה העלות אם לא מסמנים אף עסקה?\n\n\nפתרון.\n\nדיוק: \\(\\frac{80 + 9405}{10000} = 0.949\\). רגישות: \\(\\frac{80}{100} = 0.80\\). סגוליות: \\(\\frac{9405}{9900} = 0.95\\). דיוק חיובי: \\(\\frac{80}{575} = 0.139\\)\n“לא לסמן אף עסקה” נותן דיוק של 0.99. הדיוק חסר משמעות כשהחיוביים נדירים. הבעיה האמיתית: רק 14% מהמסומנים הם הונאות, כלומר 6 מכל 7 בדיקות מיותרות\nעם המודל: \\(575 \\cdot 20 + 20 \\cdot 2000 = 51{,}500\\) ₪. בלי סימון: \\(100 \\cdot 2000 = 200{,}000\\) ₪. המודל משתלם, למרות ה-precision הנמוך"
+  },
+  {
+    "objectID": "lectures/08-logistic-regression-slides.html#מה-יכול-להשתבש-בסיווג",
+    "href": "lectures/08-logistic-regression-slides.html#מה-יכול-להשתבש-בסיווג",
+    "title": "8. רגרסיה לוגיסטית",
+    "section": "מה יכול להשתבש בסיווג",
+    "text": "מה יכול להשתבש בסיווג\n\nהערכה על נתוני האימון: כל המדדים כאן חושבו על אותם נתונים שעליהם אמדנו את המודל. זו הערכה אופטימית. בפועל מחלקים לנתוני אימון ובדיקה (train/test split), ומדווחים את המדדים על נתוני הבדיקה\nדיוק עם קבוצות לא מאוזנות: כשהחיוביים נדירים, דיוק גבוה לא אומר כלום. מדווחים רגישות ו-precision, או את שתי העקומות\nסף 0.5 כברירת מחדל: הסף צריך לשקף את העלויות של שתי הטעויות ואת התקציב (כמה הצעות שימור אפשר לשלוח)\nAUC גבוה ≠ הסתברויות נכונות: AUC בודק רק את הסדר. אם מתכננים תקציב לפי ההסתברויות עצמן, צריך לבדוק גם שהן מכוילות (calibration): בין המנויים עם \\(\\hat p \\approx 0.3\\), האם באמת כ-30% ביטלו?"
   },
   {
     "objectID": "lectures/08-logistic-regression-slides.html#מה-לקחת-מההרצאה",
     "href": "lectures/08-logistic-regression-slides.html#מה-לקחת-מההרצאה",
     "title": "8. רגרסיה לוגיסטית",
     "section": "מה לקחת מההרצאה",
-    "text": "מה לקחת מההרצאה\n\n\n\n\n\n\n\n\nהשאלה\nהכלי\nב-R\n\n\n\n\nתגובה בינארית\n\\(\\text{logit}(p) = \\beta_0 + \\beta_1 x\\), \\(OR = e^{\\beta_1}\\)\nglm(y ~ x, family = binomial)\n\n\nמה המשמעות של המקדם?\n\\(e^{\\beta_1}\\) מכפיל את ה-odds, לא את ההסתברות\nexp(coef(fit))\n\n\nהאם המודל הלוגיסטי מובהק?\n\\(G = D_0 - D_1 \\sim \\chi^2_k\\)\nanova(fit, test = \"Chisq\")\n\n\nמה ההסתברות למשתמש חדש?\n\\(p = 1 / (1 + e^{-(\\hat\\beta_0 + \\hat\\beta_1 x)})\\)\npredict(fit, type = \"response\")"
+    "text": "מה לקחת מההרצאה\n\n\n\n\n\n\n\n\nהשאלה\nהכלי\nב-R\n\n\n\n\nתגובה בינארית\n\\(\\text{logit}(p) = \\beta_0 + \\beta_1 x\\), \\(OR = e^{\\beta_1}\\)\nglm(y ~ x, family = binomial)\n\n\nמה המשמעות של המקדם?\n\\(e^{\\beta_1}\\) מכפיל את ה-odds, לא את ההסתברות\nexp(coef(fit))\n\n\nהאם המודל הלוגיסטי מובהק?\n\\(G = D_0 - D_1 \\sim \\chi^2_k\\)\nsummary(fit), ואז pchisq(G, k, lower.tail = FALSE)\n\n\nהאם משתנה תורם בנוכחות האחרים?\n\\(G = D_{\\text{reduced}} - D_{\\text{full}} \\sim \\chi^2_{\\Delta df}\\)\nResidual deviance של שני המודלים\n\n\nמה ההסתברות למשתמש חדש?\n\\(p = 1 / (1 + e^{-(\\hat\\beta_0 + \\hat\\beta_1 x)})\\)\npredict(fit, type = \"response\")\n\n\nאיך מהסתברות להחלטה?\nסף \\(t\\), מטריצת בלבול, רגישות, סגוליות, precision\ntable(actual, p_hat &gt;= t)\n\n\nכמה טוב המודל מדרג?\nROC, \\(AUC = U / (n_1 n_0)\\)\nrank() על ההסתברויות החזויות"
   }
 ]

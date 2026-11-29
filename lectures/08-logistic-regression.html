@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-df99d872f4c54f7aa56ff7441a5fca8a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5797534ee9925ab393f5668b2bb5d8a1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-a39f30abd484cb844c0809dea7c6e511.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-5797534ee9925ab393f5668b2bb5d8a1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9e4085d24a3cd2353716fada89707f24.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-46b8634e85de03ed2fd3669700cb3f8d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-9e4085d24a3cd2353716fada89707f24.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -448,7 +448,27 @@ window.Quarto = {
   <li><a href="#deviance-ומבחן-למובהקות-המודל" id="toc-deviance-ומבחן-למובהקות-המודל" class="nav-link" data-scroll-target="#deviance-ומבחן-למובהקות-המודל"><span class="en">Deviance</span> ומבחן למובהקות המודל</a></li>
   <li><a href="#אותו-מבחן-ב-r" id="toc-אותו-מבחן-ב-r" class="nav-link" data-scroll-target="#אותו-מבחן-ב-r">אותו מבחן ב-R</a></li>
   <li><a href="#חיזוי-מי-בסיכון" id="toc-חיזוי-מי-בסיכון" class="nav-link" data-scroll-target="#חיזוי-מי-בסיכון">חיזוי: מי בסיכון?</a></li>
-  <li><a href="#בחלק-ב" id="toc-בחלק-ב" class="nav-link" data-scroll-target="#בחלק-ב">בחלק ב</a></li>
+  </ul></li>
+  <li><a href="#תרגיל-מסכם" id="toc-תרגיל-מסכם" class="nav-link" data-scroll-target="#תרגיל-מסכם">תרגיל מסכם</a>
+  <ul class="collapse">
+  <li><a href="#תרגיל-מי-יבטל-את-המנוי" id="toc-תרגיל-מי-יבטל-את-המנוי" class="nav-link" data-scroll-target="#תרגיל-מי-יבטל-את-המנוי">תרגיל: מי יבטל את המנוי?</a></li>
+  <li><a href="#הפלט" id="toc-הפלט" class="nav-link" data-scroll-target="#הפלט">הפלט</a></li>
+  <li><a href="#השאלות" id="toc-השאלות" class="nav-link" data-scroll-target="#השאלות">השאלות</a></li>
+  <li><a href="#פתרון-אג" id="toc-פתרון-אג" class="nav-link" data-scroll-target="#פתרון-אג">פתרון: א–ג</a></li>
+  <li><a href="#פתרון-דו" id="toc-פתרון-דו" class="nav-link" data-scroll-target="#פתרון-דו">פתרון: ד–ו</a></li>
+  <li><a href="#פתרון-זח" id="toc-פתרון-זח" class="nav-link" data-scroll-target="#פתרון-זח">פתרון: ז–ח</a></li>
+  <li><a href="#פתרון-ט-והתמונה-המלאה" id="toc-פתרון-ט-והתמונה-המלאה" class="nav-link" data-scroll-target="#פתרון-ט-והתמונה-המלאה">פתרון: ט, והתמונה המלאה</a></li>
+  </ul></li>
+  <li><a href="#סיווג-classification" id="toc-סיווג-classification" class="nav-link" data-scroll-target="#סיווג-classification">סיווג (<span class="en">Classification</span>)</a>
+  <ul class="collapse">
+  <li><a href="#מהסתברות-להחלטה" id="toc-מהסתברות-להחלטה" class="nav-link" data-scroll-target="#מהסתברות-להחלטה">מהסתברות להחלטה</a></li>
+  <li><a href="#מדדים-ממטריצת-הבלבול" id="toc-מדדים-ממטריצת-הבלבול" class="nav-link" data-scroll-target="#מדדים-ממטריצת-הבלבול">מדדים ממטריצת הבלבול</a></li>
+  <li><a href="#הזזת-הסף" id="toc-הזזת-הסף" class="nav-link" data-scroll-target="#הזזת-הסף">הזזת הסף</a></li>
+  <li><a href="#עקומת-roc" id="toc-עקומת-roc" class="nav-link" data-scroll-target="#עקומת-roc">עקומת <span class="en">ROC</span></a></li>
+  <li><a href="#מה-auc-מודד" id="toc-מה-auc-מודד" class="nav-link" data-scroll-target="#מה-auc-מודד">מה <span class="en">AUC</span> מודד?</a></li>
+  <li><a href="#עקומת-precisionrecall" id="toc-עקומת-precisionrecall" class="nav-link" data-scroll-target="#עקומת-precisionrecall">עקומת <span class="en">Precision–Recall</span></a></li>
+  <li><a href="#תרגיל-זיהוי-הונאות" id="toc-תרגיל-זיהוי-הונאות" class="nav-link" data-scroll-target="#תרגיל-זיהוי-הונאות">תרגיל: זיהוי הונאות</a></li>
+  <li><a href="#מה-יכול-להשתבש-בסיווג" id="toc-מה-יכול-להשתבש-בסיווג" class="nav-link" data-scroll-target="#מה-יכול-להשתבש-בסיווג">מה יכול להשתבש בסיווג</a></li>
   </ul></li>
   <li><a href="#סיכום" id="toc-סיכום" class="nav-link" data-scroll-target="#סיכום">סיכום</a>
   <ul class="collapse">
@@ -481,7 +501,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">פורסם</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">22 בנובמבר 2026</p>
+      <p class="date">29 בנובמבר 2026</p>
     </div>
   </div>
   
@@ -502,6 +522,8 @@ window.Quarto = {
 <li>יחס סיכויים (<span class="en">odds ratio</span>) ופירוש המקדמים</li>
 <li>אמידה בנראות מקסימלית, הפלט של <code>glm()</code> ומבחן <span class="en">deviance</span></li>
 </ul></li>
+<li><strong>תרגיל מסכם בסגנון מבחן:</strong> ביטול מנויים, עם כמה משתנים מסבירים</li>
+<li><strong>סיווג</strong> (אם יישאר זמן): מטריצת בלבול, רגישות וסגוליות, <span class="en">precision–recall</span> ועקומת <span class="en">ROC</span></li>
 <li><strong>רגרסיה לוגיסטית, חלק ב:</strong> כמה משתנים מסבירים, מבחן חלקי וסיווג</li>
 </ul>
 </section>
@@ -513,7 +535,7 @@ window.Quarto = {
 <p><strong>השאלה העסקית:</strong> האם כמות ההאזנה בשבוע הניסיון מנבאת הרשמה? אם כן, אפשר לזהות מוקדם משתמשים “בסיכון”, ולשלוח להם תזכורת או המלצה.</p>
 <ul>
 <li><strong>התגובה:</strong> <span class="math inline">\(Y_i = 1\)</span> אם המשתמש נרשם, <span class="math inline">\(Y_i = 0\)</span> אם לא. <strong>משתנה בינארי</strong></li>
-<li><strong>המשתנה המסביר:</strong> <span class="math inline">\(x_i\)</span> = שעות האזנה בשבוע הניסיון</li>
+<li><strong>המשתנה המסביר:</strong> <span class="math inline">\(x_i\)</span>, שעות האזנה בשבוע הניסיון</li>
 <li><strong>המטרה:</strong> לאמוד את <span class="math inline">\(p(x) = P(Y = 1 \mid x)\)</span>, הסיכוי להירשם כפונקציה של שעות ההאזנה</li>
 </ul>
 <div class="cell" data-layout-align="center">
@@ -654,7 +676,7 @@ p_i = \frac{e^{\beta_0 + \beta_1 x_i}}{1 + e^{\beta_0 + \beta_1 x_i}} = \frac{1}
 -2.0794  0.3466  0.8889 12.3399 </code></pre>
 </div>
 </div>
-<p><code>qlogis()</code> היא פונקציית ה-<span class="en">logit</span>, ו-<code>plogis()</code> היא הפונקציה הלוגיסטית (ההפוכה לה). שימו לב שהחציון, <span class="math inline">\(x_{50} = 2.079 / 0.347 = 6\)</span>, נמצא בדיוק באמצע בין 2 ל-10. זה לא מקרי: 20% ו-80% סימטריים סביב 50%.</p>
+<p><code>qlogis()</code> היא פונקציית ה-<span class="en">logit</span>, ו-<code>plogis()</code> היא הפונקציה הלוגיסטית (ההפוכה לה). שימו לב שנקודת ה-50%, <span class="math inline">\(x_{50} = 2.079 / 0.347 = 6\)</span>, נמצא בדיוק באמצע בין 2 ל-10. זה לא מקרי: 20% ו-80% סימטריים סביב 50%.</p>
 </section>
 <section id="פירוש-המקדם-יחס-סיכויים-odds-ratio" class="level2 smaller">
 <h2 class="smaller anchored" data-anchor-id="פירוש-המקדם-יחס-סיכויים-odds-ratio">פירוש המקדם: יחס סיכויים (<span class="en">Odds ratio</span>)</h2>
@@ -729,7 +751,7 @@ first_book   0   1
 </div>
 </div>
 <ul>
-<li><span class="math inline">\(e^{\hat\beta_0}\)</span> = ה-odds בקבוצת הבסיס (אנושי). <span class="math inline">\(e^{\hat\beta_1}\)</span> = <strong>יחס הסיכויים</strong>, בדיוק החישוב הידני</li>
+<li><span class="math inline">\(e^{\hat\beta_0}\)</span> הוא ה-odds בקבוצת הבסיס (אנושי). <span class="math inline">\(e^{\hat\beta_1}\)</span> הוא <strong>יחס הסיכויים</strong>, בדיוק החישוב הידני</li>
 <li>מי שהתחיל בקול סינתטי: ה-odds שלו להירשם <strong>כחצי</strong>. זה מתיישב עם התרגיל המסכם בהרצאה הקודמת</li>
 </ul>
 </section>
@@ -749,26 +771,38 @@ L(\beta_0, \beta_1) = \prod_{i=1}^{n} p_i^{\,y_i}(1 - p_i)^{1 - y_i}
 <section id="הנגזרות-איפה-המקדמים" class="level2 smaller">
 <h2 class="smaller anchored" data-anchor-id="הנגזרות-איפה-המקדמים">הנגזרות: איפה המקדמים?</h2>
 <p><strong>צעד 1: מציבים את <span class="math inline">\(p_i\)</span> ב-<span class="math inline">\(\ell\)</span>.</strong> משתמשים ב-<span class="math inline">\(\ln\frac{p_i}{1 - p_i} = \beta_0 + \beta_1 x_i\)</span> וב-<span class="math inline">\(1 - p_i = \frac{1}{1 + e^{\beta_0 + \beta_1 x_i}}\)</span>:</p>
+<div class="fragment">
 <p><span class="math display">\[
 \ell = \sum_i\left[y_i \ln\frac{p_i}{1 - p_i} + \ln(1 - p_i)\right]
 = \sum_i\left[y_i(\beta_0 + \beta_1 x_i) - \ln\left(1 + e^{\beta_0 + \beta_1 x_i}\right)\right]
 \]</span></p>
+</div>
+<div class="fragment">
 <p><strong>צעד 2: גוזרים.</strong> הנגזרת של <span class="math inline">\(\ln(1 + e^{\beta_0 + \beta_1 x_i})\)</span> לפי <span class="math inline">\(\beta_0\)</span> היא <span class="math inline">\(\frac{e^{\beta_0 + \beta_1 x_i}}{1 + e^{\beta_0 + \beta_1 x_i}} = p_i\)</span>, ולפי <span class="math inline">\(\beta_1\)</span> היא <span class="math inline">\(x_i p_i\)</span>:</p>
+</div>
+<div class="fragment">
 <p><span class="math display">\[
 \frac{\partial \ell}{\partial \beta_0} = \sum_i \left[y_i - \frac{e^{\beta_0 + \beta_1 x_i}}{1 + e^{\beta_0 + \beta_1 x_i}}\right] = \sum_i (y_i - p_i)
 \qquad
 \frac{\partial \ell}{\partial \beta_1} = \sum_i x_i\left[y_i - \frac{e^{\beta_0 + \beta_1 x_i}}{1 + e^{\beta_0 + \beta_1 x_i}}\right] = \sum_i x_i (y_i - p_i)
 \]</span></p>
+</div>
+<div class="fragment">
 <p><strong>צעד 3: משווים לאפס.</strong> שתי משוואות בשני נעלמים:</p>
+</div>
+<div class="fragment">
 <p><span class="math display">\[
 \sum_i y_i = \sum_i \frac{1}{1 + e^{-(\beta_0 + \beta_1 x_i)}}
 \qquad\qquad
 \sum_i x_i y_i = \sum_i \frac{x_i}{1 + e^{-(\beta_0 + \beta_1 x_i)}}
 \]</span></p>
-<ul>
+</div>
+<div class="incremental">
+<ul class="incremental">
 <li><strong>אין פתרון סגור:</strong> המקדמים נמצאים בתוך מעריך, בתוך שבר, בתוך סכום. אי אפשר לבודד אותם כמו בריבועים פחותים. פותרים בשיטה איטרטיבית, <span class="en">Newton–Raphson</span>. ב-R זה <code>Number of Fisher Scoring iterations</code> בפלט</li>
 <li><strong>פירוש המשוואה הראשונה:</strong> סכום ההסתברויות החזויות שווה למספר המצטרפים בפועל. בנתונים שלנו הסכום הוא 121.0, ובפועל הצטרפו 121 משתמשים (בודקים ב-R עם <code>sum(fitted(fit_h))</code>)</li>
 </ul>
+</div>
 <p><strong>שיטת ניוטון–רפסון.</strong> מתחילים מניחוש (למשל <span class="math inline">\(\boldsymbol\beta = \mathbf 0\)</span>), ובכל צעד מעדכנים:</p>
 <p><span class="math display">\[
 \boldsymbol\beta^{(t+1)} = \boldsymbol\beta^{(t)} + (X'WX)^{-1}X'(\mathbf y - \mathbf p), \qquad W = \text{diag}\big(p_i(1 - p_i)\big)
@@ -830,7 +864,13 @@ Number of Fisher Scoring iterations: 4</code></pre>
 <ul>
 <li><strong><code>hours</code></strong>, <span class="math inline">\(\hat\beta_1 = 0.391\)</span>: כל שעה מעלה את ה-<span class="en">logit</span> ב-0.391. יחס הסיכויים: <span class="math inline">\(e^{0.391} = 1.48\)</span>, כל שעה מגדילה את ה-odds ב-48%</li>
 <li><strong><code>z value</code></strong> = <code>Estimate / Std. Error</code>: מבחן <span class="en">Wald</span>. תחת <span class="math inline">\(H_0: \beta_1 = 0\)</span>, <span class="math inline">\(z \sim N(0, 1)\)</span> בקירוב. כאן <span class="math inline">\(z = 8.65\)</span></li>
-<li><strong>החציון:</strong> <span class="math inline">\(x_{50} = 2.892 / 0.391 = 7.4\)</span> שעות. מתחת לזה, רוב המשתמשים לא נרשמים</li>
+<li><strong>נקודת ה-50%:</strong> כמה שעות צריך להאזין כדי שהסיכוי להירשם יהיה בדיוק חצי? כש-<span class="math inline">\(p = 0.5\)</span>, ה-odds שווים 1 וה-<span class="en">logit</span> שווה 0:</li>
+</ul>
+<p><span class="math display">\[
+-2.892 + 0.391 \cdot x = 0 \quad\Rightarrow\quad x_{50} = \frac{2.892}{0.391} = 7.4 \text{ hours}
+\]</span></p>
+<ul>
+<li><strong>הפירוש:</strong> מי שהאזין פחות מ-7.4 שעות, סביר יותר שלא יירשם. מי שהאזין יותר, סביר יותר שיירשם</li>
 <li><strong>רווח סמך ל-OR:</strong> קודם ל-<span class="math inline">\(\beta_1\)</span>, ואז <span class="math inline">\(e^{(\cdot)}\)</span> על שני הקצוות:</li>
 </ul>
 <p><span class="math display">\[
@@ -839,6 +879,7 @@ e^{0.3908 \pm 1.96 \cdot 0.0452} = [1.35,\ 1.61]
 <ul>
 <li><strong><code>Null deviance</code>, <code>Residual deviance</code>, <code>AIC</code></strong>: על אלה בשקף הבא</li>
 </ul>
+<p><strong>למה <span class="math inline">\(x_{50}\)</span> נקרא לפעמים “החציון”?</strong> העקומה הלוגיסטית עולה מ-0 ל-1, בדיוק כמו פונקציית התפלגות מצטברת. אפשר לחשוב שלכל משתמש יש “סף” אישי של שעות האזנה, שמעליו הוא נרשם. <span class="math inline">\(p(x)\)</span> הוא אחוז המשתמשים שהסף שלהם נמוך מ-<span class="math inline">\(x\)</span>, ו-<span class="math inline">\(x_{50}\)</span> הוא הנקודה שבה חצי מהמשתמשים כבר עברו את הסף שלהם: החציון של התפלגות הספים. זה <strong>לא</strong> החציון של שעות ההאזנה בנתונים. בניסויי מינון אותו רעיון נקרא <span class="en">ED50</span>: המינון שבו חצי מהנבדקים מגיבים.</p>
 </section>
 <section id="deviance-ומבחן-למובהקות-המודל" class="level2 smaller">
 <h2 class="smaller anchored" data-anchor-id="deviance-ומבחן-למובהקות-המודל"><span class="en">Deviance</span> ומבחן למובהקות המודל</h2>
@@ -880,43 +921,32 @@ G = D_0 - D_1 = 490.37 - 379.38 = 111.00 \;\sim\; \chi^2_k \text{ תחת } H_0
 <ul>
 <li><span class="math inline">\(k = 1\)</span> (מספר המשתנים המסבירים). <span class="math inline">\(\chi^2_{0.95;\,1} = 3.84\)</span>, ו-<span class="math inline">\(G = 111.0\)</span> גדול בהרבה: <strong>המודל מובהק</strong></li>
 <li>זה המקביל של מבחן F לכל המודל ברגרסיה לינארית</li>
-<li><strong><code>AIC</code></strong> <span class="math inline">\(= D_1 + 2(k + 1) = 379.38 + 4 = 383.4\)</span>: להשוואה בין מודלים. נמוך יותר = טוב יותר</li>
+<li><strong><code>AIC</code></strong>, להשוואה בין מודלים. נמוך יותר עדיף: <span class="math inline">\(\text{AIC} = D_1 + 2(k + 1) = 379.38 + 4 = 383.4\)</span></li>
 </ul>
 </section>
 <section id="אותו-מבחן-ב-r" class="level2 smaller">
 <h2 class="smaller anchored" data-anchor-id="אותו-מבחן-ב-r">אותו מבחן ב-R</h2>
+<p>את שני ה-<span class="en">deviance</span> קוראים מהשורות התחתונות של <code>summary(fit_h)</code>:</p>
+<pre><code>    Null deviance: 490.37  on 399  degrees of freedom
+Residual deviance: 379.38  on 398  degrees of freedom</code></pre>
 <div class="cell" data-layout-align="center">
 <details open="" class="code-fold">
 <summary>קוד</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(fit_h, <span class="at">test =</span> <span class="st">"Chisq"</span>)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>s_h <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_h)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>G_h  <span class="ot">&lt;-</span> s_h<span class="sc">$</span>null.deviance <span class="sc">-</span> s_h<span class="sc">$</span>deviance</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>df_h <span class="ot">&lt;-</span> s_h<span class="sc">$</span>df.null <span class="sc">-</span> s_h<span class="sc">$</span>df.residual</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">G =</span> G_h, <span class="at">df =</span> df_h, <span class="at">chi2_crit =</span> <span class="fu">qchisq</span>(<span class="fl">0.95</span>, df_h), <span class="at">p_value =</span> <span class="fu">pchisq</span>(G_h, df_h, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>Analysis of Deviance Table
-
-Model: binomial, link: logit
-
-Response: converted
-
-Terms added sequentially (first to last)
-
-      Df Deviance Resid. Df Resid. Dev Pr(&gt;Chi)    
-NULL                    399        490             
-hours  1      111       398        379   &lt;2e-16 ***
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
-</div>
-<details open="" class="code-fold">
-<summary>קוד</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">G =</span> fit_h<span class="sc">$</span>null.deviance <span class="sc">-</span> fit_h<span class="sc">$</span>deviance, <span class="at">chi2_crit =</span> <span class="fu">qchisq</span>(<span class="fl">0.95</span>, <span class="at">df =</span> <span class="dv">1</span>))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>        G chi2_crit 
-  110.997     3.841 </code></pre>
+<pre><code>        G        df chi2_crit   p_value 
+1.110e+02 1.000e+00 3.841e+00 5.926e-26 </code></pre>
 </div>
 </div>
 <ul>
-<li>שורת <code>hours</code>: העמודה <code>Deviance</code> היא <span class="math inline">\(G\)</span>, הירידה ב-<span class="en">deviance</span> כשמוסיפים את המשתנה. <code>Resid. Dev</code> הוא <span class="math inline">\(D\)</span> אחרי ההוספה</li>
-<li>כמו <code>anova()</code> של מודל לינארי, גם כאן המשתנים נכנסים <strong>לפי הסדר</strong> בנוסחה. עם כמה משתנים, כל שורה בודקת את התרומה של המשתנה <strong>בנוסחה אחרי הקודמים</strong>. נשתמש בזה בחלק ב למבחן חלקי</li>
+<li><strong>דרגות החופש של המבחן</strong> = ההפרש בין דרגות החופש של שתי השורות: <span class="math inline">\(399 - 398 = 1\)</span>, מספר המשתנים המסבירים</li>
+<li><strong><code>summary()</code> לא מדפיס את ה-<span class="en">p-value</span> של המבחן הזה.</strong> מחשבים אותו בעצמנו עם <code>pchisq(G, df, lower.tail = FALSE)</code></li>
+<li><strong>עם משתנה אחד</strong> מבחן <span class="en">deviance</span> ומבחן <span class="en">Wald</span> בודקים את אותה השערה (<span class="math inline">\(\beta_1 = 0\)</span>). בדרך כלל הם מסכימים, אבל המספרים לא זהים: <span class="math inline">\(G = 111.0\)</span> מול <span class="math inline">\(z^2 = 74.9\)</span></li>
+<li><strong>מבחן חלקי:</strong> מתאימים שני מודלים, עם המשתנה ובלעדיו, ומשווים את ה-<code>Residual deviance</code> שלהם. נראה את זה בתרגיל המסכם</li>
 </ul>
 </section>
 <section id="חיזוי-מי-בסיכון" class="level2 smaller">
@@ -924,7 +954,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <div class="cell" data-layout-align="center">
 <details open="" class="code-fold">
 <summary>קוד</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit_h, <span class="at">newdata =</span> <span class="fu">tibble</span>(<span class="at">hours =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">12</span>)), <span class="at">type =</span> <span class="st">"response"</span>) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit_h, <span class="at">newdata =</span> <span class="fu">tibble</span>(<span class="at">hours =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">12</span>)), <span class="at">type =</span> <span class="st">"response"</span>) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>    1     2     3     4 
@@ -937,14 +967,430 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <li><strong>ההחלטה העסקית:</strong> משתמש שהאזין עד 5 שעות נרשם בסיכוי של פחות מ-30%. הוא מועמד לתזכורת או להמלצה אישית. אבל זהירות: גם כאן אלה <strong>נתוני תצפית</strong>. משתמש שמאזין הרבה כנראה אוהב ספרי שמע מלכתחילה. כדי לדעת אם תזכורת <strong>גורמת</strong> להרשמה, צריך ניסוי</li>
 </ul>
 </section>
-<section id="בחלק-ב" class="level2 smaller">
-<h2 class="smaller anchored" data-anchor-id="בחלק-ב">בחלק ב</h2>
+</section>
+<section id="תרגיל-מסכם" class="level1">
+<h1>תרגיל מסכם</h1>
+<section id="תרגיל-מי-יבטל-את-המנוי" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="תרגיל-מי-יבטל-את-המנוי">תרגיל: מי יבטל את המנוי?</h2>
+<p>ליסנה רוצה לדעת <strong>מי מבטל את המנוי בתום החודש הראשון בתשלום</strong>, כדי לכוון הצעות שימור. נדגמו 500 מנויים חדשים, מתוכם 153 (31%) ביטלו.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>משתנה</th>
+<th>תיאור</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>cancelled</code></td>
+<td>1 אם המנוי ביטל בתום החודש הראשון, 0 אחרת</td>
+</tr>
+<tr class="even">
+<td><code>hours</code></td>
+<td>שעות האזנה בחודש הראשון</td>
+</tr>
+<tr class="odd">
+<td><code>plan</code></td>
+<td>סוג המנוי: <code>basic</code> (בסיסי), <code>premium</code> (פרימיום), <code>family</code> (משפחתי)</td>
+</tr>
+<tr class="even">
+<td><code>promo</code></td>
+<td><code>yes</code> אם המנוי נרשם דרך קופון הנחה, <code>no</code> אחרת</td>
+</tr>
+</tbody>
+</table>
+<p>האנליסט הריץ את המודל <code>glm(cancelled ~ hours + plan + promo, family = binomial, data = churn)</code>. הפלט בשקף הבא. <strong>בחלק מהתאים יש <code>???</code></strong>.</p>
+<p>הנתונים מדומים. הקוד שמייצר אותם:</p>
+<div class="cell" data-layout-align="center">
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1130</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>churn <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">hours =</span> <span class="fu">round</span>(<span class="fu">rgamma</span>(<span class="dv">500</span>, <span class="at">shape =</span> <span class="fl">2.5</span>, <span class="at">scale =</span> <span class="dv">4</span>), <span class="dv">1</span>),</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">plan  =</span> <span class="fu">factor</span>(<span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"basic"</span>, <span class="st">"premium"</span>, <span class="st">"family"</span>), <span class="dv">500</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.3</span>, <span class="fl">0.2</span>)),</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>                               <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"basic"</span>, <span class="st">"premium"</span>, <span class="st">"family"</span>)),</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">promo =</span> <span class="fu">factor</span>(<span class="fu">ifelse</span>(<span class="fu">rbinom</span>(<span class="dv">500</span>, <span class="dv">1</span>, <span class="fl">0.35</span>) <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"yes"</span>, <span class="st">"no"</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"no"</span>, <span class="st">"yes"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">cancelled =</span> <span class="fu">rbinom</span>(<span class="fu">n</span>(), <span class="dv">1</span>, <span class="fu">plogis</span>(<span class="fl">0.6</span> <span class="sc">-</span> <span class="fl">0.15</span> <span class="sc">*</span> hours <span class="sc">-</span> <span class="fl">0.6</span> <span class="sc">*</span> (plan <span class="sc">==</span> <span class="st">"premium"</span>) <span class="sc">-</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>                                             <span class="fl">1.0</span> <span class="sc">*</span> (plan <span class="sc">==</span> <span class="st">"family"</span>) <span class="sc">+</span> <span class="fl">0.6</span> <span class="sc">*</span> (promo <span class="sc">==</span> <span class="st">"yes"</span>))))</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>fit_c <span class="ot">&lt;-</span> <span class="fu">glm</span>(cancelled <span class="sc">~</span> hours <span class="sc">+</span> plan <span class="sc">+</span> promo, <span class="at">family =</span> binomial, <span class="at">data =</span> churn)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="הפלט" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="הפלט">הפלט</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+glm(formula = cancelled ~ hours + plan + promo, family = binomial, 
+    data = churn)
+
+Coefficients:
+            Estimate Std. Error z value Pr(&gt;|z|)    
+(Intercept)   0.5054     0.2474    2.04  0.04108 *  
+hours        -0.1256     0.0227   -5.54    3e-08 ***
+planpremium  -0.6455     0.2377   -2.72  0.00661 ** 
+planfamily   -1.0275     0.3101   -3.31  0.00092 ***
+promoyes      0.4645     0.2124     ???      ???
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 615.86  on 499  degrees of freedom
+Residual deviance: 557.79  on 495  degrees of freedom
+AIC: 567.8
+
+Number of Fisher Scoring iterations: 4</code></pre>
+</div>
+</div>
+<p>בנוסף, האנליסט הריץ מודל <strong>בלי</strong> <code>plan</code> (רק <code>hours</code> ו-<code>promo</code>), וקיבל:</p>
+<pre><code>Residual deviance: 573.39  on 497  degrees of freedom</code></pre>
+</section>
+<section id="השאלות" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="השאלות">השאלות</h2>
+<p>א. רשמו את המודל המשוער. מהי קטגוריית הבסיס של <code>plan</code>? מה הסיכוי לביטול של מנוי בסיסי, בלי קופון, שלא האזין בכלל?</p>
+<p>ב. פרשו את המקדם של <code>hours</code> ואת המקדם של <code>planfamily</code> במונחי יחס סיכויים.</p>
+<p>ג. השלימו את ה-<code>z value</code> ואת ה-<span class="en">p-value</span> של <code>promoyes</code>. האם לקופון יש קשר מובהק לביטול, ברמת מובהקות 5%?</p>
+<p>ד. חשבו רווח סמך של 95% ליחס הסיכויים בין מנוי משפחתי למנוי בסיסי.</p>
+<p>ה. מה ההסתברות שמנוי פרימיום שנרשם עם קופון והאזין 8 שעות יבטל?</p>
+<p>ו. מה יחס הסיכויים לביטול בין מנוי <strong>משפחתי</strong> למנוי <strong>פרימיום</strong>, עם אותן שעות ואותו קופון?</p>
+<p>ז. האם המודל כולו מובהק? רשמו את ההשערות, את סטטיסטי המבחן ואת ההחלטה.</p>
+<p>ח. האם סוג המנוי תורם להסבר הביטול, <strong>בנוכחות</strong> שעות ההאזנה והקופון?</p>
+<p>ט. מנהלת השיווק מסיקה מסעיף ג: “הקופונים גורמים לביטולים. נפסיק לחלק אותם”. מה הבעיה במסקנה?</p>
+</section>
+<section id="פתרון-אג" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="פתרון-אג">פתרון: א–ג</h2>
+<p><strong>א.</strong> <span class="math inline">\(\text{logit}(\hat p) = 0.505 -0.126 \cdot hours -0.646 \cdot premium -1.027 \cdot family + 0.465 \cdot promo\)</span></p>
 <ul>
-<li><strong>כמה משתנים מסבירים:</strong> שעות האזנה <strong>וגם</strong> סוג הספר הראשון. פירוש של OR “כשהשאר קבוע”</li>
-<li><strong>מבחן <span class="en">deviance</span> חלקי:</strong> האם משתנה אחד תורם, בנוכחות האחרים. המקביל של מבחן F חלקי</li>
-<li><strong>סיווג:</strong> מהסתברות להחלטה. סף, מטריצת בלבול (<span class="en">confusion matrix</span>), רגישות וסגוליות</li>
-<li><strong>מה יכול להשתבש:</strong> הפרדה מלאה (<span class="en">separation</span>), אירועים נדירים, ובלבול בין odds להסתברות</li>
+<li>קטגוריית הבסיס היא <code>basic</code>: אין לה שורה בפלט. ב-R הבסיס הוא הרמה הראשונה של ה-<span class="en">factor</span></li>
+<li>מנוי בסיסי, בלי קופון, 0 שעות: כל המשתנים מתאפסים ונשאר <span class="math inline">\(\hat\beta_0\)</span>, כלומר <span class="math inline">\(\hat p = \frac{1}{1 + e^{-0.505}} = 0.624\)</span></li>
 </ul>
+<p><strong>ב.</strong> <code>hours</code>: <span class="math inline">\(e^{-0.126} = 0.882\)</span>. כל שעת האזנה נוספת מקטינה את ה-odds לביטול ב-12%, <strong>כשסוג המנוי והקופון קבועים</strong></p>
+<ul>
+<li><code>planfamily</code>: <span class="math inline">\(e^{-1.027} = 0.358\)</span>. ה-odds לביטול של מנוי משפחתי הם 0.36 מאלה של מנוי בסיסי (כשליש), עם אותן שעות ואותו קופון</li>
+</ul>
+<p><strong>ג.</strong> <span class="math inline">\(z = \dfrac{0.4645}{0.2124} = 2.187\)</span>, ולכן <span class="math inline">\(p = 2\,P(Z &gt; 2.19) = 0.029\)</span></p>
+<ul>
+<li><span class="math inline">\(|z| &gt; 1.96\)</span>: <strong>דוחים את <span class="math inline">\(H_0: \beta_{promo} = 0\)</span></strong>. מי שנרשם עם קופון מבטל יותר. <span class="math inline">\(OR = e^{0.465} = 1.59\)</span></li>
+</ul>
+</section>
+<section id="פתרון-דו" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="פתרון-דו">פתרון: ד–ו</h2>
+<p><strong>ד.</strong> קודם רווח סמך ל-<span class="math inline">\(\beta_{family}\)</span>, ואז <span class="math inline">\(e^{(\cdot)}\)</span> על שני הקצוות:</p>
+<p><span class="math display">\[
+-1.0275 \pm 1.96 \cdot 0.3101 = [-1.635,\ -0.420]
+\;\Rightarrow\;
+OR \in [0.19,\ 0.66]
+\]</span></p>
+<p>הרווח לא כולל את 1, בהתאם ל-<span class="en">p-value</span> הקטן בפלט.</p>
+<p><strong>ה.</strong> מציבים <span class="math inline">\(hours = 8\)</span>, <span class="math inline">\(premium = 1\)</span>, <span class="math inline">\(family = 0\)</span>, <span class="math inline">\(promo = 1\)</span>:</p>
+<p><span class="math display">\[
+\text{logit} = 0.5054 -0.1256 \cdot 8 -0.6455 + 0.4645 = -0.680
+\;\Rightarrow\;
+\hat p = \frac{1}{1 + e^{0.680}} = 0.336
+\]</span></p>
+<p><strong>ו.</strong> בשני הפרופילים <span class="math inline">\(hours\)</span> ו-<span class="math inline">\(promo\)</span> זהים, ולכן הם מתבטלים בהפרש ה-<span class="en">logit</span>:</p>
+<p><span class="math display">\[
+OR_{family:premium} = e^{\hat\beta_{family} - \hat\beta_{premium}} = e^{-1.027 - (-0.646)} = e^{-0.382} = 0.68
+\]</span></p>
+<div class="cell" data-layout-align="center">
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit_c, <span class="fu">tibble</span>(<span class="at">hours =</span> <span class="dv">8</span>, <span class="at">plan =</span> <span class="st">"premium"</span>, <span class="at">promo =</span> <span class="st">"yes"</span>), <span class="at">type =</span> <span class="st">"response"</span>)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>     1 
+0.3362 </code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">confint.default</span>(fit_c)[<span class="st">"planfamily"</span>, ])</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code> 2.5 % 97.5 % 
+0.1949 0.6573 </code></pre>
+</div>
+</div>
+<p><code>confint.default()</code> מחשב את רווח הסמך של <span class="en">Wald</span>, <span class="math inline">\(\hat\beta \pm 1.96 \cdot SE\)</span>, כמו בחישוב הידני. <code>confint()</code> בלי <code>.default</code> מחשב רווח סמך מבוסס נראות (<span class="en">profile likelihood</span>). הוא מדויק יותר, אבל לא יוצא בדיוק אותו דבר כמו החישוב הידני.</p>
+<p>לשאלה ו אין שורה בפלט, כי <code>premium</code> הוא לא הבסיס. אפשר לקבל אותה ישירות אם משנים את קטגוריית הבסיס: <code>relevel(churn$plan, ref = "premium")</code>. אבל <span class="en">p-value</span> להשוואה הזו אי אפשר לחשב מהפלט בלבד: צריך את הקווריאנס בין שני המקדמים, שלא מודפס ב-<code>summary()</code>.</p>
+</section>
+<section id="פתרון-זח" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="פתרון-זח">פתרון: ז–ח</h2>
+<p><strong>ז.</strong> <span class="math inline">\(H_0: \beta_{hours} = \beta_{premium} = \beta_{family} = \beta_{promo} = 0\)</span> מול <span class="math inline">\(H_1\)</span>: לפחות אחד שונה מ-0.</p>
+<p><span class="math display">\[
+G = D_0 - D_1 = 615.86 - 557.79 = 58.07, \qquad df = 499 - 495 = 4, \qquad \chi^2_{0.95;\,4} = 9.49
+\]</span></p>
+<p><span class="math inline">\(G &gt; 9.49\)</span>: <strong>המודל מובהק</strong>. שימו לב ש-<code>plan</code> תופס <strong>שתי</strong> דרגות חופש: יש לו שני מקדמים.</p>
+<p><strong>ח.</strong> מבחן <span class="en">deviance</span> <strong>חלקי</strong>: משווים את המודל המלא למודל המצומצם, בלי <code>plan</code>. <span class="math inline">\(H_0: \beta_{premium} = \beta_{family} = 0\)</span>:</p>
+<p><span class="math display">\[
+G = D_{\text{reduced}} - D_{\text{full}} = 573.39 - 557.79 = 15.59, \qquad df = 497 - 495 = 2, \qquad \chi^2_{0.95;\,2} = 5.99
+\]</span></p>
+<p><span class="math inline">\(G &gt; 5.99\)</span>: <strong>סוג המנוי תורם</strong> גם אחרי שעות ההאזנה והקופון. זה המקביל של מבחן F חלקי ברגרסיה לינארית.</p>
+<div class="cell" data-layout-align="center">
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>G_all <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_c)<span class="sc">$</span>null.deviance <span class="sc">-</span> <span class="fu">summary</span>(fit_c)<span class="sc">$</span>deviance</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>G_plan <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_c0)<span class="sc">$</span>deviance <span class="sc">-</span> <span class="fu">summary</span>(fit_c)<span class="sc">$</span>deviance</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">p_model =</span> <span class="fu">pchisq</span>(G_all, <span class="at">df =</span> <span class="dv">4</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>), <span class="at">p_plan =</span> <span class="fu">pchisq</span>(G_plan, <span class="at">df =</span> <span class="dv">2</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>  p_model    p_plan 
+7.383e-12 4.111e-04 </code></pre>
+</div>
+</div>
+<p>למה לא להסתפק בשני מבחני ה-<span class="en">Wald</span> של <code>planpremium</code> ושל <code>planfamily</code>? כי כל אחד מהם בודק השוואה אחת לבסיס. השאלה “האם סוג המנוי משנה” היא השערה על שני המקדמים יחד, ולכן צריך מבחן אחד עם שתי דרגות חופש. זה אותו היגיון כמו ב-ANOVA: לא מחליפים את מבחן F בסדרה של מבחני t.</p>
+</section>
+<section id="פתרון-ט-והתמונה-המלאה" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="פתרון-ט-והתמונה-המלאה">פתרון: ט, והתמונה המלאה</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="08-logistic-regression_files/figure-html/churn-plot-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1200"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>ט.</strong> אלה <strong>נתוני תצפית</strong>: הקופון לא חולק באקראי. מי שנרשם דרך קופון הוא כנראה צייד מבצעים, שמראש פחות מחויב לשירות. ייתכן שבלי הקופון הוא לא היה נרשם בכלל. ה-OR מתאר <strong>קשר</strong>, לא סיבה. כדי לדעת אם הקופון <strong>גורם</strong> לביטולים, צריך ניסוי: לחלק קופונים באקראי ולהשוות.</p>
+</section>
+</section>
+<section id="סיווג-classification" class="level1">
+<h1>סיווג (<span class="en">Classification</span>)</h1>
+<section id="מהסתברות-להחלטה" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="מהסתברות-להחלטה">מהסתברות להחלטה</h2>
+<p>המודל נותן <strong>הסתברות</strong> לביטול. צוות השימור צריך <strong>החלטה</strong>: למי לשלוח הצעת שימור? כלל פשוט: בוחרים <strong>סף</strong> (<span class="en">threshold</span>) <span class="math inline">\(t\)</span>, ומסווגים “יבטל” כל מנוי עם <span class="math inline">\(\hat p_i \ge t\)</span>.</p>
+<div class="cell" data-layout-align="center">
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>churn<span class="sc">$</span>p_hat <span class="ot">&lt;-</span> <span class="fu">fitted</span>(fit_c)                        <span class="co"># predicted probability per subscriber</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>churn<span class="sc">$</span>pred  <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(churn<span class="sc">$</span>p_hat <span class="sc">&gt;=</span> <span class="fl">0.5</span>)       <span class="co"># threshold 0.5</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">actual =</span> churn<span class="sc">$</span>cancelled, <span class="at">predicted =</span> churn<span class="sc">$</span>pred)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>      predicted
+actual   0   1
+     0 320  27
+     1 127  26</code></pre>
+</div>
+</div>
+<p><strong>מטריצת הבלבול</strong> (<span class="en">confusion matrix</span>): כל מנוי נופל באחד מארבעה תאים.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>חזוי: לא יבטל (0)</th>
+<th>חזוי: יבטל (1)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>בפועל: לא ביטל (0)</strong></td>
+<td><span class="en">TN</span> = 320: שלילי אמיתי</td>
+<td><span class="en">FP</span> = 27: חיובי שגוי, הצעה מיותרת</td>
+</tr>
+<tr class="even">
+<td><strong>בפועל: ביטל (1)</strong></td>
+<td><span class="en">FN</span> = 127: שלילי שגוי, <strong>מנוי שאיבדנו</strong></td>
+<td><span class="en">TP</span> = 26: חיובי אמיתי</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="מדדים-ממטריצת-הבלבול" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="מדדים-ממטריצת-הבלבול">מדדים ממטריצת הבלבול</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>מדד</th>
+<th>נוסחה</th>
+<th>השאלה שהוא עונה עליה</th>
+<th>בסף 0.5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>דיוק</strong> (<span class="en">accuracy</span>)</td>
+<td><span class="math inline">\(\frac{TP + TN}{n}\)</span></td>
+<td>כמה מהסיווגים נכונים?</td>
+<td><span class="math inline">\(\frac{26 + 320}{500} = 0.692\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>רגישות</strong> (<span class="en">sensitivity, recall, TPR</span>)</td>
+<td><span class="math inline">\(\frac{TP}{TP + FN}\)</span></td>
+<td>כמה מהמבטלים תפסנו?</td>
+<td><span class="math inline">\(\frac{26}{153} = 0.170\)</span></td>
+</tr>
+<tr class="odd">
+<td><strong>סגוליות</strong> (<span class="en">specificity, TNR</span>)</td>
+<td><span class="math inline">\(\frac{TN}{TN + FP}\)</span></td>
+<td>כמה מהנשארים זיהינו כנשארים?</td>
+<td><span class="math inline">\(\frac{320}{347} = 0.922\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>דיוק חיובי</strong> (<span class="en">precision, PPV</span>)</td>
+<td><span class="math inline">\(\frac{TP}{TP + FP}\)</span></td>
+<td>מתוך מי שסימנו, כמה באמת ביטלו?</td>
+<td><span class="math inline">\(\frac{26}{53} = 0.491\)</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>הדיוק מטעה כאן:</strong> 31% מהמנויים ביטלו. “מודל” שאומר תמיד “לא יבטל” מקבל דיוק של 0.694, <strong>יותר</strong> מהמודל שלנו, ולא תופס אף מבטל</li>
+<li><strong>בסף 0.5 תפסנו רק 17% מהמבטלים.</strong> מעט מאוד מנויים מגיעים להסתברות חזויה של חצי</li>
+<li><strong>שיעור החיוביים השגויים</strong> (<span class="en">false positive rate</span>): <span class="math inline">\(\text{FPR} = \frac{FP}{FP + TN} = 1 - \text{specificity}\)</span>. נצטרך אותו לעקומת ROC</li>
+</ul>
+</section>
+<section id="הזזת-הסף" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="הזזת-הסף">הזזת הסף</h2>
+<div class="cell" data-layout-align="center">
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>metrics_at <span class="ot">&lt;-</span> <span class="cf">function</span>(t) {</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  pred <span class="ot">&lt;-</span> churn<span class="sc">$</span>p_hat <span class="sc">&gt;=</span> t; y <span class="ot">&lt;-</span> churn<span class="sc">$</span>cancelled <span class="sc">==</span> <span class="dv">1</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">threshold =</span> t, <span class="at">TP =</span> <span class="fu">sum</span>(pred <span class="sc">&amp;</span> y), <span class="at">FN =</span> <span class="fu">sum</span>(<span class="sc">!</span>pred <span class="sc">&amp;</span> y), <span class="at">FP =</span> <span class="fu">sum</span>(pred <span class="sc">&amp;</span> <span class="sc">!</span>y), <span class="at">TN =</span> <span class="fu">sum</span>(<span class="sc">!</span>pred <span class="sc">&amp;</span> <span class="sc">!</span>y)) <span class="sc">|&gt;</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">accuracy =</span> (TP <span class="sc">+</span> TN) <span class="sc">/</span> <span class="fu">nrow</span>(churn), <span class="at">sensitivity =</span> TP <span class="sc">/</span> (TP <span class="sc">+</span> FN),</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">specificity =</span> TN <span class="sc">/</span> (TN <span class="sc">+</span> FP), <span class="at">precision =</span> TP <span class="sc">/</span> (TP <span class="sc">+</span> FP))</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="fu">map_dfr</span>(<span class="fu">c</span>(<span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.4</span>, <span class="fl">0.5</span>), metrics_at) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="fu">across</span>(accuracy<span class="sc">:</span>precision, \(x) <span class="fu">round</span>(x, <span class="dv">3</span>)))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 9
+  threshold    TP    FN    FP    TN accuracy sensitivity specificity precision
+      &lt;dbl&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt;    &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;     &lt;dbl&gt;
+1       0.2   131    22   219   128    0.518       0.856       0.369     0.374
+2       0.3   114    39   142   205    0.638       0.745       0.591     0.445
+3       0.4    76    77    72   275    0.702       0.497       0.793     0.514
+4       0.5    26   127    27   320    0.692       0.17        0.922     0.491</code></pre>
+</div>
+</div>
+<ul>
+<li><strong>הורדת הסף:</strong> מסמנים יותר מנויים. הרגישות עולה, והסגוליות והדיוק החיובי יורדים. אין סף שמשפר את כולם</li>
+<li><strong>הסף הוא החלטה עסקית, לא סטטיסטית.</strong> אם הצעת שימור עולה 10 ₪ ומנוי שאבד עולה 300 ₪, חיובי שגוי זול בהרבה משלילי שגוי. כדאי סף נמוך, למשל 0.3</li>
+<li><strong>0.5 הוא לא “הסף הנכון”.</strong> הוא מתאים רק כששתי הטעויות עולות אותו דבר</li>
+</ul>
+</section>
+<section id="עקומת-roc" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="עקומת-roc">עקומת <span class="en">ROC</span></h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="08-logistic-regression_files/figure-html/churn-roc-plot-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1200"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><strong><span class="en">ROC</span>:</strong> הרגישות (ציר אנכי) מול שיעור החיוביים השגויים (ציר אופקי), <strong>לכל הספים</strong>. מתחילים ב-<span class="math inline">\((0, 0)\)</span> (סף 1: אף אחד לא מסומן) ומגיעים ל-<span class="math inline">\((1, 1)\)</span> (סף 0: כולם מסומנים)</li>
+<li><strong><span class="en">AUC</span></strong> (השטח מתחת לעקומה): 0.5 = ניחוש אקראי, 1 = הפרדה מושלמת. כאן 0.70</li>
+</ul>
+</section>
+<section id="מה-auc-מודד" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="מה-auc-מודד">מה <span class="en">AUC</span> מודד?</h2>
+<p><strong><span class="en">AUC</span> = ההסתברות שמבטל אקראי יקבל מהמודל הסתברות גבוהה יותר מנשאר אקראי.</strong></p>
+<p>זה בדיוק הסטטיסטי של <span class="en">Mann–Whitney</span> מההרצאה הראשונה, מחולק במספר הזוגות:</p>
+<p><span class="math display">\[
+AUC = \frac{U}{n_1 n_0}, \qquad U = R_1 - \frac{n_1(n_1 + 1)}{2}
+\]</span></p>
+<p>כש-<span class="math inline">\(R_1\)</span> הוא סכום הדרגות של המבטלים בדירוג המשותף של כל ה-<span class="math inline">\(\hat p_i\)</span>.</p>
+<div class="cell" data-layout-align="center">
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>r_all <span class="ot">&lt;-</span> <span class="fu">rank</span>(churn<span class="sc">$</span>p_hat)</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>n1 <span class="ot">&lt;-</span> <span class="fu">sum</span>(churn<span class="sc">$</span>cancelled <span class="sc">==</span> <span class="dv">1</span>); n0 <span class="ot">&lt;-</span> <span class="fu">sum</span>(churn<span class="sc">$</span>cancelled <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>U <span class="ot">&lt;-</span> <span class="fu">sum</span>(r_all[churn<span class="sc">$</span>cancelled <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> n1 <span class="sc">*</span> (n1 <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">U =</span> U, <span class="at">n1 =</span> n1, <span class="at">n0 =</span> n0, <span class="at">AUC =</span> U <span class="sc">/</span> (n1 <span class="sc">*</span> n0))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>        U        n1        n0       AUC 
+37376.500   153.000   347.000     0.704 </code></pre>
+</div>
+</div>
+<ul>
+<li><strong><span class="en">AUC</span> לא תלוי בסף.</strong> הוא מודד כמה טוב המודל <strong>מדרג</strong> את המנויים. הוא לא אומר באיזה סף להשתמש</li>
+<li><strong><span class="en">AUC</span> של 0.70:</strong> בערך ב-70% מהזוגות (מבטל, נשאר), המבטל דורג גבוה יותר. מודל סביר, רחוק ממושלם</li>
+</ul>
+</section>
+<section id="עקומת-precisionrecall" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="עקומת-precisionrecall">עקומת <span class="en">Precision–Recall</span></h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="08-logistic-regression_files/figure-html/churn-pr-plot-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1200"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>הציר האופקי:</strong> כמה מהמבטלים תפסנו. <strong>הציר האנכי:</strong> כמה מהמסומנים באמת ביטלו</li>
+<li><strong>מתי להעדיף אותה על <span class="en">ROC</span>:</strong> כשהמקרים החיוביים <strong>נדירים</strong> (הונאות, תקלות, מחלות נדירות). <span class="en">ROC</span> יכולה להיראות מצוין גם כשרוב הסימונים הם אזעקות שווא, כי ה-FPR מחולק במספר עצום של שליליים</li>
+<li><strong>קו הבסיס</strong> הוא שיעור החיוביים, לא 0.5. כאן 0.31</li>
+</ul>
+</section>
+<section id="תרגיל-זיהוי-הונאות" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="תרגיל-זיהוי-הונאות">תרגיל: זיהוי הונאות</h2>
+<p>מודל לוגיסטי לזיהוי עסקאות חשודות הופעל על 10,000 עסקאות, מתוכן 100 הונאות. בסף 0.2 התקבל:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>חזוי: תקינה</th>
+<th>חזוי: הונאה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>בפועל: תקינה</strong></td>
+<td>9,405</td>
+<td>495</td>
+</tr>
+<tr class="even">
+<td><strong>בפועל: הונאה</strong></td>
+<td>20</td>
+<td>80</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>חשבו דיוק, רגישות, סגוליות ו-<span class="en">precision</span></li>
+<li>מנהל הסיכונים אומר: “דיוק של 95%, מצוין”. מה דעתכם?</li>
+<li>כל בדיקה ידנית של עסקה מסומנת עולה 20 ₪, וכל הונאה שלא נתפסה עולה 2,000 ₪. מה העלות הכוללת? מה העלות אם לא מסמנים אף עסקה?</li>
+</ol>
+<div class="fragment">
+<p><strong>פתרון.</strong></p>
+<ol type="1">
+<li>דיוק: <span class="math inline">\(\frac{80 + 9405}{10000} = 0.949\)</span>. רגישות: <span class="math inline">\(\frac{80}{100} = 0.80\)</span>. סגוליות: <span class="math inline">\(\frac{9405}{9900} = 0.95\)</span>. דיוק חיובי: <span class="math inline">\(\frac{80}{575} = 0.139\)</span></li>
+<li>“לא לסמן אף עסקה” נותן דיוק של <strong>0.99</strong>. הדיוק חסר משמעות כשהחיוביים נדירים. הבעיה האמיתית: רק 14% מהמסומנים הם הונאות, כלומר 6 מכל 7 בדיקות מיותרות</li>
+<li>עם המודל: <span class="math inline">\(575 \cdot 20 + 20 \cdot 2000 = 51{,}500\)</span> ₪. בלי סימון: <span class="math inline">\(100 \cdot 2000 = 200{,}000\)</span> ₪. <strong>המודל משתלם</strong>, למרות ה-<span class="en">precision</span> הנמוך</li>
+</ol>
+</div>
+</section>
+<section id="מה-יכול-להשתבש-בסיווג" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="מה-יכול-להשתבש-בסיווג">מה יכול להשתבש בסיווג</h2>
+<ul>
+<li><strong>הערכה על נתוני האימון:</strong> כל המדדים כאן חושבו על אותם נתונים שעליהם אמדנו את המודל. זו הערכה <strong>אופטימית</strong>. בפועל מחלקים לנתוני אימון ובדיקה (<span class="en">train/test split</span>), ומדווחים את המדדים על נתוני הבדיקה</li>
+<li><strong>דיוק עם קבוצות לא מאוזנות:</strong> כשהחיוביים נדירים, דיוק גבוה לא אומר כלום. מדווחים רגישות ו-<span class="en">precision</span>, או את שתי העקומות</li>
+<li><strong>סף 0.5 כברירת מחדל:</strong> הסף צריך לשקף את העלויות של שתי הטעויות ואת התקציב (כמה הצעות שימור אפשר לשלוח)</li>
+<li><strong><span class="en">AUC</span> גבוה ≠ הסתברויות נכונות:</strong> <span class="en">AUC</span> בודק רק את <strong>הסדר</strong>. אם מתכננים תקציב לפי ההסתברויות עצמן, צריך לבדוק גם שהן מכוילות (<span class="en">calibration</span>): בין המנויים עם <span class="math inline">\(\hat p \approx 0.3\)</span>, האם באמת כ-30% ביטלו?</li>
+</ul>
+<p><strong>חבילות ב-R.</strong> כאן חישבנו הכול ידנית, כדי לראות מה כל מדד סופר. בעבודה אמיתית נוח להשתמש ב-<code>yardstick</code> (חלק מ-<code>tidymodels</code>) או ב-<code>pROC</code>, שמחשבות את העקומות, את <span class="en">AUC</span> ורווח סמך ל-<span class="en">AUC</span>.</p>
 </section>
 </section>
 <section id="סיכום" class="level1">
@@ -978,12 +1424,27 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <tr class="odd">
 <td>האם המודל הלוגיסטי מובהק?</td>
 <td><span class="math inline">\(G = D_0 - D_1 \sim \chi^2_k\)</span></td>
-<td><code>anova(fit, test = "Chisq")</code></td>
+<td><code>summary(fit)</code>, ואז <code>pchisq(G, k, lower.tail = FALSE)</code></td>
 </tr>
 <tr class="even">
+<td>האם משתנה תורם בנוכחות האחרים?</td>
+<td><span class="math inline">\(G = D_{\text{reduced}} - D_{\text{full}} \sim \chi^2_{\Delta df}\)</span></td>
+<td><code>Residual deviance</code> של שני המודלים</td>
+</tr>
+<tr class="odd">
 <td>מה ההסתברות למשתמש חדש?</td>
 <td><span class="math inline">\(p = 1 / (1 + e^{-(\hat\beta_0 + \hat\beta_1 x)})\)</span></td>
 <td><code>predict(fit, type = "response")</code></td>
+</tr>
+<tr class="even">
+<td>איך מהסתברות להחלטה?</td>
+<td>סף <span class="math inline">\(t\)</span>, מטריצת בלבול, רגישות, סגוליות, <span class="en">precision</span></td>
+<td><code>table(actual, p_hat &gt;= t)</code></td>
+</tr>
+<tr class="odd">
+<td>כמה טוב המודל מדרג?</td>
+<td><span class="en">ROC</span>, <span class="math inline">\(AUC = U / (n_1 n_0)\)</span></td>
+<td><code>rank()</code> על ההסתברויות החזויות</td>
 </tr>
 </tbody>
 </table>
@@ -1527,7 +1988,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <p>ד״ר עדי שריד · הפקולטה להנדסה, אוניברסיטת תל אביב · תשפ״ז</p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/adisarid/nanas-tau/blob/main/lectures/08-logistic-regression.qmd" class="toc-action"><i class="bi bi-github"></i>הצג מקור</a></li><li><a href="https://github.com/adisarid/nanas-tau/issues/new" class="toc-action"><i class="bi empty"></i>דווח על בעיה</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>עודכן לאחרונה: 22.11.2026</p>
+<p>עודכן לאחרונה: 30.11.2026</p>
 </div>
   </div>
 </footer>
