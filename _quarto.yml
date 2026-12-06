@@ -59,6 +59,8 @@ website:
             text: "7. דו-כיווני (המשך) ותרגיל מסכם"
           - href: lectures/08-logistic-regression.qmd
             text: "8. רגרסיה לוגיסטית"
+          - href: lectures/09-pca.qmd
+            text: "9. ניתוח גורמים ראשיים (PCA)"
       - text: מחשבונים אונליין
         menu:
           - href: calculators/prediction-intervals.qmd
@@ -74,7 +76,7 @@ website:
         aria-label: GitHub
   page-footer:
     center: "ד״ר עדי שריד · הפקולטה להנדסה, אוניברסיטת תל אביב · תשפ״ז"
-    right: "עודכן לאחרונה: 30.11.2026"   # update on every push to main (see README)
+    right: "עודכן לאחרונה: 06.12.2026"   # update on every push to main (see README)
 
 format:
   html:

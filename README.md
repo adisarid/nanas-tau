@@ -135,7 +135,7 @@ This order was agreed with Avital and differs from the official syllabus order.
 | 6 | Duncan (completed from 5), Tukey HSD, Kruskal–Wallis, median contrasts, then two-way ANOVA: interaction, blocks, random effects, nested (Mon 16.11) | accordingly |
 | 7 | Two-way ANOVA completed from 6 (model, hand calculation, simple effects, blocks, random effects, nested), end-to-end exam-style exercise (audiobook pricing by genre: log transform, one-way, Tukey, two-way, regression, confounding) (Mon 23.11). Logistic regression moved to 8 to fit ~60–65 slides per 3h; if time remains, continue in the lecture 8 deck | accordingly |
 | 8 | Logistic regression part 1 (odds, logit, two-point exercise, OR, MLE, `glm()` output via `summary()`, deviance test, moved from 7; exam-style churn exercise with several predictors and a partial deviance test; spare classification slides: confusion matrix, sensitivity/specificity, precision–recall, ROC/AUC, fraud exercise) and part 2 (multiple predictors, partial deviance test, classification; not written yet) (Mon 30.11) | accordingly |
-| 9 | PCA | accordingly |
+| 9 | PCA: covariance/correlation, eigen-decomposition (2×2 by hand), `prcomp()` output, scree plot and stopping rules, biplot, scaling, loadings and communality, prediction from percentiles and from partial observations; exam-style exercise. Simplified to an intuitive level: derivations (Lagrange, full factor model Σ = LL′ + Ψ) are notes-only (Mon 7.12) | accordingly |
 | 10 | Design of experiments | accordingly |
 | 11–12 | Time series & forecasting (the buffer lecture was given up to make room) | accordingly |
 | 13 | Exam review | accordingly |

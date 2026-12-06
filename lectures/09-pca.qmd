@@ -1,0 +1,828 @@
+---
+title: "9. ניתוח גורמים ראשיים (PCA)"
+subtitle: "ניתוח נתונים סטטיסטי · הרצאה 9"
+author: "ד״ר עדי שריד"
+date: last-modified
+format:
+  revealjs:
+    output-file: 09-pca-slides.html
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../R/setup.R")
+f1 <- function(x, d = 1) format(round(x, d), big.mark = ",", nsmall = d)
+```
+
+## על מה נדבר היום
+
+- **ניתוח גורמים ראשיים** ([principal component analysis, PCA]{.en}): איך מסכמים הרבה משתנים מתואמים במעט משתנים חדשים
+  - הרעיון: לסובב את הצירים כך שהציר הראשון יתפוס כמה שיותר מהפיזור
+  - דוגמה ביד עם שני משתנים, ואחר כך `prcomp()` ב-R
+  - איך קוראים את הפלט, וכמה גורמים לשמור
+- **מגורמים חזרה לנתונים:** מקדמי השפעה ([loadings]{.en}) ושיתופיות
+- **תרגיל מסכם בסגנון מבחן**
+
+# הבעיה: יותר מדי משתנים
+
+## השאלה: כמה תכונות מודדת סוללת מבחנים? {.smaller}
+
+פסיכולוגית ארגונית מפעילה **מרכז הערכה** למועמדים. כל מועמד עובר **6 מבחנים**: שלושה מבחנים קוגניטיביים ושלושה שאלונים של אישיות. יש לה נתונים של **120 מועמדים**.
+
+| משתנה | מה נמדד | סולם |
+|---|---|---|
+| `vocab` | אוצר מילים | ציון תקן: ממוצע 100, סטיית תקן 15 |
+| `arith` | חשיבה חשבונית | ציון תקן |
+| `matrices` | היסק צורני (מטריצות) | ציון תקן |
+| `curious` | סקרנות אינטלקטואלית | שאלון, 10 פריטים בסולם 1–5: ציון 10–50 |
+| `imagine` | דמיון ויצירתיות | שאלון, 10–50 |
+| `ideas` | עניין ברעיונות מופשטים | שאלון, 10–50 |
+
+**השאלות:**
+
+- כמה **תכונות נפרדות** הסוללה באמת מודדת? שש? או שיש מעט "ממדים" מאחורי הציונים?
+- אפשר להציג את כל המועמדים במפה דו-ממדית אחת?
+- מועמדת הספיקה לעשות רק חלק מהמבחנים. אפשר להעריך את הציונים החסרים?
+
+```{r}
+#| label: psy-data
+#| include: false
+set.seed(907)
+n_psy <- 120
+psy <- tibble(id = sprintf("P%03d", 1:n_psy),
+              cog  = rnorm(n_psy),                                   # יכולת קוגניטיבית (נסתרת)
+              open = 0.3 * cog + sqrt(1 - 0.3^2) * rnorm(n_psy)) |>  # פתיחות לחוויות (נסתרת)
+  mutate(vocab    = 100 + 12 * cog + 3 * open + rnorm(n_psy, 0, 7),
+         arith    = 100 + 12 * cog + 1 * open + rnorm(n_psy, 0, 7),
+         matrices = 100 + 12 * cog + 2 * open + rnorm(n_psy, 0, 7),
+         curious  = 32 + 0.5 * cog + 5.5 * open + rnorm(n_psy, 0, 3),
+         imagine  = 30 + 0.3 * cog + 5.5 * open + rnorm(n_psy, 0, 3),
+         ideas    = 31 + 1.0 * cog + 5.0 * open + rnorm(n_psy, 0, 3),
+         across(vocab:matrices, round),
+         across(curious:ideas, ~ round(pmin(pmax(.x, 10), 50)))) |>
+  select(id, vocab:ideas)
+tests <- psy |> select(vocab:ideas)
+```
+
+::: {.content-hidden when-format="revealjs"}
+הנתונים מדומים. הם בנויים משתי תכונות נסתרות: **יכולת קוגניטיבית** כללית, ו**פתיחות לחוויות** ([openness to experience]{.en}), אחת מחמש התכונות של מודל "חמשת הגדולים" ([Big Five]{.en}) באישיות. שתי התכונות מתואמות מעט, כמו שנמצא במחקר. בהרצאה נראה אם PCA מגלה את המבנה הזה מתוך הציונים בלבד. הקוד:
+
+```{r}
+#| label: psy-data-show
+#| eval: false
+set.seed(907)
+n_psy <- 120
+psy <- tibble(id = sprintf("P%03d", 1:n_psy),
+              cog  = rnorm(n_psy),                                   # יכולת קוגניטיבית (נסתרת)
+              open = 0.3 * cog + sqrt(1 - 0.3^2) * rnorm(n_psy)) |>  # פתיחות לחוויות (נסתרת)
+  mutate(vocab    = 100 + 12 * cog + 3 * open + rnorm(n_psy, 0, 7),
+         arith    = 100 + 12 * cog + 1 * open + rnorm(n_psy, 0, 7),
+         matrices = 100 + 12 * cog + 2 * open + rnorm(n_psy, 0, 7),
+         curious  = 32 + 0.5 * cog + 5.5 * open + rnorm(n_psy, 0, 3),
+         imagine  = 30 + 0.3 * cog + 5.5 * open + rnorm(n_psy, 0, 3),
+         ideas    = 31 + 1.0 * cog + 5.0 * open + rnorm(n_psy, 0, 3),
+         across(vocab:matrices, round),
+         across(curious:ideas, ~ round(pmin(pmax(.x, 10), 50)))) |>
+  select(id, vocab:ideas)
+tests <- psy |> select(vocab:ideas)
+```
+:::
+
+## הנתונים {.smaller}
+
+```{r}
+#| label: psy-head
+head(psy, 4)
+round(cor(tests), 2)
+```
+
+- **כל המתאמים חיוביים:** מועמד שמצליח במבחן אחד נוטה להצליח גם באחרים
+- **שתי קבוצות:** שלושת המבחנים הקוגניטיביים מתואמים מאוד ביניהם, וכך גם שלושת שאלוני האישיות. בין הקבוצות המתאם חלש יותר
+- **החשד:** שש העמודות מכילות הרבה פחות משש "פיסות מידע" נפרדות
+
+## מפת המתאמים {.smaller}
+
+```{r}
+#| label: corr-heatmap
+#| echo: false
+#| fig-height: 4.2
+cor_long <- cor(tests) |>
+  as_tibble(rownames = "var1") |>
+  pivot_longer(-var1, names_to = "var2", values_to = "r") |>
+  mutate(var1 = factor(var1, levels = rev(names(tests))),
+         var2 = factor(var2, levels = names(tests)))
+ggplot(cor_long, aes(var2, var1, fill = r)) +
+  geom_tile(colour = "white") +
+  geom_text(aes(label = sprintf("%.2f", r)), size = 4.2) +
+  scale_fill_gradient(low = "white", high = nanas_pal[["primary"]], limits = c(0, 1)) +
+  labs(title = "שני גושים: מבחנים קוגניטיביים ושאלוני אישיות",
+       subtitle = "מקדם המתאם של פירסון בין כל זוג מבחנים, 120 מועמדים",
+       x = NULL, y = NULL, fill = "r") +
+  theme(panel.grid = element_blank(), legend.position = "right")
+```
+
+## תזכורת: שונות משותפת ומתאם {.smaller}
+
+**שונות משותפת** ([covariance]{.en}) בין המשתנים $X_i$ ו-$X_j$, ב-$n$ תצפיות:
+
+$$
+s_{ij} = \widehat{\text{Cov}}(X_i, X_j) = \frac{1}{n - 1}\sum_{k=1}^{n}(x_{ki} - \bar x_i)(x_{kj} - \bar x_j)
+\qquad\qquad
+s_{ii} = s_i^2
+$$
+
+**מקדם המתאם** ([correlation]{.en}) הוא השונות המשותפת אחרי נרמול:
+
+$$
+r_{ij} = \frac{s_{ij}}{s_i\, s_j}
+\qquad\Longleftrightarrow\qquad
+s_{ij} = r_{ij}\, s_i\, s_j
+$$
+
+- **מטריצת השונויות** $C$ ([covariance matrix]{.en}): טבלה שבתא $(i, j)$ שלה יש $s_{ij}$, ועל האלכסון השונויות. היא **סימטרית**
+- **מטריצת המתאמים** $R$: אותו דבר עם מקדמי מתאם. על האלכסון שלה יש 1
+- **השונות הכוללת** ([total variance]{.en}): סכום השונויות, $\sum_i s_i^2$ (סכום האלכסון). במטריצת המתאמים היא פשוט $p$, מספר המשתנים
+
+::: {.content-hidden when-format="revealjs"}
+**מעבר ממתאמים לשונויות** הוא שאלה שחוזרת בבחינות: נותנים מטריצת מתאמים וסטיות תקן, ומבקשים שורה של מטריצת השונויות. למשל, אם $r_{12} = 0.6$, $s_1 = 15$ ו-$s_2 = 12$, אז $s_{12} = 0.6 \cdot 15 \cdot 12 = 108$. ב-R: `cor2cov` אין בבסיס, אבל `R * outer(s, s)` עושה בדיוק את זה.
+
+**חלוקה ב-$n$ או ב-$n - 1$?** בחלק מהספרים ובחלק מהמצגות הישנות של הקורס מטריצת השונויות מחולקת ב-$n$. כל הערכים העצמיים מוכפלים אז באותו קבוע $\frac{n-1}{n}$, ולכן **אחוזי השונות המוסברת והווקטורים העצמיים לא משתנים**. ב-R, `cov()` ו-`prcomp()` מחלקים ב-$n - 1$.
+:::
+
+# הרעיון: לסובב את הצירים
+
+## שני מבחנים, ענן נקודות אחד {.smaller}
+
+```{r}
+#| label: rotate-plot
+#| echo: false
+#| fig-height: 3.9
+two <- tests |> select(vocab, arith)
+e2d <- eigen(cov(two))
+ctr <- colMeans(two)
+arrows2 <- tibble(pc = c("PC1", "PC2"),
+                  x = ctr[1], y = ctr[2],
+                  xend = ctr[1] + 2 * sqrt(e2d$values) * e2d$vectors[1, ] * sign(e2d$vectors[1, ]),
+                  yend = ctr[2] + 2 * sqrt(e2d$values) * e2d$vectors[2, ] * sign(e2d$vectors[1, ]))
+ggplot(two, aes(vocab, arith)) +
+  geom_point(size = 2.4, alpha = 0.8) +
+  geom_segment(data = arrows2, aes(x = x, y = y, xend = xend, yend = yend, colour = pc),
+               linewidth = 1.3, arrow = arrow(length = unit(0.25, "cm"))) +
+  geom_text(data = arrows2, aes(x = xend, y = yend, label = pc, colour = pc),
+            nudge_x = 3, nudge_y = 2.5, fontface = "bold", show.legend = FALSE) +
+  scale_colour_manual(values = unname(nanas_pal[c("accent", "green")]), guide = "none") +
+  coord_equal() +
+  labs(title = "הגורם הראשי הראשון: הכיוון שבו הענן הכי מפוזר",
+       x = "vocab", y = "arith")
+```
+
+- **PC1** עובר לאורך הענן: הוא תופס את רוב ההבדלים בין המועמדים
+- **PC2** ניצב לו: מה שנשאר. אם הענן צר, אפשר כמעט לוותר עליו
+- **PCA לא משנה את הנתונים.** הוא רק בוחר **מערכת צירים חדשה**, מסובבת, שבה הצירים ממוינים לפי השונות
+
+## זום על מועמד אחד {.smaller}
+
+```{r}
+#| label: zoom-plot
+#| echo: false
+#| fig-height: 3.4
+v1 <- e2d$vectors[, 1] * sign(e2d$vectors[1, 1])   # same directions as the arrows on the previous slide
+v2 <- e2d$vectors[, 2] * sign(e2d$vectors[1, 2])
+sc2 <- sweep(as.matrix(two), 2, ctr) %*% cbind(v1, v2)
+target <- c(1.3, 1.3) * sqrt(e2d$values)
+i_pt <- which.min((sc2[, 1] - target[1])^2 + (sc2[, 2] - target[2])^2)
+pt <- unlist(two[i_pt, ]); s1 <- sc2[i_pt, 1]; s2 <- sc2[i_pt, 2]
+foot1 <- ctr + s1 * v1; foot2 <- ctr + s2 * v2
+axes2 <- tibble(pc = c("PC1", "PC2"),
+                x = ctr[1] - 40 * c(v1[1], v2[1]), y = ctr[2] - 40 * c(v1[2], v2[2]),
+                xend = ctr[1] + 40 * c(v1[1], v2[1]), yend = ctr[2] + 40 * c(v1[2], v2[2]))
+feet <- tibble(pc = c("PC1", "PC2"), x = c(foot1[1], foot2[1]), y = c(foot1[2], foot2[2]),
+               lab = sprintf("%s = %.1f", pc, c(s1, s2)))
+ggplot(two, aes(vocab, arith)) +
+  geom_point(size = 2.2, alpha = 0.25) +
+  geom_segment(data = axes2, aes(x = x, y = y, xend = xend, yend = yend, colour = pc), linewidth = 0.7) +
+  geom_segment(data = feet, aes(x = ctr[1], y = ctr[2], xend = x, yend = y, colour = pc), linewidth = 2) +
+  geom_segment(data = feet, aes(x = pt[1], y = pt[2], xend = x, yend = y),
+               linetype = "dashed", colour = nanas_pal[["grey"]]) +
+  geom_point(data = feet, aes(x, y, colour = pc), size = 3) +
+  geom_label(data = feet, aes(x, y, label = lab, colour = pc), fontface = "bold", size = 3.6,
+             nudge_x = c(-5, 5), nudge_y = c(2.5, -2), label.size = 0, fill = alpha("white", 0.85)) +
+  annotate("point", x = pt[1], y = pt[2], size = 4, colour = nanas_pal[["primary"]]) +
+  annotate("label", x = pt[1], y = pt[2] - 2.2, label = psy$id[i_pt], fontface = "bold",
+           colour = nanas_pal[["primary"]], size = 3.6, label.size = 0, fill = alpha("white", 0.85)) +
+  annotate("point", x = ctr[1], y = ctr[2], shape = 3, size = 4, stroke = 1.2) +
+  scale_colour_manual(values = unname(nanas_pal[c("accent", "green")]), guide = "none") +
+  coord_equal(xlim = range(ctr[1], pt[1], feet$x) + c(-8, 14),
+              ylim = range(ctr[2], pt[2], feet$y) + c(-6, 6)) +
+  labs(title = "אותה נקודה, שתי מערכות צירים",
+       subtitle = "קו מקווקו: הטלה על ציר חדש. +: מרכז הענן",
+       x = "vocab", y = "arith")
+```
+
+- **בצירים המקוריים** המועמד `r psy$id[i_pt]` מתואר על ידי `vocab` = `r pt[1]` ו-`arith` = `r pt[2]`
+- **בצירים החדשים** הוא מתואר על ידי PC1 = `r f1(s1, 1)` ו-PC2 = `r f1(s2, 1)`: המרחק ממרכז הענן **לאורך** כל ציר
+- **אותה נקודה, אותו מרחק מהמרכז** ($`r f1(sqrt(s1^2 + s2^2), 1)`$ בשתי מערכות הצירים). רק **התיאור** השתנה
+- **מה מרוויחים:** אצל רוב המועמדים PC2 קטן, ולכן PC1 לבדו מתאר אותם כמעט במלואו
+
+## גורם ראשי = ממוצע משוקלל {.smaller}
+
+כל ציר חדש הוא **צירוף משוקלל** של המשתנים המקוריים (אחרי שמחסירים מכל אחד את הממוצע שלו):
+
+$$
+PC = e_1 (x_1 - \bar x_1) + e_2 (x_2 - \bar x_2) + \dots + e_p (x_p - \bar x_p)
+\qquad\quad e_1^2 + \dots + e_p^2 = 1
+$$
+
+- המשקלות $e_1, \dots, e_p$ קובעים את **הכיוון** של הציר. התנאי שסכום הריבועים הוא 1 רק קובע את "היחידות"
+- **דוגמה:** משקלות שווים לשני מבחנים, $e = (0.71, 0.71)$. מועמד שנמצא 1 נקודה מעל הממוצע ב-`vocab` ו-3 נקודות מעל ב-`arith` מקבל $0.71 \cdot 1 + 0.71 \cdot 3 = 2.84$
+- כל תצפית הופכת **מכמה מספרים למספר אחד**: המיקום שלה לאורך הציר החדש. המספר הזה נקרא **הטלה** ([projection]{.en}) או **ציון** ([score]{.en})
+- **השאלה:** אילו משקלות לבחור? **התשובה של PCA:** אלה שנותנים לציונים את **השונות הכי גדולה**, כלומר שומרים כמה שיותר מההבדלים בין התצפיות
+
+## התשובה: ערכים עצמיים ווקטורים עצמיים {.smaller}
+
+את חיפוש הכיוון הטוב ביותר לא צריך לעשות בניסוי וטעייה. יש לו פתרון סגור מאלגברה ליניארית:
+
+| מה מחפשים | מה זה במטריצת השונויות $C$ |
+|---|---|
+| המשקלות של הגורם הראשון (הכיוון) | **הווקטור העצמי** ([eigenvector]{.en}) $\mathbf e_1$ |
+| השונות של הציונים על הגורם הראשון | **הערך העצמי** ([eigenvalue]{.en}) הגדול ביותר, $\lambda_1$ |
+| הגורם השני: הכיוון הטוב ביותר שניצב לראשון | הווקטור העצמי השני $\mathbf e_2$, עם $\lambda_2$ |
+| וכן הלאה, עד $p$ גורמים | $p$ זוגות של $(\lambda_j, \mathbf e_j)$, ממוינים מהגדול לקטן |
+
+- **ההגדרה:** $\mathbf e$ הוא וקטור עצמי של $C$ עם ערך עצמי $\lambda$ אם $C\mathbf e = \lambda\mathbf e$
+- **בפועל** את החישוב עושה R (`eigen()` או `prcomp()`). ביד מחשבים רק מטריצה $2 \times 2$, כמו בדוגמה שבהמשך
+
+::: {.content-hidden when-format="revealjs"}
+**הוכחה (רשות): למה הפתרון הוא וקטור עצמי.** מחפשים וקטור יחידה $\mathbf e$ שממקסם את שונות ההטלות. השונות של $\mathbf e'\mathbf x$ היא $\mathbf e' C \mathbf e$:
+
+$$
+\max_{\mathbf e}\; \mathbf e' C \mathbf e \qquad \text{s.t.} \qquad \mathbf e'\mathbf e = 1
+$$
+
+עם כופלי לגרנז', $\mathcal L = \mathbf e' C \mathbf e - \lambda(\mathbf e'\mathbf e - 1)$. גוזרים לפי $\mathbf e$ ומשווים לאפס:
+
+$$
+2C\mathbf e - 2\lambda\mathbf e = 0 \quad\Longrightarrow\quad C\mathbf e = \lambda\mathbf e
+$$
+
+לכן $\mathbf e$ חייב להיות וקטור עצמי של $C$, והשונות לאורכו היא $\mathbf e' C \mathbf e = \mathbf e'(\lambda\mathbf e) = \lambda$. כדי שהשונות תהיה מקסימלית בוחרים את הערך העצמי הגדול ביותר. PC2 פותר את אותה בעיה בתוספת אילוץ שהוא ניצב ל-PC1, וכן הלאה.
+
+**למה הווקטורים העצמיים ניצבים זה לזה?** כי $C$ סימטרית. למטריצה סימטרית ממשית יש $p$ ערכים עצמיים ממשיים, ואפשר לבחור לה $p$ וקטורים עצמיים ניצבים ובאורך 1 (משפט הפירוק הספקטרלי). מטריצת שונויות גם **אי-שלילית מוגדרת**, ולכן כל הערכים העצמיים שלה $\ge 0$: הם שונויות.
+
+**הפירוק הספקטרלי** ([spectral decomposition]{.en}) כותב את מטריצת השונויות כסכום של $p$ "שכבות", אחת לכל גורם ראשי:
+
+$$
+C = \sum_{j=1}^{p}\lambda_j\,\mathbf e_j\mathbf e_j'
+$$
+
+אם שומרים רק את $k$ השכבות הראשונות, מקבלים את הקירוב הטוב ביותר ל-$C$ בדרגה $k$.
+:::
+
+## תכונות הגורמים הראשיים {.smaller}
+
+| תכונה | במילים | נוסחה |
+|---|---|---|
+| שונות | הערך העצמי הוא השונות של הגורם | $\text{Var}(PC_j) = \lambda_j$ |
+| לא מתואמים | כל גורם מביא מידע חדש | $\text{Corr}(PC_j, PC_k) = 0$ |
+| השונות נשמרת | הסיבוב לא מוסיף ולא מוריד שונות | $\sum_j \lambda_j = \sum_i s_i^2$ |
+| אחוז מוסבר | החלק של הגורם מהשונות הכוללת | $\lambda_j / \sum_k \lambda_k$ |
+
+- **הסימן של וקטור עצמי שרירותי:** אם $\mathbf e$ וקטור עצמי, גם $-\mathbf e$. תוכנות שונות יכולות להחזיר סימנים הפוכים. זה משנה את **הפירוש** ("ציון גבוה" מול "ציון נמוך"), לא את התוצאה
+
+::: {.content-hidden when-format="revealjs"}
+**לבחינה: הקשר בין משתנה מקורי לגורם.** השונות המשותפת בין המשתנה $X_i$ לגורם $PC_j$, והמתאם ביניהם:
+
+$$
+\text{Cov}(X_i, PC_j) = \lambda_j\, e_{ij}
+\qquad\qquad
+\text{Corr}(X_i, PC_j) = \frac{e_{ij}\sqrt{\lambda_j}}{s_i}
+$$
+
+**הוכחה.** $\text{Cov}(\mathbf x, PC_j) = \text{Cov}(\mathbf x, \mathbf e_j'\mathbf x) = C\mathbf e_j = \lambda_j\mathbf e_j$. הרכיב ה-$i$ של הווקטור הזה הוא $\lambda_j e_{ij}$. כדי לקבל מתאם מחלקים בסטיות התקן, $s_i$ ו-$\sqrt{\lambda_j}$.
+
+:::
+
+## למה השונות של הגורם היא הערך העצמי? {.smaller}
+
+**שלב 1: שונות של צירוף ליניארי.** לכל וקטור קבוע $\mathbf a$, עם $C = \text{Cov}(\mathbf x)$:
+
+$$
+\text{Var}(\mathbf a'\mathbf x) = E\big[\mathbf a'(\mathbf x - \boldsymbol\mu)(\mathbf x - \boldsymbol\mu)'\mathbf a\big] = \mathbf a' C\, \mathbf a
+$$
+
+בשני משתנים זו הנוסחה המוכרת, $\text{Var}(a_1X_1 + a_2X_2) = a_1^2 s_1^2 + a_2^2 s_2^2 + 2a_1a_2 s_{12}$.
+
+**שלב 2: מציבים וקטור עצמי באורך 1**, כלומר $C\mathbf e = \lambda\mathbf e$ ו-$\mathbf e'\mathbf e = 1$:
+
+$$
+\text{Var}(PC) = \mathbf e' C\, \mathbf e = \mathbf e'(\lambda\mathbf e) = \lambda\,(\mathbf e'\mathbf e) = \lambda
+$$
+
+**באותה דרך:**
+
+- **לא מתואמים:** $\text{Cov}(PC_j, PC_k) = \mathbf e_j' C\, \mathbf e_k = \lambda_k\, \mathbf e_j'\mathbf e_k = 0$, כי הווקטורים העצמיים ניצבים
+- **השונות נשמרת:** סכום הערכים העצמיים שווה לסכום האלכסון של $C$, כלומר $\sum_j \lambda_j = \sum_i s_i^2$
+- **למה דווקא וקטור עצמי:** מחפשים את הכיוון עם השונות הגדולה ביותר, כלומר ממקסמים את $\mathbf e' C \mathbf e$ בתנאי $\mathbf e'\mathbf e = 1$. עם כופל לגרנז' $\lambda$, גוזרים ומשווים לאפס:
+
+$$
+\frac{\partial}{\partial \mathbf e}\Big[\mathbf e' C \mathbf e - \lambda(\mathbf e'\mathbf e - 1)\Big] = 2C\mathbf e - 2\lambda\mathbf e = 0
+\quad\Longrightarrow\quad C\mathbf e = \lambda\mathbf e
+$$
+
+  כלומר הכיוון האופטימלי חייב להיות וקטור עצמי. לפי שלב 2 השונות לאורכו היא $\lambda$, ולכן בוחרים את הערך העצמי הגדול ביותר
+
+# דוגמה ביד: שני מבחנים
+
+## חמישה מועמדים, שני מבחנים {.smaller}
+
+גרסה מקוצרת של שני מבחנים, מספר תשובות נכונות מתוך 80:
+
+```{r}
+#| label: hand-data
+hand <- tibble(candidate = c("A", "B", "C", "D", "E"),
+               verbal    = c(71, 69, 74, 69, 67),
+               numeric   = c(62, 62, 60, 58, 58))
+hand
+```
+
+1. חשבו את מטריצת השונויות $C$
+2. מצאו את הערכים העצמיים ואת הווקטורים העצמיים
+3. איזה אחוז מהשונות מסביר הגורם הראשי הראשון?
+4. מה הציון של מועמד C על הגורם הראשי הראשון?
+
+## פתרון: מטריצת השונויות {.smaller}
+
+**ממוצעים:** $\bar x_{verbal} = 70$, $\bar x_{numeric} = 60$. **סטיות מהממוצע:**
+
+| מועמד | A | B | C | D | E | $\sum$ |
+|---|---|---|---|---|---|---|
+| $d_{verb}$ | 1 | −1 | 4 | −1 | −3 | 0 |
+| $d_{num}$ | 2 | 2 | 0 | −2 | −2 | 0 |
+| $d_{verb}^2$ | 1 | 1 | 16 | 1 | 9 | **28** |
+| $d_{num}^2$ | 4 | 4 | 0 | 4 | 4 | **16** |
+| $d_{verb} \cdot d_{num}$ | 2 | −2 | 0 | 2 | 6 | **8** |
+
+מחלקים ב-$n - 1 = 4$:
+
+$$
+C = \frac{1}{4}\begin{pmatrix} 28 & 8 \\ 8 & 16 \end{pmatrix} = \begin{pmatrix} 7 & 2 \\ 2 & 4 \end{pmatrix}
+$$
+
+השונות הכוללת: $\text{tr}(C) = 7 + 4 = 11$.
+
+## פתרון: ערכים עצמיים ווקטורים עצמיים {.smaller}
+
+**ערכים עצמיים:** פותרים את המשוואה האופיינית $\det(C - \lambda I) = 0$:
+
+$$
+(7 - \lambda)(4 - \lambda) - 2 \cdot 2 = \lambda^2 - 11\lambda + 24 = (\lambda - 8)(\lambda - 3) = 0
+\quad\Rightarrow\quad \lambda_1 = 8,\; \lambda_2 = 3
+$$
+
+בדיקה: $\lambda_1 + \lambda_2 = 11 = \text{tr}(C)$, ו-$\lambda_1\lambda_2 = 24 = \det(C)$.
+
+::: {.fragment}
+**וקטור עצמי ל-$\lambda_1 = 8$:** פותרים $(C - 8I)\mathbf e = 0$:
+
+$$
+\begin{pmatrix} -1 & 2 \\ 2 & -4 \end{pmatrix}\begin{pmatrix} a \\ b \end{pmatrix} = \mathbf 0
+\;\Rightarrow\; a = 2b
+\;\Rightarrow\; \mathbf e_1 = \frac{1}{\sqrt 5}\begin{pmatrix} 2 \\ 1 \end{pmatrix} = \begin{pmatrix} 0.894 \\ 0.447 \end{pmatrix}
+$$
+
+באותה דרך, $\mathbf e_2 = \frac{1}{\sqrt 5}(-1, 2)' = (-0.447,\ 0.894)'$. בדיקה: $\mathbf e_1'\mathbf e_2 = 0$.
+:::
+
+::: {.fragment}
+**3.** $\;\dfrac{\lambda_1}{\lambda_1 + \lambda_2} = \dfrac{8}{11} = 72.7\%$. **4.** מועמד C: $\;PC_1 = 0.894 \cdot (74 - 70) + 0.447 \cdot (60 - 60) = 3.58$
+:::
+
+## אותו חישוב ב-R {.smaller}
+
+```{r}
+#| label: hand-r
+C_hand <- cov(hand[, c("verbal", "numeric")])
+C_hand
+eigen(C_hand)
+```
+
+- `eigen()` מחזיר את הערכים העצמיים (`values`) ואת הווקטורים העצמיים (`vectors`, בעמודות), ממוינים מהגדול לקטן
+- **הסימנים** יכולים לצאת הפוכים מהחישוב ביד. שני הכיוונים נכונים
+
+## הציונים על הגורמים הראשיים {.smaller}
+
+```{r}
+#| label: hand-scores
+pca_hand <- prcomp(hand[, c("verbal", "numeric")])
+round(pca_hand$x, 3)       # ציוני הגורמים (scores): ההטלות של כל מועמד
+apply(pca_hand$x, 2, var)  # השונויות שלהם: הערכים העצמיים
+```
+
+```{r}
+#| label: hand-plot
+#| echo: false
+#| fig-height: 2.6
+#| fig-width: 7
+e1h <- c(2, 1) / sqrt(5)
+hand_c <- hand |> mutate(dm = verbal - 70, dc = numeric - 60, t = dm * e1h[1] + dc * e1h[2],
+                         pm = 70 + t * e1h[1], pc = 60 + t * e1h[2])
+ggplot(hand_c, aes(verbal, numeric)) +
+  geom_abline(intercept = 60 - 70 * 0.5, slope = 0.5, colour = nanas_pal[["accent"]], linewidth = 1) +
+  geom_segment(aes(xend = pm, yend = pc), colour = nanas_pal[["grey"]], linetype = "dashed") +
+  geom_point(size = 3) +
+  geom_point(aes(x = pm, y = pc), colour = nanas_pal[["accent"]], size = 2.2) +
+  geom_text(aes(label = candidate), nudge_y = 0.7, fontface = "bold") +
+  coord_equal() +
+  labs(title = "ההטלה על PC1: כל מועמד הופך למספר אחד", x = "verbal", y = "numeric")
+```
+
+- הקו הכתום הוא PC1, בשיפוע $\frac{0.447}{0.894} = 0.5$. **ההטלות על PC1 שומרות 72.7% מהשונות**
+- `prcomp()` בחר כאן את $-\mathbf e_1$, ולכן כל הציונים על PC1 הפוכים בסימן: מועמד C מקבל $-3.58$ במקום $3.58$
+
+::: {.content-hidden when-format="revealjs"}
+**למה $\mathbf e_1$ נוטה לכיוון `verbal`?** כי השונות של `verbal` (7) גדולה מזו של `numeric` (4). PCA על מטריצת השונויות מעדיף משתנים עם שונות גדולה. כשהמשתנים נמדדים בסולמות שונים, זו בעיה. נחזור לזה בהמשך.
+
+`prcomp()` מחשב את הגורמים בעזרת פירוק [SVD]{.en} של מטריצת הנתונים הממורכזת, ולא דרך `eigen(cov(X))`. התוצאה זהה (עד כדי סימן), והחישוב יציב יותר מספרית.
+:::
+
+# PCA ב-R: שישה מבחנים
+
+## `prcomp()` {.smaller}
+
+```{r}
+#| label: psy-pca
+pca <- prcomp(tests, scale. = TRUE)
+summary(pca)
+```
+
+- **`scale. = TRUE`**: מתקננים כל משתנה לפני הניתוח. זה PCA על **מטריצת המתאמים** (נסביר בהמשך למה)
+- **`Standard deviation`**: סטיית התקן של כל גורם, $\sqrt{\lambda_j}$. בריבוע: הערכים העצמיים, `r paste(f1(pca$sdev^2, 2), collapse = ", ")`. סכומם `r f1(sum(pca$sdev^2), 0)`, מספר המשתנים
+- **`Proportion of Variance`**: $\lambda_j / \sum_k \lambda_k$. למשל $`r f1(pca$sdev[1]^2, 3)` / 6 = `r f1(pca$sdev[1]^2 / 6, 3)`$
+- **`Cumulative Proportion`**: שני הגורמים הראשונים יחד מסבירים **`r round(100 * sum(pca$sdev[1:2]^2) / 6, 1)`%** מהשונות. שישה ציונים לכל מועמד, ורוב המידע נמצא בשניים
+
+## הווקטורים העצמיים: `rotation` {.smaller}
+
+```{r}
+#| label: psy-rotation
+round(pca$rotation[, 1:3], 3)
+```
+
+- **PC1:** כל המקדמים בערך שווים ובאותו סימן. זה **ממוצע משוקלל** של כל המבחנים: **רמה כללית**. מועמד עם ציון גבוה מצליח בכל המבחנים
+- **PC2:** המבחנים הקוגניטיביים בסימן אחד, שאלוני האישיות בסימן ההפוך. זה **ניגוד** ([contrast]{.en}): האם המועמד בולט יותר ביכולת הקוגניטיבית או בפתיחות
+- **PC3** והלאה: מקדמים מעורבבים, ומסבירים מעט שונות. בעיקר רעש
+- **הסימן שרירותי:** אם R היה הופך את כל העמודה של PC2, הפירוש היה זהה ("פתיחות מול קוגניציה" במקום "קוגניציה מול פתיחות")
+
+::: {.content-hidden when-format="revealjs"}
+**מה יש באובייקט של `prcomp()`:**
+
+| רכיב | מה הוא | בסימון שלנו |
+|---|---|---|
+| `sdev` | סטיות התקן של הגורמים | $\sqrt{\lambda_j}$ |
+| `rotation` | הווקטורים העצמיים, בעמודות | $\mathbf e_j$ |
+| `x` | ציוני הגורמים של כל תצפית | $PC_j = \mathbf e_j'(\mathbf z)$, כש-$\mathbf z$ התצפית המתוקננת |
+| `center`, `scale` | הממוצעים וסטיות התקן ששימשו לתקנון | $\bar x_i$, $s_i$ |
+
+הציונים ב-`x` **לא** מתוקננים: השונות של העמודה ה-$j$ היא $\lambda_j$. כדי לקבל ציונים עם שונות 1 (את ה-$F_j$ של מודל הפקטורים, בהמשך), מחלקים: `sweep(pca$x, 2, pca$sdev, "/")`.
+
+**מקבילה ב-R:** `princomp()` עושה אותו דבר, אבל מחלקת ב-$n$ ולא ב-$n - 1$, וקוראת לווקטורים העצמיים `loadings`. בקורס נשתמש ב-`prcomp()`.
+:::
+
+## כמה גורמים לשמור? {.smaller}
+
+```{r}
+#| label: scree
+#| echo: false
+#| fig-height: 3.3
+scree <- tibble(pc = 1:6, lambda = pca$sdev^2) |>
+  mutate(prop = lambda / sum(lambda), cum = cumsum(prop))
+ggplot(scree, aes(pc)) +
+  geom_col(aes(y = prop), fill = nanas_pal[["primary"]], width = 0.6) +
+  geom_line(aes(y = cum), colour = nanas_pal[["accent"]], linewidth = 1.1) +
+  geom_point(aes(y = cum), colour = nanas_pal[["accent"]], size = 2.6) +
+  geom_hline(yintercept = 0.8, colour = nanas_pal[["grey"]], linetype = "dotted") +
+  scale_x_continuous(breaks = 1:6, labels = paste0("PC", 1:6)) +
+  scale_y_continuous(labels = percent, limits = c(0, 1.02)) +
+  labs(title = "אחרי שני גורמים העקומה המצטברת כמעט שטוחה",
+       subtitle = "עמודות: אחוז השונות של כל גורם (scree plot). קו: אחוז מצטבר. קו מקווקו: 80%",
+       x = NULL, y = "Proportion of variance")
+```
+
+**כללי עצירה מקובלים**, ואין אחד "נכון":
+
+- **אחוז שונות מראש:** שומרים גורמים עד שהאחוז המצטבר עובר סף (למשל 80% או 90%). כאן: 2
+- **כלל המרפק** ([elbow]{.en}): בתרשים ה-[scree]{.en} מחפשים את הנקודה שבה הירידה נשברת והעקומה משתטחת. כאן: אחרי PC2
+- **כלל קייזר** ([Kaiser]{.en}), רק במטריצת מתאמים: שומרים גורמים עם $\lambda_j > 1$, כלומר גורם שמסביר יותר ממשתנה מקורי אחד. כאן: `r sum(pca$sdev^2 > 1)`
+- **שיקול ענייני:** האם יש לגורם פירוש? גורם שאי אפשר להסביר מה הוא מודד שווה מעט גם אם הוא "עבר את הסף"
+
+## מפה של 120 מועמדים: [biplot]{.en} {.smaller}
+
+```{r}
+#| label: biplot
+#| echo: false
+#| fig-height: 3.6
+panels <- c("מועמדים: ציוני הגורמים", "מבחנים: מקדמי ההשפעה")
+sc <- as_tibble(pca$x[, 1:2]) |> mutate(panel = panels[1])
+lim_sc <- max(abs(pca$x[, 1:2])) * 1.05                       # same range on both axes: equal units
+ld <- as_tibble(pca$rotation[, 1:2] %*% diag(pca$sdev[1:2]), rownames = "var") |>
+  rename(PC1 = V1, PC2 = V2) |>
+  mutate(group = ifelse(var %in% c("vocab", "arith", "matrices"), "cognitive", "openness"),
+         panel = panels[2]) |>
+  group_by(group) |>                                          # spread overlapping labels vertically
+  mutate(lab_y = mean(PC2) - 0.2 * (rank(-PC2) - (n() + 1) / 2),
+         lab_x = max(PC1) + 0.08) |>
+  ungroup()
+circle <- tibble(t = seq(0, 2 * pi, length.out = 200), PC1 = cos(t), PC2 = sin(t), panel = panels[2])
+frame <- tibble(PC1 = c(-lim_sc, lim_sc, -1.05, 1.85), PC2 = c(-lim_sc, lim_sc, -1.45, 1.45),   # square ranges
+                panel = rep(panels, each = 2))
+sc <- sc |> mutate(panel = factor(panel, levels = panels))
+ld <- ld |> mutate(panel = factor(panel, levels = panels))
+circle <- circle |> mutate(panel = factor(panel, levels = panels))
+frame <- frame |> mutate(panel = factor(panel, levels = panels))
+ggplot(mapping = aes(PC1, PC2)) +
+  geom_blank(data = frame) +
+  geom_hline(yintercept = 0, colour = "grey85") +
+  geom_vline(xintercept = 0, colour = "grey85") +
+  geom_point(data = sc, colour = nanas_pal[["primary"]], size = 1.8, alpha = 0.6) +
+  geom_path(data = circle, colour = "grey70", linetype = "dashed") +
+  geom_segment(data = ld, aes(x = 0, y = 0, xend = PC1, yend = PC2, colour = group),
+               linewidth = 0.8, arrow = arrow(length = unit(0.18, "cm"))) +
+  geom_segment(data = ld, aes(x = PC1, y = PC2, xend = lab_x - 0.02, yend = lab_y, colour = group),
+               linewidth = 0.3) +
+  geom_text(data = ld, aes(x = lab_x, y = lab_y, label = var, colour = group), hjust = 0, size = 3.5) +
+  facet_wrap(~ panel, scales = "free") +
+  scale_colour_manual(values = unname(nanas_pal[c("primary", "accent")]), guide = "none") +
+  theme(aspect.ratio = 1) +
+  labs(title = "שתי מפות על אותם שני צירים",
+       subtitle = "שמאל: נקודה לכל מועמד. ימין: חץ לכל מבחן. מעגל: מתאם 1",
+       x = paste0("PC1 (", round(100 * scree$prop[1]), "%)"),
+       y = paste0("PC2 (", round(100 * scree$prop[2]), "%)"))
+```
+
+- **החץ של מבחן אינו וקטור עצמי.** הוא **שורה** של `rotation` (המשקלות של המבחן ב-PC1 וב-PC2), כפול $\sqrt{\lambda_j}$. הווקטורים העצמיים הם **העמודות**
+- **קצה החץ = המתאמים** של המבחן עם PC1 ו-PC2. חץ קרוב למעגל: שני הגורמים מתארים את המבחן היטב
+- **חצים צמודים:** מבחנים מתואמים מאוד. זווית ישרה בין חצים: מתאם חלש
+
+::: {.content-hidden when-format="revealjs"}
+ב-R יש גם `biplot(pca)` מובנה, שמצייר את הנקודות ואת החצים על אותה מערכת צירים. הוא מהיר, אבל קשה לקריאה. כאן הפרדנו לשני חלונות: ציוני הגורמים מ-`pca$x`, ומקדמי ההשפעה $\sqrt{\lambda_j}\,e_{ij}$ מ-`pca$rotation` ו-`pca$sdev`. נחזור למקדמי ההשפעה בהמשך ההרצאה.
+:::
+
+## מטריצת שונויות או מטריצת מתאמים? {.smaller}
+
+המבחנים הקוגניטיביים נמדדים בציוני תקן (סטיית תקן בסביבות 15), והשאלונים בסולם 10–50 (סטיית תקן בסביבות 6). מה קורה אם לא מתקננים?
+
+```{r}
+#| label: scale-demo
+round(apply(tests, 2, sd), 1)
+pc_raw <- prcomp(tests)                  # על מטריצת השונויות
+pc_std <- prcomp(tests, scale. = TRUE)   # על מטריצת המתאמים
+round(cbind(raw = pc_raw$rotation[, 1], standardized = pc_std$rotation[, 1]), 3)
+```
+
+- **בלי תקנון** PC1 הוא כמעט רק שלושת המבחנים הקוגניטיביים. לא כי הם חשובים יותר, אלא בגלל **יחידות המידה**: לציון תקן יש שונות גדולה יותר מלציון שאלון
+- **הכלל:** יחידות שונות או סדרי גודל שונים: **מתקננים** (`scale. = TRUE`). אותן יחידות, וההבדלים בשונות משמעותיים: אפשר מטריצת שונויות
+
+# מגורמים חזרה לנתונים
+
+## מהגורמים חזרה לנתונים {.smaller}
+
+**השאלה ההפוכה:** אם יודעים איפה תצפית נמצאת על הגורמים, מה הערכים הצפויים שלה במשתנים המקוריים?
+
+נשתמש בגורמים **מתוקננים**: מחלקים כל גורם ראשי בסטיית התקן שלו, כך שהממוצע 0 וסטיית התקן 1:
+
+$$
+F_j = \frac{PC_j}{\sqrt{\lambda_j}}
+$$
+
+ועם שני הגורמים הראשונים בלבד:
+
+$$
+x_i \;\approx\; \bar x_i + b_{i1}F_1 + b_{i2}F_2
+$$
+
+| המטריצה שמפרקים | המקדם $b_{ij}$ |
+|---|---|
+| מטריצת השונויות | $b_{ij} = \sqrt{\lambda_j}\; e_{ij}$ |
+| מטריצת המתאמים (`scale. = TRUE`) | $b_{ij} = s_i\,\sqrt{\lambda_j}\; e_{ij}$ (חוזרים ליחידות המקוריות של המשתנה) |
+
+- **מקדם ההשפעה** ([loading]{.en}) $b_{ij}$: בכמה **נקודות** המשתנה $i$ עולה כשהגורם $j$ עולה בסטיית תקן אחת
+- זו **רגרסיה הפוכה**: המשתנים הנצפים "מוסברים" על ידי מעט גורמים נסתרים ([latent factors]{.en}). זה הרעיון של **ניתוח גורמים** ([factor analysis]{.en})
+- עם **כל** הגורמים הנוסחה מדויקת. עם שניים בלבד היא **קירוב**
+
+::: {.content-hidden when-format="revealjs"}
+**מאיפה הנוסחה? (רשות)** הציונים הם $\mathbf y = V'(\mathbf x - \bar{\mathbf x})$, כש-$V$ מטריצת הווקטורים העצמיים בעמודות. $V$ אורתוגונלית ($V'V = VV' = I$), ולכן $\mathbf x - \bar{\mathbf x} = V\mathbf y = \sum_j \mathbf e_j\, PC_j = \sum_j \mathbf e_j \sqrt{\lambda_j}\, F_j$, כש-$F_j = PC_j / \sqrt{\lambda_j}$.
+
+**מודל הפקטורים (רשות).** אותה נוסחה, כתובה כמודל סטטיסטי עם רכיב ייחודי לכל משתנה:
+
+$$
+X_i = \mu_i + \sum_{j=1}^{k}\beta_{ij}F_j + \varepsilon_i,
+\qquad
+E(F_j) = 0,\; \text{Var}(F_j) = 1,\; F_j,\, \varepsilon_i \text{ בלתי תלויים}
+$$
+
+מההנחות נובע $\text{Var}(X_i) = \sum_j \beta_{ij}^2 + \sigma_i^2$ ו-$\text{Cov}(X_i, X_l) = \sum_j \beta_{ij}\beta_{lj}$, או בכתיב מטריצות $\Sigma = LL' + \Psi$. החלק $\sum_j \beta_{ij}^2$ הוא השיתופיות, ו-$\sigma_i^2$ הוא החלק הייחודי למשתנה.
+
+**PCA וניתוח גורמים הם לא אותו דבר.** PCA הוא סיבוב של הנתונים, בלי מודל ובלי הנחות. ניתוח גורמים הוא מודל סטטיסטי. בקורס נאמוד את מודל הגורמים מתוך ה-PCA (שיטת הגורמים הראשיים). יש גם שיטות אחרות, למשל נראות מקסימלית (`factanal()` ב-R).
+:::
+
+## מקדמי ההשפעה ב-R {.smaller}
+
+```{r}
+#| label: psy-loadings
+B <- pca$rotation[, 1:2] %*% diag(pca$sdev[1:2]) * pca$scale   # b = s * sqrt(lambda) * e
+colnames(B) <- c("F1", "F2")
+round(cbind(sd = pca$scale, B, communality = rowSums(B^2) / pca$scale^2), 2)
+```
+
+```{r}
+#| label: psy-loadings-std
+#| include: false
+L2 <- B / pca$scale   # the same coefficients in standard-deviation units (used on later slides)
+```
+
+- **קריאת הטבלה:** עלייה של סטיית תקן אחת ב-$F_1$ מוסיפה ל-`vocab` כ-`r round(B["vocab", 1])` נקודות, ול-`curious` כ-`r round(B["curious", 1])` נקודות
+- **השיתופיות** ([communality]{.en}), $(b_{i1}^2 + b_{i2}^2)/s_i^2$: איזה חלק מהשונות של המשתנה שני הגורמים מסבירים
+  - **למה?** הגורמים לא מתואמים ולכל אחד שונות 1, ולכן $s_i^2 = \text{Var}(x_i) = b_{i1}^2 + b_{i2}^2 + \dots + b_{i6}^2$. שני האיברים הראשונים הם החלק של $F_1$ ו-$F_2$
+- למשל, שני הגורמים מסבירים `r round(100 * sum(B["vocab", ]^2) / pca$scale[["vocab"]]^2)`% מהשונות של `vocab`. מה שנשאר הוא ייחודי למבחן (או רעש)
+- **$b_{ij} / s_i$ הוא המתאם** בין המבחן לגורם: אלה החצים בחלון הימני של ה-[biplot]{.en}
+
+# דוגמה פרקטית: מדד החוסן הקהילתי
+
+## מחקר אמיתי: מדד החוסן הקהילתי ([CCRAM]{.en}) {.smaller}
+
+**השאלה:** אילו ממדים מרכיבים את **החוסן של קהילה** בזמן חירום? 21 היגדים בסולם של 1 עד 5, ניתוח גורמים על 526 תושבים.
+
+::: {style="font-size: 0.85em;"}
+| היגד (בקיצור) | מנהיגות | מסוגלות | מוכנות | זיקה למקום | אמון |
+|---|---|---|---|---|---|
+| הרשות המקומית מתפקדת היטב | **.80** | .16 | .12 | .08 | .10 |
+| אמון במקבלי ההחלטות ברשות | **.87** | .14 | .12 | .05 | .11 |
+| עזרה הדדית ודאגה לזולת | .27 | **.65** | .30 | .27 | .03 |
+| אפשר לסמוך על אנשים ביישוב במשבר | .16 | **.75** | −.03 | .13 | .20 |
+| היישוב מאורגן למצבי חירום | .41 | .07 | **.70** | .13 | .08 |
+| התושבים מכירים את תפקידם בחירום | .16 | .24 | **.82** | .09 | .10 |
+| גאה לספר איפה אני גר | −.01 | .11 | .33 | **.67** | .10 |
+| תחושת שייכות ליישוב | .14 | .27 | .22 | **.70** | .22 |
+| יחסים טובים בין הקבוצות ביישוב | .16 | .16 | .15 | .11 | **.87** |
+| אמון בין התושבים | .15 | .28 | .09 | .17 | **.83** |
+| **ערך עצמי** | 8.21 | 2.11 | 1.70 | 1.30 | 1.08 |
+| **% שונות** | 39.1 | 10.1 | 8.1 | 6.2 | 5.1 |
+
+: {tbl-colwidths="[40,12,12,12,12,12]"}
+:::
+
+::: {style="font-size: 0.65em;"}
+מקור: Leykin, D., Lahad, M., Cohen, O., Goldberg, A., & Aharonson-Daniel, L. (2013). Conjoint Community Resiliency Assessment Measure-28/10 items (CCRAM28 and CCRAM10). *American Journal of Community Psychology, 52*, 313–323, טבלה 2. מוצגים 10 ההיגדים של הגרסה המקוצרת (CCRAM-10), בתרגום מקוצר. הערכים העצמיים והאחוזים מחושבים על כל 21 ההיגדים. השיטה: PCA עם סיבוב varimax, ושמירת גורמים עם ערך עצמי גדול מ-1.
+:::
+
+## איך קוראים את הטבלה {.smaller}
+
+- **כל שורה היא היגד, כל עמודה היא גורם.** המספר הוא מקדם ההשפעה: **המתאם** בין ההיגד לגורם
+- **כל היגד "שייך" לגורם אחד:** מקדם גבוה (מודגש) על גורם אחד ונמוך על האחרים. את **השמות** לגורמים נתנו החוקרים, לפי ההיגדים ששייכים לכל אחד
+- **כמה גורמים?** חמישה ערכים עצמיים גדולים מ-1 (כלל קייזר), ותרשים ה-[scree]{.en} אישר. יחד הם מסבירים 68.5% מהשונות
+- **בדיקה מההרצאה:** $8.21 / 21 = 39.1\%$. האחוז הוא הערך העצמי חלקי **מספר ההיגדים**, ולכן הניתוח נעשה על **מטריצת המתאמים**
+- **סיבוב [varimax]{.en}:** אחרי ה-PCA החוקרים סובבו את הצירים, כך שכל היגד ייטען בעיקר על גורם אחד. הסיבוב לא משנה כמה הגורמים מסבירים יחד, רק את החלוקה ביניהם
+- **השימוש:** היגדים שנטענו על שני גורמים נמחקו. לכל גורם מחשבים ציון (ממוצע ההיגדים שלו), והגרסה המקוצרת שומרת שני היגדים מכל גורם
+
+::: {style="font-size: 0.7em;"}
+**הערה:** מקדמי ההשפעה בטבלה הם **אחרי** הסיבוב, אבל הערכים העצמיים והאחוזים הם מה-PCA **לפני** הסיבוב. לכן סכום הריבועים בעמודה לא שווה לערך העצמי (בעמודת המנהיגות, על כל 21 ההיגדים: כ-4.45, לא 8.21). מה שהסיבוב **לא** משנה: סכום הריבועים בכל שורה (השיתופיות), והסכום על כל הטבלה, 14.4, שהם 68.5% מתוך 21
+:::
+
+# תרגיל מסכם
+
+## תרגיל: מבחן מיון לאנליסטים {.smaller}
+
+```{r}
+#| label: ex-setup
+#| include: false
+R_ex <- matrix(c(1, .60, .20, .10,
+                 .60, 1, .25, .15,
+                 .20, .25, 1, .55,
+                 .10, .15, .55, 1), 4,
+               dimnames = list(c("Y1", "Y2", "Y3", "Y4"), c("Y1", "Y2", "Y3", "Y4")))
+s_ex  <- c(15, 12, 10, 8); mu_ex <- c(68, 62, 74, 70)
+C_ex  <- R_ex * outer(s_ex, s_ex)
+eg_ex <- eigen(C_ex)
+lam   <- round(eg_ex$values, 1)
+# eigenvector signs are arbitrary: fix them so that Y3 (writing) is positive in every column
+E     <- round(sweep(eg_ex$vectors, 2, sign(eg_ex$vectors[3, ]), "*"), 2)
+E_txt <- matrix(sprintf("%.2f", E), 4)   # for the table: always two decimals
+```
+
+חברת הייטק מסננת מועמדים לתפקיד אנליסט במבחן מיון בן ארבעה חלקים, כל אחד בסולם 0–100: $Y_1$ **SQL**, $Y_2$ **סטטיסטיקה**, $Y_3$ **כתיבה**, $Y_4$ **הצגה בעל פה**. מנתוני 300 מועמדים קודמים:
+
+| | $Y_1$ | $Y_2$ | $Y_3$ | $Y_4$ |
+|---|---|---|---|---|
+| **ממוצע** | `r mu_ex[1]` | `r mu_ex[2]` | `r mu_ex[3]` | `r mu_ex[4]` |
+| **סטיית תקן** | `r s_ex[1]` | `r s_ex[2]` | `r s_ex[3]` | `r s_ex[4]` |
+
+**מטריצת המתאמים:**
+
+| | $Y_1$ | $Y_2$ | $Y_3$ | $Y_4$ |
+|---|---|---|---|---|
+| $Y_1$ | 1 | `r R_ex[1, 2]` | `r R_ex[1, 3]` | `r R_ex[1, 4]` |
+| $Y_2$ | `r R_ex[2, 1]` | 1 | `r R_ex[2, 3]` | `r R_ex[2, 4]` |
+| $Y_3$ | `r R_ex[3, 1]` | `r R_ex[3, 2]` | 1 | `r R_ex[3, 4]` |
+| $Y_4$ | `r R_ex[4, 1]` | `r R_ex[4, 2]` | `r R_ex[4, 3]` | 1 |
+
+## תרגיל: הערכים העצמיים {.smaller}
+
+הערכים העצמיים והווקטורים העצמיים של **מטריצת השונויות**:
+
+| | $\lambda_1$ | $\lambda_2$ | $\lambda_3$ | $\lambda_4$ |
+|---|---|---|---|---|
+| **ערך עצמי** | `r lam[1]` | `r lam[2]` | `r lam[3]` | `r lam[4]` |
+| **וקטור עצמי** | `r E_txt[1, 1]` | `r E_txt[1, 2]` | `r E_txt[1, 3]` | `r E_txt[1, 4]` |
+| | `r E_txt[2, 1]` | `r E_txt[2, 2]` | `r E_txt[2, 3]` | `r E_txt[2, 4]` |
+| | `r E_txt[3, 1]` | `r E_txt[3, 2]` | `r E_txt[3, 3]` | `r E_txt[3, 4]` |
+| | `r E_txt[4, 1]` | `r E_txt[4, 2]` | `r E_txt[4, 3]` | `r E_txt[4, 4]` |
+
+1. איזה זוג משתנים הכי פחות מתואם? רשמו את השורה השנייה של מטריצת השונויות
+2. איזה אחוז מהשונות הכוללת מסבירים הגורם הראשון, ושני הגורמים הראשונים יחד? תנו פירוש לשני הגורמים
+
+## פתרון {.smaller}
+
+```{r}
+#| label: ex-solve-1
+#| include: false
+row2 <- R_ex[2, ] * s_ex[2] * s_ex
+tot  <- sum(lam)
+cov11 <- lam[1] * E[1, 1]; cor11 <- E[1, 1] * sqrt(lam[1]) / s_ex[1]
+comm1 <- (lam[1] * E[1, 1]^2 + lam[2] * E[1, 2]^2) / s_ex[1]^2
+```
+
+**1.** הזוג עם המתאם הקטן ביותר בערך מוחלט: $Y_1$ ו-$Y_4$ ($r = 0.10$). השורה השנייה, $s_{2i} = r_{2i}\, s_2\, s_i$:
+
+$$
+(0.60 \cdot 12 \cdot 15,\; 12^2,\; 0.25 \cdot 12 \cdot 10,\; 0.15 \cdot 12 \cdot 8) = (`r row2[1]`,\; `r row2[2]`,\; `r row2[3]`,\; `r row2[4]`)
+$$
+
+**2.** השונות הכוללת: $\sum s_i^2 = 225 + 144 + 100 + 64 = 533 = \sum\lambda_j$.
+
+$$
+\frac{`r lam[1]`}{`r f1(tot, 1)`} = `r f1(100 * lam[1] / tot, 1)`\% \qquad\qquad \frac{`r lam[1]` + `r lam[2]`}{`r f1(tot, 1)`} = `r f1(100 * sum(lam[1:2]) / tot, 1)`\%
+$$
+
+**פירוש:** $\mathbf e_1$ חיובי בכל הרכיבים, עם משקל גבוה ל-SQL ולסטטיסטיקה: **יכולת טכנית** (וכללית). $\mathbf e_2$ שלילי ב-SQL וחיובי בכתיבה ובהצגה: **תקשורת על פני טכני**.
+
+::: {.content-hidden when-format="revealjs"}
+**סעיף רשות:** השונות המשותפת והמתאם בין $Y_1$ ל-$PC_1$: $\text{Cov}(Y_1, PC_1) = \lambda_1 e_{11} = `r lam[1]` \cdot `r E[1, 1]` = `r f1(cov11, 1)`$, $\quad\text{Corr}(Y_1, PC_1) = \dfrac{e_{11}\sqrt{\lambda_1}}{s_1} = \dfrac{`r E[1, 1]` \cdot `r f1(sqrt(lam[1]), 2)`}{15} = `r f1(cor11, 3)`$
+
+**סעיף רשות:** אחוז השונות של $Y_1$ ששני הגורמים מסבירים (השיתופיות חלקי השונות): $\dfrac{\lambda_1 e_{11}^2 + \lambda_2 e_{12}^2}{s_1^2} = \dfrac{`r lam[1]` \cdot `r E[1, 1]`^2 + `r lam[2]` \cdot (`r E[1, 2]`)^2}{225} = `r f1(100 * comm1, 1)`\%$
+:::
+
+## תרגיל קצר: כמה גורמים? {.smaller}
+
+על נתוני קו ייצור נמדדו **10 חיישנים** (טמפרטורות, לחצים, רעידות, ביחידות שונות). בוצע PCA, והתקבלו הערכים העצמיים:
+
+| PC1 | PC2 | PC3 | PC4 | PC5 | PC6 | PC7 | PC8 | PC9 | PC10 |
+|---|---|---|---|---|---|---|---|---|---|
+| 4.6 | 2.1 | 1.2 | 0.8 | 0.5 | 0.3 | 0.2 | 0.15 | 0.1 | 0.05 |
+
+1. האם ה-PCA בוצע על מטריצת השונויות או על מטריצת המתאמים? איך יודעים? האם זו הבחירה הנכונה?
+2. איזה אחוז מהשונות מסבירים שני הגורמים הראשונים?
+3. כמה גורמים צריך כדי להסביר לפחות 80% מהשונות? כמה גורמים לפי כלל קייזר?
+
+::: {.fragment}
+**פתרון.**
+
+1. סכום הערכים העצמיים הוא $10 = p$: זו מטריצת המתאמים. הבחירה נכונה, כי החיישנים ביחידות שונות
+2. $\frac{4.6 + 2.1}{10} = 67\%$
+3. שלושה גורמים מסבירים $\frac{7.9}{10} = 79\%$, **פחות** מ-80%. צריך **ארבעה** ($87\%$). לפי קייזר ($\lambda > 1$): שלושה
+:::
+
+## מה יכול להשתבש {.smaller}
+
+- **סולמות שונים בלי תקנון:** המשתנה עם היחידות הגדולות "חוטף" את PC1. כשיש ספק, מתקננים
+- **תצפיות חריגות:** שונות היא ממוצע של ריבועים, ולכן תצפית קיצונית אחת יכולה לסובב את הצירים. מסתכלים על פיזור הציונים (`pca$x`) לפני שמפרשים
+- **קשרים לא ליניאריים:** PCA מוצא רק כיוונים **ישרים**. ענן בצורת קשת או טבעת לא יתומצת היטב
+- **פירוש יתר:** הגורמים הם צירופים ליניאריים, לא "יכולות" אמיתיות. השם ("יכולת קוגניטיבית") הוא פרשנות שלנו
+- **סימנים:** הסימן של כל וקטור עצמי שרירותי. "ציון גבוה ב-PC2" יכול להיות קוגניטיבי או פתיחות, תלוי בתוכנה
+
+::: {.content-hidden when-format="revealjs"}
+**עוד שתי הסתייגויות (רשות):**
+
+- **לא מתואמים ≠ בלתי תלויים:** הגורמים לא מתואמים. הם בלתי תלויים רק כשההתפלגות נורמלית רב-ממדית. גם חיזוי מאחוזונים מניח נורמליות
+- **"הכי הרבה שונות" ≠ "הכי שימושי":** ברגרסיה על גורמים ראשיים ([principal component regression]{.en}), הכיוון שמנבא את התגובה יכול להסתתר דווקא בגורם עם שונות קטנה, שזרקנו
+:::
+
+## איפה פוגשים PCA בעבודה {.smaller}
+
+- **פסיכומטריקה:** בניית מבחנים ושאלונים. בודקים אם הפריטים של שאלון באמת מודדים תכונה אחת, ומאחדים פריטים לציון. כך נבנה מודל "חמשת הגדולים" באישיות
+- **[Embeddings]{.en} של מודלי שפה:** כל טקסט מיוצג כווקטור עם מאות או אלפי ממדים. PCA מקטין לשניים או שלושה כדי לצייר מפה של מסמכים, ולפעמים כשלב דחיסה לפני חיפוש
+- **מולטיקוליניאריות ברגרסיה:** כשהמשתנים המסבירים מתואמים מאוד (הרצאה 3), אפשר להחליף אותם בכמה גורמים ראשיים לא מתואמים
+- **מדדים מסכמים בסקרים:** עשר שאלות על שביעות רצון הופכות לשניים-שלושה מדדים (שירות, מחיר, מוצר)
+- **ניטור תהליכים וזיהוי חריגות:** בונים PCA על נתוני תקינות. תצפית חדשה שרחוקה מהמישור של הגורמים הראשונים (שגיאת שחזור גדולה) חשודה כתקלה
+- **ויזואליזציה:** כל טבלה עם יותר משלושה משתנים מספריים. ה-[biplot]{.en} הוא נקודת התחלה טובה לחקר נתונים
+
+# סיכום
+
+## מה לקחת מההרצאה {.smaller}
+
+| השאלה | התשובה | ב-R |
+|---|---|---|
+| מהו גורם ראשי? | ממוצע משוקלל של המשתנים, בכיוון שבו הפיזור הכי גדול. המשקלות: וקטור עצמי $\mathbf e_j$ | `pca$rotation` |
+| כמה שונות הוא מסביר? | הערך העצמי $\lambda_j$. באחוזים: $\lambda_j / \sum_k\lambda_k$ | `summary(pca)` |
+| כמה גורמים לשמור? | אחוז מצטבר, למשל 80%. מרפק. במתאמים: כלל קייזר, $\lambda > 1$. והאם יש פירוש | `pca$sdev^2` |
+| מה הציון של תצפית? | $PC_j = \sum_i e_{ij}(x_i - \bar x_i)$ | `pca$x` |
+| שונויות או מתאמים? | יחידות שונות → מתקננים | `scale. = TRUE` |
