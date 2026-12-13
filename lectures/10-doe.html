@@ -1,0 +1,2686 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="ד״ר עדי שריד">
+
+<title>10. תכנון ניסויים (DOE) – ניתוח נתונים סטטיסטי</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-df99d872f4c54f7aa56ff7441a5fca8a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-8c4e33a7014a71d15d08e1b4dbb43596.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-df99d872f4c54f7aa56ff7441a5fca8a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-9e4085d24a3cd2353716fada89707f24.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-46b8634e85de03ed2fd3669700cb3f8d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-9e4085d24a3cd2353716fada89707f24.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "אין תוצאות",
+    "search-matching-documents-text": "מסמכים תואמים",
+    "search-copy-link-title": "העתק קישור לחיפוש",
+    "search-hide-matches-text": "הסתר התאמות נוספות",
+    "search-more-match-text": "התאמה נוספת במסמך זה",
+    "search-more-matches-text": "התאמות נוספות במסמך זה",
+    "search-clear-button-title": "נקה",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "בטל",
+    "search-submit-button-title": "שלח",
+    "search-label": "חפש"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="אתר אינטרנט">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">ניתוח נתונים סטטיסטי</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="הצג/הסתר ניווט" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">בית</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">הרצאות</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-">    
+        <li>
+    <a class="dropdown-item" href="../lectures.html">
+ <span class="dropdown-text">כל ההרצאות</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../lectures/00-course-intro.html">
+ <span class="dropdown-text">0. פתיחה: על הקורס</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/01-nonparametric.html">
+ <span class="dropdown-text">1. שיטות א-פרמטריות</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/02-exit-polls.html">
+ <span class="dropdown-text">בונוס: למה טעו מדגמי היציאה?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/03-multiple-regression.html">
+ <span class="dropdown-text">3. רגרסיה לינארית מרובה</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/04-one-way-anova.html">
+ <span class="dropdown-text">4. ניתוח שונות חד-כיווני</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/05-contrasts-multiple-comparisons.html">
+ <span class="dropdown-text">5. ניגודים, השוואות מרובות וא-פרמטרי</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/06-two-way-anova.html">
+ <span class="dropdown-text">6. השוואות מרובות (המשך) וניתוח שונות דו-כיווני</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/07-two-way-anova-exercise.html">
+ <span class="dropdown-text">7. דו-כיווני (המשך) ותרגיל מסכם</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/08-logistic-regression.html">
+ <span class="dropdown-text">8. רגרסיה לוגיסטית</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/09-pca.html">
+ <span class="dropdown-text">9. ניתוח גורמים ראשיים (PCA)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/10-doe.html">
+ <span class="dropdown-text">10. תכנון ניסויים (DOE)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/11-fractional-factorial.html">
+ <span class="dropdown-text">11. ניסויים חלקיים (DOE, המשך)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">מחשבונים אונליין</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--1">    
+        <li>
+    <a class="dropdown-item" href="../calculators/prediction-intervals.html">
+ <span class="dropdown-text">רווח סמך מול רווח חיזוי</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../syllabus.html"> 
+<span class="menu-text">סילבוס</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://moodle.tau.ac.il/course/view.php?id=571313701" target="_blank"> 
+<span class="menu-text">Moodle</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/adisarid/nanas-tau"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="הצג/הסתר מצב חשוך" aria-label="הצג/הסתר מצב חשוך"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="חפש"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">בעמוד זה</h2>
+   
+  <ul>
+  <li><a href="#על-מה-נדבר-היום" id="toc-על-מה-נדבר-היום" class="nav-link active" data-scroll-target="#על-מה-נדבר-היום">על מה נדבר היום</a></li>
+  <li><a href="#למה-ללמוד-תכנון-ניסויים" id="toc-למה-ללמוד-תכנון-ניסויים" class="nav-link" data-scroll-target="#למה-ללמוד-תכנון-ניסויים">למה ללמוד תכנון ניסויים?</a></li>
+  <li><a href="#הרקע-מדפסת-תלת-ממד" id="toc-הרקע-מדפסת-תלת-ממד" class="nav-link" data-scroll-target="#הרקע-מדפסת-תלת-ממד">הרקע: מדפסת תלת-ממד</a>
+  <ul class="collapse">
+  <li><a href="#הדפסת-תלת-ממד-בדקה-אחת" id="toc-הדפסת-תלת-ממד-בדקה-אחת" class="nav-link" data-scroll-target="#הדפסת-תלת-ממד-בדקה-אחת">הדפסת תלת-ממד בדקה אחת</a></li>
+  <li><a href="#כשההדפסה-משתבשת" id="toc-כשההדפסה-משתבשת" class="nav-link" data-scroll-target="#כשההדפסה-משתבשת">כשההדפסה משתבשת</a></li>
+  <li><a href="#למה-לתכנן-ניסוי" id="toc-למה-לתכנן-ניסוי" class="nav-link" data-scroll-target="#למה-לתכנן-ניסוי">למה לתכנן ניסוי?</a></li>
+  <li><a href="#מונחים" id="toc-מונחים" class="nav-link" data-scroll-target="#מונחים">מונחים</a></li>
+  <li><a href="#שלושה-עקרונות-של-ניסוי-טוב" id="toc-שלושה-עקרונות-של-ניסוי-טוב" class="nav-link" data-scroll-target="#שלושה-עקרונות-של-ניסוי-טוב">שלושה עקרונות של ניסוי טוב</a></li>
+  </ul></li>
+  <li><a href="#ניסוי-22-שני-גורמים" id="toc-ניסוי-22-שני-גורמים" class="nav-link" data-scroll-target="#ניסוי-22-שני-גורמים">ניסוי <span class="math inline">\(2^2\)</span>: שני גורמים</a>
+  <ul class="collapse">
+  <li><a href="#השאלה-למה-הפינות-מתרוממות" id="toc-השאלה-למה-הפינות-מתרוממות" class="nav-link" data-scroll-target="#השאלה-למה-הפינות-מתרוממות">השאלה: למה הפינות מתרוממות?</a></li>
+  <li><a href="#הסימון-1-a-b-ab" id="toc-הסימון-1-a-b-ab" class="nav-link" data-scroll-target="#הסימון-1-a-b-ab">הסימון: <span class="math inline">\((1)\)</span>, <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(ab\)</span></a></li>
+  <li><a href="#הנתונים" id="toc-הנתונים" class="nav-link" data-scroll-target="#הנתונים">הנתונים</a></li>
+  <li><a href="#הנתונים-בתרשים" id="toc-הנתונים-בתרשים" class="nav-link" data-scroll-target="#הנתונים-בתרשים">הנתונים בתרשים</a></li>
+  <li><a href="#האפקט-הראשי-של-a-בממוצעים" id="toc-האפקט-הראשי-של-a-בממוצעים" class="nav-link" data-scroll-target="#האפקט-הראשי-של-a-בממוצעים">האפקט הראשי של A: בממוצעים</a></li>
+  <li><a href="#מממוצעים-לסכומים-למה-מחלקים-ב-3-וב-6" id="toc-מממוצעים-לסכומים-למה-מחלקים-ב-3-וב-6" class="nav-link" data-scroll-target="#מממוצעים-לסכומים-למה-מחלקים-ב-3-וב-6">מממוצעים לסכומים: למה מחלקים ב-3 וב-6?</a></li>
+  <li><a href="#האפקט-של-b-ושל-האינטראקציה" id="toc-האפקט-של-b-ושל-האינטראקציה" class="nav-link" data-scroll-target="#האפקט-של-b-ושל-האינטראקציה">האפקט של B ושל האינטראקציה</a></li>
+  <li><a href="#תזכורת-ניגודים-הרצאה-5" id="toc-תזכורת-ניגודים-הרצאה-5" class="nav-link" data-scroll-target="#תזכורת-ניגודים-הרצאה-5">תזכורת: ניגודים (הרצאה 5)</a></li>
+  <li><a href="#האפקטים-הם-ניגודים" id="toc-האפקטים-הם-ניגודים" class="nav-link" data-scroll-target="#האפקטים-הם-ניגודים">האפקטים הם ניגודים</a></li>
+  <li><a href="#בודקים-אורתוגונליות" id="toc-בודקים-אורתוגונליות" class="nav-link" data-scroll-target="#בודקים-אורתוגונליות">בודקים אורתוגונליות</a></li>
+  <li><a href="#למה-זה-תמיד-עובד" id="toc-למה-זה-תמיד-עובד" class="nav-link" data-scroll-target="#למה-זה-תמיד-עובד">למה זה תמיד עובד?</a></li>
+  <li><a href="#סכומי-ריבועים-מהניגודים" id="toc-סכומי-ריבועים-מהניגודים" class="nav-link" data-scroll-target="#סכומי-ריבועים-מהניגודים">סכומי ריבועים מהניגודים</a></li>
+  <li><a href="#טבלת-anova" id="toc-טבלת-anova" class="nav-link" data-scroll-target="#טבלת-anova">טבלת ANOVA</a></li>
+  <li><a href="#אותו-ניסוי-ב-r" id="toc-אותו-ניסוי-ב-r" class="nav-link" data-scroll-target="#אותו-ניסוי-ב-r">אותו ניסוי ב-R</a></li>
+  <li><a href="#למה-המקדם-הוא-חצי-האפקט" id="toc-למה-המקדם-הוא-חצי-האפקט" class="nav-link" data-scroll-target="#למה-המקדם-הוא-חצי-האפקט">למה המקדם הוא חצי האפקט?</a></li>
+  <li><a href="#מה-למדנו-על-ההתעוותות" id="toc-מה-למדנו-על-ההתעוותות" class="nav-link" data-scroll-target="#מה-למדנו-על-ההתעוותות">מה למדנו על ההתעוותות?</a></li>
+  </ul></li>
+  <li><a href="#ניסוי-23-ו-2k" id="toc-ניסוי-23-ו-2k" class="nav-link" data-scroll-target="#ניסוי-23-ו-2k">ניסוי <span class="math inline">\(2^3\)</span> ו-<span class="math inline">\(2^k\)</span></a>
+  <ul class="collapse">
+  <li><a href="#גורם-שלישי-משטח-ההדפסה" id="toc-גורם-שלישי-משטח-ההדפסה" class="nav-link" data-scroll-target="#גורם-שלישי-משטח-ההדפסה">גורם שלישי: משטח ההדפסה</a></li>
+  <li><a href="#הנתונים-שורה-לכל-הדפסה" id="toc-הנתונים-שורה-לכל-הדפסה" class="nav-link" data-scroll-target="#הנתונים-שורה-לכל-הדפסה">הנתונים: שורה לכל הדפסה</a></li>
+  <li><a href="#שמונה-ריצות-בסדר-סטנדרטי" id="toc-שמונה-ריצות-בסדר-סטנדרטי" class="nav-link" data-scroll-target="#שמונה-ריצות-בסדר-סטנדרטי">שמונה ריצות בסדר סטנדרטי</a></li>
+  <li><a href="#טבלת-הסימנים-של-23" id="toc-טבלת-הסימנים-של-23" class="nav-link" data-scroll-target="#טבלת-הסימנים-של-23">טבלת הסימנים של <span class="math inline">\(2^3\)</span></a></li>
+  <li><a href="#חישוב-ידני-a-ו-ac" id="toc-חישוב-ידני-a-ו-ac" class="nav-link" data-scroll-target="#חישוב-ידני-a-ו-ac">חישוב ידני: A ו-AC</a></li>
+  <li><a href="#הפלט-של-r" id="toc-הפלט-של-r" class="nav-link" data-scroll-target="#הפלט-של-r">הפלט של R</a></li>
+  <li><a href="#איך-קוראים-את-התוצאה" id="toc-איך-קוראים-את-התוצאה" class="nav-link" data-scroll-target="#איך-קוראים-את-התוצאה">איך קוראים את התוצאה</a></li>
+  <li><a href="#ניסוי-2k-כללי-הנוסחאות" id="toc-ניסוי-2k-כללי-הנוסחאות" class="nav-link" data-scroll-target="#ניסוי-2k-כללי-הנוסחאות">ניסוי <span class="math inline">\(2^k\)</span> כללי: הנוסחאות</a></li>
+  </ul></li>
+  <li><a href="#חזרה-אחת-בכל-ריצה" id="toc-חזרה-אחת-בכל-ריצה" class="nav-link" data-scroll-target="#חזרה-אחת-בכל-ריצה">חזרה אחת בכל ריצה</a>
+  <ul class="collapse">
+  <li><a href="#השאלה-גלים-על-הקירות" id="toc-השאלה-גלים-על-הקירות" class="nav-link" data-scroll-target="#השאלה-גלים-על-הקירות">השאלה: גלים על הקירות</a></li>
+  <li><a href="#הבעיה-אפס-דרגות-חופש-לשגיאה" id="toc-הבעיה-אפס-דרגות-חופש-לשגיאה" class="nav-link" data-scroll-target="#הבעיה-אפס-דרגות-חופש-לשגיאה">הבעיה: אפס דרגות חופש לשגיאה</a></li>
+  <li><a href="#פתרון-1-אינטראקציות-מסדר-גבוה-הן-רעש" id="toc-פתרון-1-אינטראקציות-מסדר-גבוה-הן-רעש" class="nav-link" data-scroll-target="#פתרון-1-אינטראקציות-מסדר-גבוה-הן-רעש">פתרון 1: אינטראקציות מסדר גבוה הן רעש</a></li>
+  <li><a href="#פתרון-2-תרשים-נורמלי-של-האפקטים" id="toc-פתרון-2-תרשים-נורמלי-של-האפקטים" class="nav-link" data-scroll-target="#פתרון-2-תרשים-נורמלי-של-האפקטים">פתרון 2: תרשים נורמלי של האפקטים</a></li>
+  <li><a href="#מה-למדנו-על-פני-השטח" id="toc-מה-למדנו-על-פני-השטח" class="nav-link" data-scroll-target="#מה-למדנו-על-פני-השטח">מה למדנו על פני השטח?</a></li>
+  <li><a href="#הטלה-הגורם-שנפל-הופך-לחזרות" id="toc-הטלה-הגורם-שנפל-הופך-לחזרות" class="nav-link" data-scroll-target="#הטלה-הגורם-שנפל-הופך-לחזרות">הטלה: הגורם שנפל הופך לחזרות</a></li>
+  </ul></li>
+  <li><a href="#תרגיל" id="toc-תרגיל" class="nav-link" data-scroll-target="#תרגיל">תרגיל</a>
+  <ul class="collapse">
+  <li><a href="#תרגיל-1-חישוב-ידני-של-22" id="toc-תרגיל-1-חישוב-ידני-של-22" class="nav-link" data-scroll-target="#תרגיל-1-חישוב-ידני-של-22">תרגיל 1: חישוב ידני של <span class="math inline">\(2^2\)</span></a></li>
+  <li><a href="#פתרון-תרגיל-1" id="toc-פתרון-תרגיל-1" class="nav-link" data-scroll-target="#פתרון-תרגיל-1">פתרון תרגיל 1</a></li>
+  </ul></li>
+  <li><a href="#סיכום" id="toc-סיכום" class="nav-link" data-scroll-target="#סיכום">סיכום</a>
+  <ul class="collapse">
+  <li><a href="#מה-יכול-להשתבש" id="toc-מה-יכול-להשתבש" class="nav-link" data-scroll-target="#מה-יכול-להשתבש">מה יכול להשתבש</a></li>
+  <li><a href="#איפה-פוגשים-תכנון-ניסויים-בעבודה" id="toc-איפה-פוגשים-תכנון-ניסויים-בעבודה" class="nav-link" data-scroll-target="#איפה-פוגשים-תכנון-ניסויים-בעבודה">איפה פוגשים תכנון ניסויים בעבודה</a></li>
+  <li><a href="#מה-לקחת-מההרצאה" id="toc-מה-לקחת-מההרצאה" class="nav-link" data-scroll-target="#מה-לקחת-מההרצאה">מה לקחת מההרצאה</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/adisarid/nanas-tau/blob/main/lectures/10-doe.qmd" class="toc-action"><i class="bi bi-github"></i>הצג מקור</a></li><li><a href="https://github.com/adisarid/nanas-tau/issues/new" class="toc-action"><i class="bi empty"></i>דווח על בעיה</a></li></ul></div><div class="quarto-alternate-formats"><h2>תבניות אחרות</h2><ul><li><a href="10-doe-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">10. תכנון ניסויים (DOE)</h1>
+<p class="subtitle lead">ניתוח נתונים סטטיסטי · הרצאה 10</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">כותב</div>
+    <div class="quarto-title-meta-contents">
+             <p>ד״ר עדי שריד </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">פורסם</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">13 בדצמבר 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="על-מה-נדבר-היום" class="level2">
+<h2 class="anchored" data-anchor-id="על-מה-נדבר-היום">על מה נדבר היום</h2>
+<ul>
+<li><strong>למה לתכנן ניסוי</strong> ולא לשנות גורם אחד בכל פעם</li>
+<li><strong>ניסוי <span class="math inline">\(2^2\)</span>:</strong> שני גורמים, כל אחד בשתי רמות. אפקטים, ניגודים, <strong>אורתוגונליות</strong>, ו-ANOVA</li>
+<li><strong>ניסוי <span class="math inline">\(2^3\)</span> ו-<span class="math inline">\(2^k\)</span>:</strong> אותו היגיון, עם יותר גורמים</li>
+<li><strong>חזרה אחת בכל ריצה:</strong> מה עושים כשאין דרגות חופש לשגיאה</li>
+<li>כל הדוגמאות היום: <strong>מדפסת תלת-ממד</strong></li>
+</ul>
+<div class="notes">
+<p>ההרצאה בנויה על מה שכבר ראינו: ניתוח שונות דו-כיווני (הרצאות 6–7) וניגודים (הרצאה 5). אין כאן מתמטיקה חדשה, רק ארגון חכם של הניסוי.</p>
+</div>
+</section>
+<section id="למה-ללמוד-תכנון-ניסויים" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="למה-ללמוד-תכנון-ניסויים">למה ללמוד תכנון ניסויים?</h2>
+<ol type="1">
+<li><strong>הכלי המעשי ביותר של מהנדס תעשייה וניהול.</strong> שיפור תהליכים (קו ייצור, שירות, שרשרת אספקה) פירושו לגלות אילו הגדרות באמת משנות. זה כלי מרכזי באבטחת איכות</li>
+<li><strong>מ”איך לנתח את הנתונים” ל”אילו נתונים לאסוף”.</strong> בניסוי מתוכנן, עם רנדומיזציה ואיזון, מקבלים <strong>סיבתיות</strong> ולא רק מתאם. זו התשובה לבעיית הערבוב (<span class="en">confounding</span>) מהתרגיל בהרצאה 7</li>
+<li><strong>סוגר את כל פרק ניתוח השונות.</strong> ניסוי <span class="math inline">\(2^k\)</span> הוא ניתוח שונות חד-כיווני (הרצאה 4), האפקטים הם ניגודים אורתוגונליים (הרצאה 5), יש אינטראקציות כמו בדו-כיווני (הרצאות 6–7), ואפשר להריץ אותו כרגרסיה (הרצאה 3). <strong>מודל אחד</strong></li>
+<li><strong>מלמד לחשוב על מחיר מול תועלת.</strong> בניסוי חלקי (בשבוע הבא) מוותרים במודע על מידע (חלק מהאינטראקציות) תמורת חיסכון (חצי מהריצות), ואומרים במפורש איזו הנחה מצדיקה את זה</li>
+</ol>
+<p><strong>וגם היום:</strong> בדיקות A/B, כוונון היפר-פרמטרים והערכת מודלי שפה הם ניסויים מתוכננים, טובים או גרועים.</p>
+<p><strong>למה דווקא הנקודה השנייה חשובה במיוחד היום?</strong> יש לנו יותר ויותר נתונים תצפיתיים: לוגים, נתוני שימוש, נתוני חיישנים. בנתונים כאלה כמעט תמיד יש משתנים מערבבים, ואי אפשר לדעת בוודאות מה גרם למה. ניסוי מתוכנן קטן, שבו <strong>אנחנו</strong> קובעים את רמות הגורמים ומגרילים את הסדר, הוא לעתים קרובות הדרך היחידה לקבל תשובה סיבתית. ובנוסף, מי שמכיר תכנון ניסויים מזהה מיד תוכנית של “בואו ננסה כמה הגדרות ונראה” שהיא בזבזנית או מערבבת אפקטים.</p>
+<div class="notes">
+<p>הסיבה ההיסטורית: תכנון ניסויים נלמד בהנדסת תעשייה כבר עשרות שנים, לצד בקרת איכות. כדאי להדגיש בכיתה את הנקודה השנייה, סיבתיות.</p>
+</div>
+</section>
+<section id="הרקע-מדפסת-תלת-ממד" class="level1">
+<h1>הרקע: מדפסת תלת-ממד</h1>
+<section id="הדפסת-תלת-ממד-בדקה-אחת" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="הדפסת-תלת-ממד-בדקה-אחת">הדפסת תלת-ממד בדקה אחת</h2>
+<p>במדפסת ביתית מהסוג הנפוץ (<span class="en">FDM, fused deposition modeling</span>) חוט פלסטיק נמס ונבנה <strong>שכבה אחרי שכבה</strong>:</p>
+<ul>
+<li><strong>פילמנט</strong> (<span class="en">filament</span>): חוט פלסטיק על סליל. החומרים הנפוצים:
+<ul>
+<li><strong>PLA:</strong> קל להדפסה, כמעט לא מתעוות</li>
+<li><strong>ABS:</strong> חזק ועמיד לחום, אבל מתכווץ כשהוא מתקרר</li>
+<li><strong>PETG:</strong> באמצע. קשיח וגמיש יותר מ-PLA, אבל סופג לחות מהאוויר</li>
+</ul></li>
+<li><strong>ראש הדפסה ונחיר</strong> (<span class="en">nozzle</span>): הפלסטיק נדחף דרך נחיר חם. <strong>רוחב הנחיר</strong> (בדרך כלל 0.4 מ”מ) קובע את עובי הקו</li>
+<li><strong>משטח ההדפסה</strong> (<span class="en">build plate</span>): הלוח שעליו נבנה החלק. השכבה הראשונה חייבת להיצמד אליו היטב</li>
+<li><strong>מדפסת פתוחה או סגורה</strong> (<span class="en">enclosure</span>): במדפסת סגורה האוויר סביב החלק נשאר חם</li>
+</ul>
+<p><strong>איכות ההדפסה</strong> היא הבעיה האמיתית: חלקים מתעוותים, פני שטח לא חלקים, חלקים שנשברים. ויש <strong>הרבה</strong> גורמים שאפשר לשנות.</p>
+<p>עוד מונחים יופיעו לאורך ההרצאה, ונסביר כל אחד כשנגיע אליו: סוגי משטחים, סוגי מדפסות, כיול צירים, מערכת לריבוי חומרים ונחירים מחומרים שונים.</p>
+</section>
+<section id="כשההדפסה-משתבשת" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="כשההדפסה-משתבשת">כשההדפסה משתבשת</h2>
+<div class="columns">
+<div class="column" style="width:38%;">
+<p><img src="images/doe-fail-stringing.jpg" class="img-fluid" style="width:100.0%" alt="Three printed test boats; the left one is covered in thin plastic strings"></p>
+<p><strong>חוטים</strong> (<span class="en">stringing</span>): הנחיר מטפטף בזמן מעבר בין חלקים</p>
+<div class="small muted">
+<p><a href="https://commons.wikimedia.org/wiki/File:3_3D_printed_3DBenchy_models_with_different_faults.jpg">Creative Tools</a>, <span class="en">CC BY 2.0</span></p>
+</div>
+</div><div class="column" style="width:24%;">
+<p><img src="images/doe-fail-detached.jpg" class="img-fluid" style="width:100.0%" alt="A clear plastic print that came off the bed and turned into a tangle"></p>
+<p><strong>התנתקות מהמשטח:</strong> הפינות התרוממו, והחלק נעקר</p>
+<div class="small muted">
+<p><a href="https://commons.wikimedia.org/wiki/File:Nieudany_wydruk_3D_01.jpg">EwkaC</a>, <span class="en">CC BY-SA 4.0</span></p>
+</div>
+</div><div class="column" style="width:38%;">
+<p><img src="images/doe-fail-layer-shift.jpg" class="img-fluid" style="width:100.0%" alt="Black domes whose upper layers are shifted sideways from the base"></p>
+<p><strong>הזזת שכבות</strong> (<span class="en">layer shift</span>): הראש “דילג”, והשכבות לא מיושרות</p>
+<div class="small muted">
+<p><a href="https://commons.wikimedia.org/wiki/File:Stampa_3d_scostamento_strati.jpg">A7N8X</a>, <span class="en">CC BY-SA 4.0</span></p>
+</div>
+</div>
+</div>
+<p><strong>היום:</strong> איך מגלים, בניסוי מתוכנן, אילו מהגורמים אחראים לתקלות כאלה.</p>
+<div class="notes">
+<p>התמונה השמאלית (<span class="en">layer shift</span>) נגרמה, לפי מי שצילם, מכיול צירים (<span class="en">input shaping</span>) לא מוצלח. זה אחד הגורמים שנבדוק בדוגמת פני השטח.</p>
+</div>
+</section>
+<section id="למה-לתכנן-ניסוי" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="למה-לתכנן-ניסוי">למה לתכנן ניסוי?</h2>
+<p>יש לנו מדפסת ושאלה: <strong>מה גורם לחלקים להתעוות?</strong> החשודים: סוג הפילמנט, מדפסת פתוחה או סגורה, משטח ההדפסה.</p>
+<p><strong>הגישה האינטואיטיבית: גורם אחד בכל פעם</strong> (<span class="en">one factor at a time, OFAT</span>). מקבעים הכול, משנים את הפילמנט, רואים מה קרה. אחר כך מקבעים את הפילמנט ומשנים את הסגירה, וכן הלאה.</p>
+<p><strong>שתי בעיות:</strong></p>
+<ol type="1">
+<li><strong>מפספסים אינטראקציות.</strong> אם הסגירה עוזרת <strong>רק</strong> ל-ABS, וניסינו אותה רק עם PLA, נסיק שהיא לא עוזרת בכלל</li>
+<li><strong>בזבזני.</strong> כל תצפית משמשת להשוואה אחת בלבד</li>
+</ol>
+<p><strong>ניסוי עצרתי</strong> (<span class="en">factorial experiment</span>): מריצים את <strong>כל</strong> השילובים של רמות הגורמים. כל תצפית משתתפת באומדן של <strong>כל</strong> האפקטים, ורואים גם אינטראקציות.</p>
+<p><strong>דוגמה מספרית לבזבוז.</strong> נניח שלכל השוואה רוצים 3 חזרות בכל צד. ב-OFAT עם שני גורמים: 3 הדפסות בבסיס, 3 עם פילמנט אחר, 3 עם סגירה אחרת, סך הכול 9, וכל אפקט נאמד מ-6 הדפסות. בניסוי עצרתי <span class="math inline">\(2^2\)</span> עם 3 חזרות: 12 הדפסות, וכל אפקט ראשי נאמד מ-<strong>כל</strong> ה-12 (6 מול 6). ועל הדרך מקבלים את האינטראקציה.</p>
+</section>
+<section id="מונחים" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="מונחים">מונחים</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>מונח</th>
+<th>באנגלית</th>
+<th>בדוגמה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>גורם</strong></td>
+<td><span class="en">factor</span></td>
+<td>סוג הפילמנט</td>
+</tr>
+<tr class="even">
+<td><strong>רמה</strong></td>
+<td><span class="en">level</span></td>
+<td>PLA או ABS</td>
+</tr>
+<tr class="odd">
+<td><strong>ריצה</strong> (שילוב רמות)</td>
+<td><span class="en">run, treatment combination</span></td>
+<td>ABS במדפסת סגורה</td>
+</tr>
+<tr class="even">
+<td><strong>חזרה</strong></td>
+<td><span class="en">replicate</span></td>
+<td>הדפסה נוספת <strong>באותו</strong> שילוב</td>
+</tr>
+<tr class="odd">
+<td><strong>תגובה</strong></td>
+<td><span class="en">response</span></td>
+<td>גובה ההתרוממות של הפינה, במ”מ</td>
+</tr>
+<tr class="even">
+<td><strong>אפקט</strong></td>
+<td><span class="en">effect</span></td>
+<td>כמה משתנה התגובה כשהגורם עובר מרמה נמוכה לגבוהה</td>
+</tr>
+</tbody>
+</table>
+<p><strong>היום: ניסויי <span class="math inline">\(2^k\)</span>.</strong> <span class="math inline">\(k\)</span> גורמים, כל אחד ב<strong>שתי רמות</strong> בלבד: “נמוכה” (<span class="math inline">\(-\)</span>) ו”גבוהה” (<span class="math inline">\(+\)</span>). מספר הריצות: <span class="math inline">\(2^k\)</span>.</p>
+<ul>
+<li>לגורם כמותי (רוחב נחיר 0.4 או 0.6) ה”נמוכה” וה”גבוהה” טבעיות. לגורם איכותי (PLA או ABS) הן רק <strong>תוויות</strong>: בוחרים, ונצמדים לבחירה</li>
+<li>שתי רמות מספיקות כדי לזהות <strong>אילו</strong> גורמים חשובים. זה השלב הראשון (<span class="en">screening</span>) בכל תהליך שיפור</li>
+</ul>
+</section>
+<section id="שלושה-עקרונות-של-ניסוי-טוב" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="שלושה-עקרונות-של-ניסוי-טוב">שלושה עקרונות של ניסוי טוב</h2>
+<ol type="1">
+<li><strong>רנדומיזציה</strong> (<span class="en">randomization</span>): את סדר ההדפסות מגרילים. אם מדפיסים קודם את כל ה-PLA ואחר כך את כל ה-ABS, ובאמצע הנחיר מתבלה או שהחדר מתחמם, האפקט של הפילמנט <strong>מתערבב</strong> עם הזמן</li>
+<li><strong>חזרות</strong> (<span class="en">replication</span>): כמה הדפסות בכל שילוב. בלי חזרות אי אפשר לאמוד את הרעש (<span class="math inline">\(\sigma^2\)</span>), ולכן אי אפשר לבחון השערות (נחזור לזה)</li>
+<li><strong>בלוקים</strong> (<span class="en">blocking</span>): אם יש מקור שונות שלא מעניין אותנו, כמו שני סלילים מאותו חומר או שתי מדפסות, מריצים את <strong>כל</strong> השילובים בכל בלוק (ראינו בהרצאה 6)</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>runs <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">filament =</span> <span class="fu">c</span>(<span class="st">"PLA"</span>, <span class="st">"ABS"</span>), <span class="at">enclosure =</span> <span class="fu">c</span>(<span class="st">"open"</span>, <span class="st">"closed"</span>), <span class="at">rep =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>runs[<span class="fu">sample</span>(<span class="fu">nrow</span>(runs)), ][<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, ]   <span class="co"># the order in which we actually print</span></span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>  filament enclosure rep
+9      PLA      open   3
+1      PLA      open   1
+6      ABS      open   2
+4      ABS    closed   1
+8      ABS    closed   2</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="ניסוי-22-שני-גורמים" class="level1">
+<h1>ניסוי <span class="math inline">\(2^2\)</span>: שני גורמים</h1>
+<section id="השאלה-למה-הפינות-מתרוממות" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="השאלה-למה-הפינות-מתרוממות">השאלה: למה הפינות מתרוממות?</h2>
+<p><strong>התופעה:</strong> כשהפלסטיק מתקרר הוא מתכווץ. השכבות העליונות מושכות את הקצוות, והפינות של החלק <strong>מתרוממות</strong> מהמשטח (<span class="en">warping</span>). חלק מעוות הוא חלק לזבל.</p>
+<p><strong>הניסוי:</strong> מדפיסים לוח שטוח בגודל 15×15 ס”מ, ומודדים במחוגה כמה הפינה התרוממה (מ”מ). שני גורמים:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>גורם</th>
+<th>רמה נמוכה (<span class="math inline">\(-\)</span>)</th>
+<th>רמה גבוהה (<span class="math inline">\(+\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A: פילמנט</td>
+<td>PLA</td>
+<td>ABS</td>
+</tr>
+<tr class="even">
+<td>B: מדפסת</td>
+<td>פתוחה</td>
+<td>סגורה</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>ABS מתכווץ יותר מ-PLA. <strong>מדפסת סגורה</strong> שומרת על אוויר חם סביב החלק, והוא מתקרר לאט ובאופן אחיד</li>
+<li><span class="math inline">\(n = 3\)</span> חזרות בכל שילוב: <span class="math inline">\(2^2 \times 3 = 12\)</span> הדפסות, בסדר אקראי</li>
+</ul>
+<p><strong>שאלות:</strong> איזה גורם משפיע? והאם הסגירה עוזרת באותה מידה לשני החומרים?</p>
+</section>
+<section id="הסימון-1-a-b-ab" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="הסימון-1-a-b-ab">הסימון: <span class="math inline">\((1)\)</span>, <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(ab\)</span></h2>
+<p>לכל ריצה קוראים בשם לפי הגורמים שנמצאים <strong>ברמה הגבוהה</strong>. אותיות קטנות. אם כולם ברמה נמוכה: <span class="math inline">\((1)\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>ריצה</th>
+<th>A</th>
+<th>B</th>
+<th>פירוש</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\((1)\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td>PLA, פתוחה</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(a\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td>ABS, פתוחה</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(b\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td>PLA, סגורה</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(ab\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td>ABS, סגורה</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>הסדר הזה נקרא <strong>הסדר הסטנדרטי</strong> (<span class="en">standard order, Yates</span>): עמודה A מחליפה סימן בכל שורה, B בכל שתי שורות. ב-<span class="math inline">\(2^3\)</span>, C תחליף סימן כל ארבע שורות</li>
+<li><strong>שימו לב, זה מבלבל:</strong> אותו סמל משמש גם ל<strong>סכום</strong> התצפיות בריצה. <span class="math inline">\(a\)</span> הוא גם “ABS בפתוחה” וגם <span class="math inline">\(\sum_{i=1}^{n} y_{a,i}\)</span>, סכום שלוש ההדפסות שם. מההקשר ברור למה מתכוונים</li>
+<li><strong>אותיות גדולות</strong> (A, B, AB) הן <strong>אפקטים</strong>. <strong>אותיות קטנות</strong> הן <strong>ריצות</strong> או הסכומים שלהן</li>
+</ul>
+</section>
+<section id="הנתונים" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="הנתונים">הנתונים</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">ריצה</th>
+<th style="text-align: left;">A: פילמנט</th>
+<th style="text-align: left;">B: מדפסת</th>
+<th style="text-align: right;">הדפסה 1</th>
+<th style="text-align: right;">הדפסה 2</th>
+<th style="text-align: right;">הדפסה 3</th>
+<th style="text-align: right;">סכום</th>
+<th style="text-align: right;">ממוצע</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">(1)</td>
+<td style="text-align: left;">PLA</td>
+<td style="text-align: left;">open</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0.41</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">0.90</td>
+<td style="text-align: right;">0.300</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">a</td>
+<td style="text-align: left;">ABS</td>
+<td style="text-align: left;">open</td>
+<td style="text-align: right;">2.09</td>
+<td style="text-align: right;">2.22</td>
+<td style="text-align: right;">1.91</td>
+<td style="text-align: right;">6.22</td>
+<td style="text-align: right;">2.073</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">b</td>
+<td style="text-align: left;">PLA</td>
+<td style="text-align: left;">closed</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">0.317</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ab</td>
+<td style="text-align: left;">ABS</td>
+<td style="text-align: left;">closed</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">0.32</td>
+<td style="text-align: right;">0.57</td>
+<td style="text-align: right;">1.40</td>
+<td style="text-align: right;">0.467</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>סכומי הריצות: <span class="math inline">\((1) = 0.90\)</span>, <span class="math inline">\(\; a = 6.22\)</span>, <span class="math inline">\(\; b = 0.95\)</span>, <span class="math inline">\(\; ab = 1.40\)</span>. הסכום הכולל: <span class="math inline">\(y_{\cdot\cdot\cdot} = 9.47\)</span>.</p>
+</section>
+<section id="הנתונים-בתרשים" class="level2">
+<h2 class="anchored" data-anchor-id="הנתונים-בתרשים">הנתונים בתרשים</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="10-doe_files/figure-html/plot-warp-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1200"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>הקווים <strong>לא מקבילים</strong>: זה סימן לאינטראקציה (בדיוק כמו בהרצאה 6)</li>
+</ul>
+</section>
+<section id="האפקט-הראשי-של-a-בממוצעים" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="האפקט-הראשי-של-a-בממוצעים">האפקט הראשי של A: בממוצעים</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><strong>בכל פינה של הריבוע:</strong> הממוצע של 3 ההדפסות באותה ריצה.</p>
+<p><strong>שלב 1. מה עושה ABS במדפסת פתוחה?</strong> משווים שתי פינות בשורה התחתונה:</p>
+<p><span class="math display">\[
+\bar y_{a} - \bar y_{(1)} = 2.073 - 0.300 = 1.773
+\]</span></p>
+<p><strong>שלב 2. ומה במדפסת סגורה?</strong> השורה העליונה:</p>
+<p><span class="math display">\[
+\bar y_{ab} - \bar y_{b} = 0.467 - 0.317 = 0.150
+\]</span></p>
+<p><strong>שלב 3. האפקט הראשי של A</strong> הוא <strong>הממוצע של שני ההפרשים</strong>: ההשפעה של הפילמנט, בממוצע על שני סוגי המדפסות:</p>
+<p><span class="math display">\[
+A = \frac{1.773 + 0.150}{2} = 0.962 \text{ mm}
+\]</span></p>
+</div><div class="column" style="width:45%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="10-doe_files/figure-html/plot-square-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="690"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>אותה תוצאה, במבט אחר:</strong> ממוצע 6 הדפסות ה-ABS פחות ממוצע 6 הדפסות ה-PLA:</p>
+<p><span class="math display">\[
+1.270 - 0.308 = 0.962
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="מממוצעים-לסכומים-למה-מחלקים-ב-3-וב-6" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="מממוצעים-לסכומים-למה-מחלקים-ב-3-וב-6">מממוצעים לסכומים: למה מחלקים ב-3 וב-6?</h2>
+<p>בטבלאות ובבחינה עובדים עם <strong>הסכומים</strong> של כל ריצה (<span class="math inline">\((1), a, b, ab\)</span>), לא עם הממוצעים. המעבר פשוט: <strong>בכל ריצה יש <span class="math inline">\(n = 3\)</span> הדפסות</strong>, ולכן</p>
+<p><span class="math inline">\(\bar y_a = \frac{a}{n} = \frac{6.22}{3} = 2.073\)</span>, וכך גם בשאר הריצות. מציבים בשלושת השלבים:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>בממוצעים</th>
+<th>בסכומים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>שלב 1: האפקט של A בפתוחה</td>
+<td><span class="math inline">\(\bar y_a - \bar y_{(1)}\)</span></td>
+<td><span class="math inline">\(\dfrac{a - (1)}{n}\)</span></td>
+</tr>
+<tr class="even">
+<td>שלב 2: האפקט של A בסגורה</td>
+<td><span class="math inline">\(\bar y_{ab} - \bar y_b\)</span></td>
+<td><span class="math inline">\(\dfrac{ab - b}{n}\)</span></td>
+</tr>
+<tr class="odd">
+<td>שלב 3: הממוצע של השניים</td>
+<td><span class="math inline">\(\dfrac{(\bar y_a - \bar y_{(1)}) + (\bar y_{ab} - \bar y_b)}{2}\)</span></td>
+<td><span class="math inline">\(\dfrac{ab + a - b - (1)}{2n}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+A = \frac{ab + a - b - (1)}{2n} = \frac{1.40 + 6.22 - 0.95 - 0.90}{2 \cdot 3} = \frac{5.77}{6} = 0.962
+\]</span></p>
+<ul>
+<li><strong>מחלקים ב-<span class="math inline">\(n = 3\)</span></strong> כדי להפוך סכום של ריצה לממוצע שלה</li>
+<li><strong>מחלקים עוד ב-2</strong> כי האפקט הוא ממוצע של <strong>שני</strong> הפרשים</li>
+<li>ביחד <span class="math inline">\(2n = 6\)</span>, וזה גם <strong>מספר ההדפסות בכל צד</strong>: 6 עם ABS מול 6 עם PLA</li>
+<li><strong>הביטוי במונה,</strong> <span class="math inline">\(ab + a - b - (1)\)</span>, הוא <strong>הניגוד</strong> (<span class="en">contrast</span>) של A: סכום הריצות עם סימנים <span class="math inline">\(\pm\)</span></li>
+</ul>
+</section>
+<section id="האפקט-של-b-ושל-האינטראקציה" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="האפקט-של-b-ושל-האינטראקציה">האפקט של B ושל האינטראקציה</h2>
+<p><strong>B (הסגירה): אותם שלושה שלבים, הפעם משווים בין השורות של הריבוע.</strong></p>
+<ul>
+<li>ב-PLA: <span class="math inline">\(\;\bar y_b - \bar y_{(1)} = 0.317 - 0.300 = 0.017\)</span>. <span class="math inline">\(\quad\)</span> ב-ABS: <span class="math inline">\(\;\bar y_{ab} - \bar y_a = 0.467 - 2.073 = -1.607\)</span></li>
+<li>הממוצע של השניים, ובסכומים:</li>
+</ul>
+<p><span class="math display">\[
+B = \frac{(b - (1)) + (ab - a)}{2n} = \frac{ab + b - a - (1)}{2n} = \frac{-4.77}{6} = -0.795
+\]</span></p>
+<p><strong>האינטראקציה AB: האם האפקט של A זהה בשתי המדפסות?</strong> במקום <strong>לחבר</strong> את שני ההפרשים משלב 1 ו-2, <strong>מחסירים</strong> אותם (וגם מחלקים ב-2, כדי להישאר באותו סולם):</p>
+<p><span class="math display">\[
+AB = \frac{0.150 - 1.773}{2} = \frac{(ab - b) - (a - (1))}{2n} = \frac{ab + (1) - a - b}{2n} = \frac{-4.87}{6} = -0.812
+\]</span></p>
+<ul>
+<li><p><strong>אם AB = 0</strong>, ל-ABS אותה השפעה בשתי המדפסות: הקווים בתרשים מקבילים</p></li>
+<li><p><strong>פירוש:</strong> ABS מגדיל את ההתרוממות ב-0.96 מ”מ בממוצע. אבל המעבר ל-ABS במדפסת פתוחה מוסיף 1.77 ובסגורה רק 0.15. האינטראקציה השלילית אומרת: <strong>הסגירה מקטינה את הנזק של ABS</strong></p></li>
+<li><p>אפשר לקרוא את זה גם הפוך: <span class="math inline">\(\frac{1}{2n}[(ab - a) - (b - (1))]\)</span>, האפקט של B ב-ABS פחות האפקט שלו ב-PLA. אותו מספר. האינטראקציה <strong>סימטרית</strong></p></li>
+</ul>
+<p><strong>למה דווקא חצי ההפרש?</strong> כדי ש-AB יהיה באותו סולם כמו A ו-B: ההפרש בין ממוצע הריצות שבהן <span class="math inline">\(AB = +\)</span> (כלומר <span class="math inline">\((1)\)</span> ו-<span class="math inline">\(ab\)</span>) לממוצע הריצות שבהן <span class="math inline">\(AB = -\)</span> (<span class="math inline">\(a\)</span> ו-<span class="math inline">\(b\)</span>). בהמשך נראה שזה בדיוק מה שהופך את שלושת האפקטים לניגודים “שווי מעמד”.</p>
+</section>
+<section id="תזכורת-ניגודים-הרצאה-5" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="תזכורת-ניגודים-הרצאה-5">תזכורת: ניגודים (הרצאה 5)</h2>
+<p><strong>ניגוד</strong> הוא צירוף לינארי של תוחלות הטיפולים, שסכום המקדמים שלו <strong>אפס</strong>:</p>
+<p><span class="math display">\[
+\Gamma = \sum_{i=1}^{a} c_i \mu_i, \qquad \sum_{i=1}^{a} c_i = 0
+\]</span></p>
+<p><strong>סכום הריבועים של ניגוד</strong> (עם <span class="math inline">\(n\)</span> תצפיות בכל טיפול, <span class="math inline">\(y_{i\cdot}\)</span> הסכומים), עם <strong>דרגת חופש אחת</strong>:</p>
+<p><span class="math display">\[
+SS_C = \frac{\left(\sum_i c_i\, y_{i\cdot}\right)^2}{n\sum_i c_i^2}, \qquad F_0 = \frac{SS_C}{MS_E} \sim F_{1,\,N-a}
+\]</span></p>
+<p><strong>שני ניגודים <span class="math inline">\(c\)</span> ו-<span class="math inline">\(d\)</span> אורתוגונליים</strong> אם <span class="math inline">\(\sum_i c_i d_i = 0\)</span>. אז:</p>
+<ul>
+<li>הם שואלים שאלות <strong>בלתי תלויות</strong>: האומדים שלהם בלתי מתואמים</li>
+<li>לכל היותר <span class="math inline">\(a - 1\)</span> ניגודים כאלה, ול-<span class="math inline">\(a - 1\)</span> ניגודים אורתוגונליים בזוגות: <span class="math inline">\(\;SS_{C_1} + \dots + SS_{C_{a-1}} = SS_{Tr}\)</span></li>
+</ul>
+<p><strong>הרעיון של היום:</strong> ניסוי <span class="math inline">\(2^2\)</span> הוא ניסוי חד-כיווני עם <strong>4 טיפולים</strong>. A, B ו-AB הם <strong>שלושה ניגודים אורתוגונליים</strong> ביניהם. הם מפרקים את <span class="math inline">\(SS_{Tr}\)</span> (3 דרגות חופש) לשלוש שאלות נפרדות.</p>
+</section>
+<section id="האפקטים-הם-ניגודים" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="האפקטים-הם-ניגודים">האפקטים הם ניגודים</h2>
+<p>כותבים את המקדמים של כל אפקט, על <strong>הסכומים</strong> <span class="math inline">\((1), a, b, ab\)</span>, בטבלה. זו <strong>טבלת הסימנים</strong> (<span class="en">table of contrast coefficients</span>):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>ריצה</th>
+<th>I</th>
+<th>A</th>
+<th>B</th>
+<th>AB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\((1)\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(a\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(b\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(ab\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+</tr>
+<tr class="odd">
+<td><strong>סכום העמודה</strong></td>
+<td>4</td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>עמודה A</strong> היא בדיוק <span class="math inline">\(ab + a - b - (1)\)</span>. <strong>עמודה AB</strong> היא <span class="math inline">\(ab + (1) - a - b\)</span></li>
+<li>הסכום של כל עמודה (חוץ מ-I) הוא <strong>אפס</strong>: כל אפקט הוא <strong>ניגוד</strong> בין 4 הטיפולים</li>
+<li><strong>עמודה AB = מכפלה של עמודה A בעמודה B</strong>, שורה אחרי שורה: <span class="math inline">\((-)(-) = +\)</span>, <span class="math inline">\((+)(-) = -\)</span> וכן הלאה. כך בונים כל עמודת אינטראקציה</li>
+<li><strong>I</strong> (יחידה, <span class="en">identity</span>) היא עמודה של פלוסים. היא לא ניגוד: היא נותנת את הסכום הכולל. נצטרך אותה בהמשך</li>
+</ul>
+<p><strong>הניגוד של אפקט</strong> (<span class="en">contrast</span>) הוא הסכום עם הסימנים: <span class="math inline">\(\text{Contrast}_A = ab + a - b - (1)\)</span>. ואז <span class="math inline">\(A = \frac{\text{Contrast}_A}{2n}\)</span>.</p>
+</section>
+<section id="בודקים-אורתוגונליות" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="בודקים-אורתוגונליות">בודקים אורתוגונליות</h2>
+<p>מכפילים שתי עמודות שורה אחרי שורה, וסוכמים:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>ריצה</th>
+<th>A</th>
+<th>B</th>
+<th>A·B</th>
+<th>A</th>
+<th>AB</th>
+<th>A·AB</th>
+<th>B</th>
+<th>AB</th>
+<th>B·AB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\((1)\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(a\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(b\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(ab\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+</tr>
+<tr class="odd">
+<td><strong>סכום</strong></td>
+<td></td>
+<td></td>
+<td><strong>0</strong></td>
+<td></td>
+<td></td>
+<td><strong>0</strong></td>
+<td></td>
+<td></td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[
+\sum c^A c^B = 1 - 1 - 1 + 1 = 0 \qquad
+\sum c^A c^{AB} = -1 - 1 + 1 + 1 = 0 \qquad
+\sum c^B c^{AB} = -1 + 1 - 1 + 1 = 0
+\]</span></p>
+<p><strong>כל שלושת הזוגות אורתוגונליים.</strong> ושימו לב לעמודות המכפלה: כל אחת מהן היא <strong>עמודה אחרת מהטבלה</strong>:</p>
+<p><span class="math display">\[
+A \cdot B = AB \qquad\qquad A \cdot AB = B \qquad\qquad B \cdot AB = A
+\]</span></p>
+</section>
+<section id="למה-זה-תמיד-עובד" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="למה-זה-תמיד-עובד">למה זה תמיד עובד?</h2>
+<p><strong>הסבר אינטואיטיבי: איזון.</strong> בשתי הריצות שבהן A גבוה (<span class="math inline">\(a\)</span>, <span class="math inline">\(ab\)</span>), יש <strong>אחת</strong> עם B גבוה ואחת עם B נמוך. כשמחשבים את A, ההשפעה של B <strong>מתקזזת</strong>. לכן האומדן של A לא “מזוהם” ב-B.</p>
+<p><strong>הסבר אלגברי: כלל הכפל.</strong> כל איבר בטבלה הוא <span class="math inline">\(\pm 1\)</span>, ולכן:</p>
+<p><span class="math display">\[
+A \cdot A = I \qquad \big((-1)^2 = (+1)^2 = 1\big)
+\]</span></p>
+<ul>
+<li>המכפלה של שתי עמודות <strong>שונות</strong> היא עמודה אחרת בטבלה: <span class="math inline">\(A \cdot AB = A^2 B = I \cdot B = B\)</span></li>
+<li>בכל עמודה (חוץ מ-I) יש <strong>אותו מספר</strong> של <span class="math inline">\(+\)</span> ו-<span class="math inline">\(-\)</span>, ולכן הסכום שלה אפס</li>
+<li><strong>מסקנה:</strong> <span class="math inline">\(\sum c^X c^Y\)</span> הוא סכום העמודה <span class="math inline">\(XY\)</span>, ולכן הוא 0. <strong>כל</strong> שני אפקטים בטבלה אורתוגונליים</li>
+</ul>
+<p>הכלל <span class="math inline">\(A^2 = I\)</span> ייראה עכשיו כמו טריק טכני. בשבוע הבא, בניסויים חלקיים, הוא יהיה <strong>הכלי המרכזי</strong>.</p>
+<p><strong>ומה הרווח מאורתוגונליות?</strong> שלושה דברים:</p>
+<ol type="1">
+<li>האומדים של A, B ו-AB <strong>בלתי מתואמים</strong>. כל אחד עונה על שאלה משלו, והתשובה לשאלה אחת לא משפיעה על האחרת</li>
+<li>סכומי הריבועים <strong>מתחברים</strong>: <span class="math inline">\(SS_A + SS_B + SS_{AB} = SS_{Tr}\)</span>. אין “שטח משותף” שצריך להחליט למי לייחס אותו</li>
+<li>ברגרסיה עם קידוד <span class="math inline">\(\pm 1\)</span>: המקדמים לא משתנים כשמוסיפים או מוציאים משתנה מהמודל. בהרצאה 3 ראינו שעם משתנים מתואמים זה לא כך</li>
+</ol>
+</section>
+<section id="סכומי-ריבועים-מהניגודים" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="סכומי-ריבועים-מהניגודים">סכומי ריבועים מהניגודים</h2>
+<p>מהתזכורת: <span class="math inline">\(SS_C = \frac{(\sum c_i y_{i\cdot})^2}{n \sum c_i^2}\)</span>. בטבלת <span class="math inline">\(2^2\)</span> כל המקדמים <span class="math inline">\(\pm 1\)</span>, ולכן <span class="math inline">\(\sum c_i^2 = 4 = 2^2\)</span>:</p>
+<p><span class="math display">\[
+SS_A = \frac{\text{Contrast}_A^2}{4n} = \frac{(5.77)^2}{12} = 2.774
+\quad
+SS_B = \frac{(-4.77)^2}{12} = 1.896
+\quad
+SS_{AB} = \frac{(-4.87)^2}{12} = 1.976
+\]</span></p>
+<p><strong>בדיקה, בעזרת האורתוגונליות.</strong> סכום הריבועים בין 4 הטיפולים, כמו בחד-כיווני (<span class="math inline">\(C = y_{\cdot\cdot\cdot}^2 / N\)</span>):</p>
+<p><span class="math display">\[
+SS_{Tr} = \frac{1}{n}\sum y_{i\cdot}^2 - C = \frac{0.90^2 + 6.22^2 + 0.95^2 + 1.40^2}{3} - \frac{9.47^2}{12} = 6.647
+\]</span></p>
+<p><span class="math display">\[
+SS_A + SS_B + SS_{AB} = 2.774 + 1.896 + 1.976 = 6.647 \;✓
+\]</span></p>
+<ul>
+<li><strong>שימו לב להבדל:</strong> האפקט מחלקים ב-<span class="math inline">\(2n\)</span> (ממוצע של <span class="math inline">\(2n\)</span> תצפיות פחות ממוצע של <span class="math inline">\(2n\)</span>). את <span class="math inline">\(SS\)</span> מחלקים ב-<span class="math inline">\(4n\)</span> (הנוסחה של ניגוד, <span class="math inline">\(n\sum c_i^2\)</span>)</li>
+</ul>
+</section>
+<section id="טבלת-anova" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="טבלת-anova">טבלת ANOVA</h2>
+<p><span class="math display">\[
+SS_T = \sum y_{ijk}^2 - C = 14.256 - 7.473 = 6.783
+\qquad
+SS_E = SS_T - SS_A - SS_B - SS_{AB} = 0.136
+\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>מקור</th>
+<th><span class="math inline">\(SS\)</span></th>
+<th>דרגות חופש</th>
+<th><span class="math inline">\(MS\)</span></th>
+<th><span class="math inline">\(F_0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A: פילמנט</td>
+<td>2.774</td>
+<td>1</td>
+<td>2.774</td>
+<td>163.2</td>
+</tr>
+<tr class="even">
+<td>B: מדפסת</td>
+<td>1.896</td>
+<td>1</td>
+<td>1.896</td>
+<td>111.5</td>
+</tr>
+<tr class="odd">
+<td>AB</td>
+<td>1.976</td>
+<td>1</td>
+<td>1.976</td>
+<td>116.3</td>
+</tr>
+<tr class="even">
+<td>שגיאה</td>
+<td>0.136</td>
+<td><span class="math inline">\(2^2(n-1) = 8\)</span></td>
+<td>0.0170</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>סך הכול</td>
+<td>6.783</td>
+<td><span class="math inline">\(N - 1 = 11\)</span></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>לכל אפקט <strong>דרגת חופש אחת</strong> (ניגוד אחד). לשגיאה: <span class="math inline">\(2^k(n - 1)\)</span>, הפיזור בתוך הריצות</li>
+<li><span class="math inline">\(F_{0.95;\,1,\,8} = 5.32\)</span>. <strong>שלושת האפקטים מובהקים</strong>, ובראשם האינטראקציה (שקוראים ראשונה, כמו בהרצאה 6)</li>
+</ul>
+</section>
+<section id="אותו-ניסוי-ב-r" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="אותו-ניסוי-ב-r">אותו ניסוי ב-R</h2>
+<p>כ<strong>ניתוח שונות דו-כיווני</strong> רגיל, עם הגורמים כמשתני <code>factor</code>:</p>
+<div class="cell" data-layout-align="center">
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">aov</span>(warp <span class="sc">~</span> filament <span class="sc">*</span> enclosure, <span class="at">data =</span> warp))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>                   Df Sum Sq Mean Sq F value  Pr(&gt;F)    
+filament            1  2.774   2.774     163 1.3e-06 ***
+enclosure           1  1.896   1.896     112 5.6e-06 ***
+filament:enclosure  1  1.976   1.976     116 4.8e-06 ***
+Residuals           8  0.136   0.017                    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<p>ובאמצעות קידוד <strong><span class="math inline">\(\pm 1\)</span></strong> (העמודות <code>A</code> ו-<code>B</code> בנתונים) ו-<code>lm()</code>:</p>
+<div class="cell" data-layout-align="center">
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fit2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(warp <span class="sc">~</span> A <span class="sc">*</span> B, <span class="at">data =</span> warp)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(fit2)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>(Intercept)           A           B         A:B 
+     0.7892      0.4808     -0.3975     -0.4058 </code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="sc">*</span> <span class="fu">coef</span>(fit2)[<span class="sc">-</span><span class="dv">1</span>]     <span class="co"># effects = twice the coefficients</span></span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>      A       B     A:B 
+ 0.9617 -0.7950 -0.8117 </code></pre>
+</div>
+</div>
+</section>
+<section id="למה-המקדם-הוא-חצי-האפקט" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="למה-המקדם-הוא-חצי-האפקט">למה המקדם הוא חצי האפקט?</h2>
+<p>המודל עם הקידוד <span class="math inline">\(x_A, x_B \in \{-1, +1\}\)</span>:</p>
+<p><span class="math display">\[
+y = \beta_0 + \beta_A x_A + \beta_B x_B + \beta_{AB}\, x_A x_B + \varepsilon
+\]</span></p>
+<ul>
+<li><strong><span class="math inline">\(\beta_A\)</span> הוא השינוי ביחידה אחת של <span class="math inline">\(x_A\)</span>.</strong> המעבר מרמה נמוכה לגבוהה הוא <strong>שתי</strong> יחידות (מ-<span class="math inline">\(-1\)</span> ל-<span class="math inline">\(+1\)</span>). לכן <span class="math inline">\(A = 2\beta_A\)</span>: <span class="math inline">\(\;2 \times 0.4808 = 0.962\)</span></li>
+<li><strong><span class="math inline">\(\beta_0\)</span> הוא הממוצע הכללי</strong> <span class="math inline">\(\bar y_{\cdot\cdot\cdot} = 0.7892\)</span>, כי ממוצע כל עמודה הוא אפס</li>
+<li><strong>חיזוי:</strong> ABS בסגורה, <span class="math inline">\(x_A = x_B = +1\)</span>: <span class="math inline">\(\;0.789 + 0.481 - 0.398 - 0.406 = 0.467\)</span> מ”מ. בדיוק הממוצע של <span class="math inline">\(ab\)</span></li>
+</ul>
+</section>
+<section id="מה-למדנו-על-ההתעוותות" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="מה-למדנו-על-ההתעוותות">מה למדנו על ההתעוותות?</h2>
+<ul>
+<li><strong>האינטראקציה מובהקת</strong>, ולכן לא מסתפקים באפקטים הראשיים. בודקים את A <strong>בכל רמה</strong> של B (אפקטים פשוטים, <span class="en">simple effects</span>, הרצאה 7):
+<ul>
+<li><strong>מדפסת פתוחה:</strong> ABS מתרומם 2.07 מ”מ, PLA רק 0.30</li>
+<li><strong>מדפסת סגורה:</strong> ABS 0.47 מ”מ, PLA 0.32</li>
+</ul></li>
+<li><strong>המסקנה המעשית:</strong> עם PLA הסגירה לא משנה. מי שרוצה להדפיס ABS <strong>צריך</strong> מדפסת סגורה</li>
+</ul>
+<p><strong>מה היה קורה בגישת “גורם אחד בכל פעם” (OFAT)?</strong> מתחילים מהמצב הרגיל, PLA במדפסת פתוחה (0.30 מ”מ):</p>
+<ol type="1">
+<li><strong>משנים רק את המדפסת:</strong> PLA בסגורה, 0.32 מ”מ. המסקנה: “הסגירה לא עוזרת”</li>
+<li><strong>משנים רק את הפילמנט:</strong> ABS בפתוחה, 2.07 מ”מ. המסקנה: “ABS מתעוות, לא להשתמש בו”</li>
+</ol>
+<p>השילוב <strong>ABS בסגורה</strong> (0.47 מ”מ) <strong>לא נבדק אף פעם</strong>. דווקא שם הסגירה עוזרת, ולכן המסקנה מצעד 1 שגויה. ניסוי עצרתי מריץ את כל ארבעת השילובים, ובכללם גם את זה.</p>
+<p><strong>הנחות המודל</strong> הן אותן הנחות של ANOVA: שגיאות בלתי תלויות, נורמליות, שונות שווה בכל הריצות. בודקים אותן בדיוק כמו בהרצאה 4, עם השאריות של המודל. כאן כדאי לשים לב במיוחד לשונות: ריצות עם התרוממות גדולה (ABS בפתוחה) נוטות להיות גם רועשות יותר. כשזה קורה, טרנספורמציה (למשל לוג) יכולה לעזור.</p>
+</section>
+</section>
+<section id="ניסוי-23-ו-2k" class="level1">
+<h1>ניסוי <span class="math inline">\(2^3\)</span> ו-<span class="math inline">\(2^k\)</span></h1>
+<section id="גורם-שלישי-משטח-ההדפסה" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="גורם-שלישי-משטח-ההדפסה">גורם שלישי: משטח ההדפסה</h2>
+<p><strong>משטח ההדפסה</strong> הוא לוח פלדה מצופה בפלסטיק מיוחד (PEI). יש שני סוגים:</p>
+<ul>
+<li><strong>חלק</strong> (<span class="en">smooth</span>): פני שטח כמו מראה. החלק נצמד אליו במגע מלא</li>
+<li><strong>מחוספס</strong> (<span class="en">textured</span>): ציפוי מגורען. השכבה הראשונה “נאחזת” בגרגרים, ולכן יש פחות התרוממות. המחיר: החלק התחתון של הדגם מחוספס</li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>גורם</th>
+<th><span class="math inline">\(-\)</span></th>
+<th><span class="math inline">\(+\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A: פילמנט</td>
+<td>PLA</td>
+<td>ABS</td>
+</tr>
+<tr class="even">
+<td>B: מדפסת</td>
+<td>פתוחה</td>
+<td>סגורה</td>
+</tr>
+<tr class="odd">
+<td>C: משטח</td>
+<td>חלק</td>
+<td>מחוספס</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(2^3 = 8\)</span> ריצות, <span class="math inline">\(n = 2\)</span> חזרות בכל אחת: 16 הדפסות.</p>
+</section>
+<section id="הנתונים-שורה-לכל-הדפסה" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="הנתונים-שורה-לכל-הדפסה">הנתונים: שורה לכל הדפסה</h2>
+<p>כך נראים הנתונים <strong>בדיוק כפי שהם נכנסים ל-<code>lm()</code></strong>: 16 שורות, אחת לכל הדפסה. הגורמים מקודדים <span class="math inline">\(-1\)</span> ו-<span class="math inline">\(+1\)</span>, והתגובה <code>warp</code> במ”מ.</p>
+<div class="columns" style="direction: ltr;">
+<div class="column" style="width:50%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">run</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">A</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">B</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">C</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">warp</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">(1)</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">0.39</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">(1)</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">0.38</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">a</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">1.94</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">a</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">1.80</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">b</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">0.25</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">b</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">0.44</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">ab</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">0.59</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">ab</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">0.51</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">run</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">A</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">B</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">C</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">warp</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">c</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.40</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">c</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.45</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">ac</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1.29</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">ac</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1.36</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">bc</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.18</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">bc</td>
+<td style="text-align: center;">-1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.32</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">abc</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.32</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">abc</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.53</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<ul>
+<li>כל ריצה מופיעה <strong>פעמיים</strong> (<span class="math inline">\(n = 2\)</span>). הסדר כאן סטנדרטי; בפועל ההדפסות בוצעו בסדר אקראי</li>
+<li>את הסכומים והממוצעים בשקפים הבאים מחשבים מהטבלה הזו. למשל: <span class="math inline">\(a = 1.94 + 1.80 = 3.74\)</span></li>
+</ul>
+</section>
+<section id="שמונה-ריצות-בסדר-סטנדרטי" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="שמונה-ריצות-בסדר-סטנדרטי">שמונה ריצות בסדר סטנדרטי</h2>
+<p>הכלל: A מחליף סימן כל שורה, B כל <strong>שתי</strong> שורות, C כל <strong>ארבע</strong>. השם של כל ריצה: האותיות של הגורמים ב-<span class="math inline">\(+\)</span>.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="10-doe_files/figure-html/plot-cube-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1200"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>ממוצע ההתרוממות (מ”מ) בכל ריצה. אפשר לחשוב על זה כעל <strong>קובייה</strong>: ריבוע <span class="math inline">\(2^2\)</span> על משטח חלק, ועוד אחד על משטח מחוספס.</p>
+</section>
+<section id="טבלת-הסימנים-של-23" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="טבלת-הסימנים-של-23">טבלת הסימנים של <span class="math inline">\(2^3\)</span></h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: center;">ריצה</th>
+<th style="text-align: center;">I</th>
+<th style="text-align: center;">A</th>
+<th style="text-align: center;">B</th>
+<th style="text-align: center;">AB</th>
+<th style="text-align: center;">C</th>
+<th style="text-align: center;">AC</th>
+<th style="text-align: center;">BC</th>
+<th style="text-align: center;">ABC</th>
+<th style="text-align: center;">סכום</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">(1)</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">0.77</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">a</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">3.74</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">b</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">0.69</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">ab</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">1.10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">c</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">0.85</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">ac</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">2.65</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">bc</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">0.50</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">abc</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">0.85</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li><strong>עמודות הגורמים</strong> A, B, C: מהסדר הסטנדרטי. <strong>כל השאר: מכפלות.</strong> למשל <span class="math inline">\(AC = A \cdot C\)</span> ו-<span class="math inline">\(ABC = A \cdot B \cdot C\)</span></li>
+<li>7 אפקטים, <strong>כל זוג אורתוגונלי</strong> (אותו נימוק: <span class="math inline">\(XY\)</span> היא עמודה בטבלה, וסכומה אפס)</li>
+<li><strong>ניגוד</strong> של אפקט: סכום ה”סכום” עם הסימנים של העמודה. ממנו מחשבים את האפקט ואת סכום הריבועים:</li>
+</ul>
+<p><span class="math display">\[\text{Effect} = \frac{\text{Contrast}}{4n} \qquad SS = \frac{\text{Contrast}^2}{8n}\]</span></p>
+</section>
+<section id="חישוב-ידני-a-ו-ac" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="חישוב-ידני-a-ו-ac">חישוב ידני: A ו-AC</h2>
+<p><strong>האפקט של A</strong> (סימנים מעמודה A: <span class="math inline">\(-,+,-,+,-,+,-,+\)</span>):</p>
+<p><span class="math display">\[
+\text{Contrast}_A = -(1) + a - b + ab - c + ac - bc + abc
+\]</span> <span class="math display">\[
+= -0.77 + 3.74 - 0.69 + 1.10 - 0.85 + 2.65 - 0.50 + 0.85 = 5.53
+\]</span></p>
+<p><span class="math display">\[
+A = \frac{5.53}{4 \cdot 2} = 0.6913 \qquad SS_A = \frac{5.53^2}{8 \cdot 2} = 1.9113
+\]</span></p>
+<p><strong>האינטראקציה AC</strong> (סימנים: <span class="math inline">\(+,-,+,-,-,+,-,+\)</span>):</p>
+<p><span class="math display">\[
+\text{Contrast}_{AC} = (1) - a + b - ab - c + ac - bc + abc = -1.23
+\qquad
+AC = -0.1537 \qquad SS_{AC} = 0.0946
+\]</span></p>
+<ul>
+<li><strong>פירוש AC:</strong> האפקט של המשטח המחוספס על ABS שונה מהאפקט שלו על PLA. הסימן שלילי: המשטח המחוספס <strong>מקטין</strong> את הנזק של ABS</li>
+</ul>
+</section>
+<section id="הפלט-של-r" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="הפלט-של-r">הפלט של R</h2>
+<div class="cell" data-layout-align="center">
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fit3 <span class="ot">&lt;-</span> <span class="fu">lm</span>(warp <span class="sc">~</span> A <span class="sc">*</span> B <span class="sc">*</span> C, <span class="at">data =</span> warp3)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(fit3)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Analysis of Variance Table
+
+Response: warp
+          Df Sum Sq Mean Sq F value  Pr(&gt;F)    
+A          1  1.911   1.911  229.41 3.6e-07 ***
+B          1  1.482   1.482  177.92 9.5e-07 ***
+C          1  0.131   0.131   15.77  0.0041 ** 
+A:B        1  1.005   1.005  120.63 4.2e-06 ***
+A:C        1  0.095   0.095   11.35  0.0098 ** 
+B:C        1  0.020   0.020    2.44  0.1571    
+A:B:C      1  0.077   0.077    9.24  0.0161 *  
+Residuals  8  0.067   0.008                    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<ul>
+<li>7 שורות של <strong>דרגת חופש אחת</strong> + שגיאה עם <span class="math inline">\(2^3(n-1) = 8\)</span> דרגות חופש. כל <span class="math inline">\(SS\)</span> זהה לחישוב הידני מהניגוד</li>
+<li>סכום שבעת ה-<span class="math inline">\(SS\)</span> הוא <span class="math inline">\(SS_{Tr}\)</span> של ניסוי חד-כיווני עם 8 טיפולים, שוב בזכות האורתוגונליות</li>
+</ul>
+</section>
+<section id="איך-קוראים-את-התוצאה" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="איך-קוראים-את-התוצאה">איך קוראים את התוצאה</h2>
+<ul>
+<li><strong>הכי חזקים:</strong> A (פילמנט), B (סגירה) ו-AB. הסיפור מ-<span class="math inline">\(2^2\)</span> חוזר</li>
+<li><strong>המשטח (C) משפיע, אבל פחות</strong>, ויש לו אינטראקציה עם הפילמנט (AC)</li>
+<li><strong>ABC מובהקת</strong> (<span class="math inline">\(p = 0.016\)</span>). מה זה אומר? <strong>האינטראקציה AC עצמה תלויה ב-B.</strong> כלומר, המשטח המחוספס עוזר ל-ABS <strong>במדפסת פתוחה</strong>: ההתרוממות יורדת מ-1.87 ל-1.33 מ”מ. במדפסת סגורה הוא כמעט לא עוזר (מ-0.55 ל-0.43), כי שם כבר אין הרבה התרוממות</li>
+<li><strong>המשמעות המעשית:</strong> אם אין לכם מדפסת סגורה ואתם חייבים ABS, משטח מחוספס הוא פתרון חלקי</li>
+</ul>
+<p><strong>איך מפרשים אינטראקציה משולשת באופן כללי:</strong> ABC היא חצי ההפרש בין אינטראקציית AC כש-B גבוה לבין אינטראקציית AC כש-B נמוך. אינטראקציות מסדר שלישי ומעלה קשות לפירוש, ובדרך כלל גם קטנות. זה מה שיאפשר לנו בהמשך לוותר עליהן. כאן היא יצאה מובהקת כי הבעיה כולה (התרוממות) מרוכזת בפינה אחת של הקובייה: ABS בפתוחה. כל “פתרון” עובד רק שם.</p>
+</section>
+<section id="ניסוי-2k-כללי-הנוסחאות" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="ניסוי-2k-כללי-הנוסחאות">ניסוי <span class="math inline">\(2^k\)</span> כללי: הנוסחאות</h2>
+<p><span class="math inline">\(k\)</span> גורמים, <span class="math inline">\(n\)</span> חזרות בכל ריצה, <span class="math inline">\(N = n \cdot 2^k\)</span> תצפיות.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>מה</th>
+<th>נוסחה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>מספר האפקטים</td>
+<td><span class="math inline">\(2^k - 1\)</span>: <span class="math inline">\(\binom{k}{1}\)</span> ראשיים, <span class="math inline">\(\binom{k}{2}\)</span> אינטראקציות זוגיות, …, אחת מסדר <span class="math inline">\(k\)</span></td>
+</tr>
+<tr class="even">
+<td>ניגוד</td>
+<td><span class="math inline">\(\text{Contrast} = \sum (\text{סימן מהטבלה}) \times (\text{סכום הריצה})\)</span></td>
+</tr>
+<tr class="odd">
+<td>אפקט</td>
+<td><span class="math inline">\(\text{Effect} = \dfrac{\text{Contrast}}{n \cdot 2^{k-1}}\)</span></td>
+</tr>
+<tr class="even">
+<td>סכום ריבועים</td>
+<td><span class="math inline">\(SS = \dfrac{\text{Contrast}^2}{n \cdot 2^k}\)</span>, דרגת חופש אחת</td>
+</tr>
+<tr class="odd">
+<td>מקדם רגרסיה (<span class="math inline">\(\pm 1\)</span>)</td>
+<td><span class="math inline">\(\hat\beta = \text{Effect} / 2\)</span></td>
+</tr>
+<tr class="even">
+<td>דרגות חופש לשגיאה</td>
+<td><span class="math inline">\(2^k(n - 1)\)</span></td>
+</tr>
+<tr class="odd">
+<td>מבחן</td>
+<td><span class="math inline">\(F_0 = SS / MS_E \sim F_{1,\; 2^k(n-1)}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>כדאי לזכור:</strong> כל העמודות <span class="math inline">\(\pm 1\)</span>, ובכל עמודה חצי <span class="math inline">\(+\)</span> וחצי <span class="math inline">\(-\)</span>. מכאן יוצא הכול.</p>
+<p><strong>השונות של אפקט.</strong> הניגוד הוא סכום של כל <span class="math inline">\(N = n2^k\)</span> התצפיות עם סימנים <span class="math inline">\(\pm 1\)</span>, ולכן <span class="math inline">\(V(\text{Contrast}) = n 2^k \sigma^2\)</span>. מכאן</p>
+<p><span class="math display">\[
+V(\text{Effect}) = \frac{n 2^k \sigma^2}{(n 2^{k-1})^2} = \frac{\sigma^2}{n 2^{k-2}}
+\]</span></p>
+<p>וטעות התקן של אפקט היא <span class="math inline">\(\sqrt{MS_E / (n 2^{k-2})}\)</span>. אותו מבחן אפשר לעשות כ-t: <span class="math inline">\(t_0 = \text{Effect}/SE\)</span>, ו-<span class="math inline">\(t_0^2 = F_0\)</span>.</p>
+</section>
+</section>
+<section id="חזרה-אחת-בכל-ריצה" class="level1">
+<h1>חזרה אחת בכל ריצה</h1>
+<section id="השאלה-גלים-על-הקירות" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="השאלה-גלים-על-הקירות">השאלה: גלים על הקירות</h2>
+<p>כשראש ההדפסה עוצר ומשנה כיוון בפינה, המדפסת <strong>רועדת</strong>. הרעידה משאירה על הקיר גלים קטנים אחרי כל פינה (<span class="en">ringing</span>). מודדים את <strong>חספוס פני השטח</strong> (<span class="math inline">\(R_a\)</span>, במיקרון) של קיר מודפס.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>גורם</th>
+<th><span class="math inline">\(-\)</span></th>
+<th><span class="math inline">\(+\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A: על מה המדפסת עומדת</td>
+<td>שולחן קל</td>
+<td>מרצפת בטון כבדה עם רגליות גומי</td>
+</tr>
+<tr class="even">
+<td>B: כיול צירים</td>
+<td>כבוי</td>
+<td>פעיל</td>
+</tr>
+<tr class="odd">
+<td>C: סוג המדפסת</td>
+<td><span class="en">bed-slinger</span></td>
+<td><span class="en">CoreXY</span></td>
+</tr>
+<tr class="even">
+<td>D: מערכת ריבוי חומרים</td>
+<td>בלי</td>
+<td>עם</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>כיול צירים</strong> (<span class="en">input shaping</span>): המדפסת מנערת את עצמה, מודדת בחיישן תאוצה באילו תדרים היא רועדת, ומעצבת את התנועות כך שלא יעוררו את התדרים האלה</li>
+<li><strong><span class="en">Bed-slinger</span>:</strong> המשטח עצמו נע קדימה ואחורה. מסה כבדה בתנועה = יותר רעידות. <strong><span class="en">CoreXY</span>:</strong> הראש נע בשני הצירים, והמשטח רק יורד לאט</li>
+<li><strong>מערכת ריבוי חומרים</strong> (<span class="en">multi-material unit</span>, למשל <span class="en">AMS</span>): קופסה שמחזיקה כמה סלילים ומחליפה ביניהם אוטומטית, להדפסה בכמה צבעים. היא מוסיפה צינור הזנה ארוך. האם זה משפיע על פני השטח?</li>
+</ul>
+</section>
+<section id="הבעיה-אפס-דרגות-חופש-לשגיאה" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="הבעיה-אפס-דרגות-חופש-לשגיאה">הבעיה: אפס דרגות חופש לשגיאה</h2>
+<p><span class="math inline">\(2^4 = 16\)</span> ריצות. כל הדפסה לוקחת שעתיים, ולכן <strong>הדפסה אחת בכל ריצה</strong> (<span class="math inline">\(n = 1\)</span>).</p>
+<div class="cell" data-layout-align="center">
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(fit4)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in anova.lm(fit4): ANOVA F-tests on an essentially perfect fit are
+unreliable</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Analysis of Variance Table
+
+Response: Ra
+          Df Sum Sq Mean Sq F value Pr(&gt;F)
+A          1   46.9    46.9     NaN    NaN
+B          1   59.3    59.3     NaN    NaN
+C          1   17.2    17.2     NaN    NaN
+D          1    0.1     0.1     NaN    NaN
+A:B        1   26.0    26.0     NaN    NaN
+A:C        1    0.1     0.1     NaN    NaN
+B:C        1    0.0     0.0     NaN    NaN
+A:D        1    0.1     0.1     NaN    NaN
+B:D        1    0.2     0.2     NaN    NaN
+C:D        1    0.4     0.4     NaN    NaN
+A:B:C      1    0.6     0.6     NaN    NaN
+A:B:D      1    0.2     0.2     NaN    NaN
+A:C:D      1    0.2     0.2     NaN    NaN
+B:C:D      1    0.8     0.8     NaN    NaN
+A:B:C:D    1    0.0     0.0     NaN    NaN
+Residuals  0    0.0     NaN               </code></pre>
+</div>
+</div>
+<ul>
+<li>15 אפקטים, 15 דרגות חופש, <strong>0 לשגיאה</strong>. אי אפשר לאמוד את <span class="math inline">\(\sigma^2\)</span>, ולכן אין <span class="math inline">\(F\)</span> ואין <span class="math inline">\(p\)</span></li>
+</ul>
+<p>במילים אחרות: עם תצפית אחת בכל ריצה, אי אפשר להבחין בין <strong>אפקט</strong> של שילוב לבין <strong>רעש</strong> של הדפסה ספציפית.</p>
+</section>
+<section id="פתרון-1-אינטראקציות-מסדר-גבוה-הן-רעש" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="פתרון-1-אינטראקציות-מסדר-גבוה-הן-רעש">פתרון 1: אינטראקציות מסדר גבוה הן רעש</h2>
+<p><strong>ההנחה</strong> (<span class="en">sparsity of effects</span>): ברוב המערכות, אינטראקציות מסדר שלישי ומעלה <strong>זניחות</strong>. אם כך, ה-<span class="math inline">\(SS\)</span> שלהן הוא רק רעש, ואפשר <strong>לאחד</strong> אותן לשגיאה.</p>
+<ul>
+<li>4 אינטראקציות משולשות + 1 מסדר רביעי = <strong>5 דרגות חופש לשגיאה</strong></li>
+<li>באופן כללי: <span class="math inline">\(\text{df}_E = 2^k - 1 - (\text{מספר האפקטים שנשארו במודל})\)</span></li>
+<li><strong>בקוד:</strong> <code>^2</code> אינו העלאה בריבוע: כל האפקטים הראשיים + כל האינטראקציות <strong>הזוגיות</strong></li>
+</ul>
+<p><code>(A + B + C + D)^2</code> הוא כתיב נוסחאות של R, ופירושו <code>A + B + C + D + A:B + A:C + A:D + B:C + B:D + C:D</code>. בהשוואה: <code>^3</code> עוצר באינטראקציות משולשות, ו-<code>A*B*C*D</code> (או <code>^4</code>) כולל הכול. להעלאה בריבוע של ממש כותבים <code>I(A^2)</code>.</p>
+<div class="cell" data-layout-align="center">
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(<span class="fu">lm</span>(Ra <span class="sc">~</span> (A <span class="sc">+</span> B <span class="sc">+</span> C <span class="sc">+</span> D)<span class="sc">^</span><span class="dv">2</span>, <span class="at">data =</span> d4))   <span class="co"># main effects + 2-way interactions only</span></span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Analysis of Variance Table
+
+Response: Ra
+          Df Sum Sq Mean Sq F value  Pr(&gt;F)    
+A          1   46.9    46.9  122.67 0.00010 ***
+B          1   59.3    59.3  155.01 5.9e-05 ***
+C          1   17.2    17.2   45.03 0.00111 ** 
+D          1    0.1     0.1    0.32 0.59590    
+A:B        1   26.0    26.0   68.00 0.00043 ***
+A:C        1    0.1     0.1    0.32 0.59590    
+A:D        1    0.1     0.1    0.16 0.70276    
+B:C        1    0.0     0.0    0.03 0.87788    
+B:D        1    0.2     0.2    0.42 0.54630    
+C:D        1    0.4     0.4    1.10 0.34138    
+Residuals  5    1.9     0.4                    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<ul>
+<li><strong>מובהקים:</strong> A, B, C ו-AB. <strong>מערכת ריבוי החומרים (D) לא משפיעה</strong>, וגם אף אינטראקציה שלה</li>
+</ul>
+</section>
+<section id="פתרון-2-תרשים-נורמלי-של-האפקטים" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="פתרון-2-תרשים-נורמלי-של-האפקטים">פתרון 2: תרשים נורמלי של האפקטים</h2>
+<p><strong>הרעיון:</strong> אם לגורם אין השפעה, האפקט שלו הוא רק רעש: <span class="math inline">\(\text{Effect} \sim N(0, \sigma^2_{\text{eff}})\)</span>. מציירים את 15 האפקטים מול האחוזונים (<span class="en">quantiles</span>) של התפלגות נורמלית (כמו גרף Q-Q מהרצאה 4).</p>
+<ul>
+<li>אפקטים <strong>זניחים</strong> יוצרים קו ישר סביב 0</li>
+<li>אפקטים <strong>אמיתיים</strong> בורחים מהקו, ימינה או שמאלה</li>
+</ul>
+<div class="cell" data-layout-align="center" data-output-location="slide">
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>eff_df <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">term =</span> <span class="fu">names</span>(eff4), <span class="at">effect =</span> eff4) <span class="sc">|&gt;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(effect) <span class="sc">|&gt;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">z =</span> <span class="fu">qnorm</span>(<span class="fu">ppoints</span>(<span class="fu">n</span>())), <span class="at">active =</span> <span class="fu">abs</span>(effect) <span class="sc">&gt;</span> <span class="fl">1.5</span>)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>pse <span class="ot">&lt;-</span> <span class="fl">1.5</span> <span class="sc">*</span> <span class="fu">median</span>(<span class="fu">abs</span>(eff_df<span class="sc">$</span>effect))       <span class="co"># rough noise scale of a null effect</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(eff_df, <span class="fu">aes</span>(effect, z)) <span class="sc">+</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">slope =</span> <span class="dv">1</span> <span class="sc">/</span> pse, <span class="at">colour =</span> nanas_pal[[<span class="st">"grey"</span>]], <span class="at">linetype =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> active), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="at">data =</span> <span class="fu">filter</span>(eff_df, active), <span class="fu">aes</span>(<span class="at">label =</span> term), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.9</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fl">0.15</span>)) <span class="sc">+</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">`</span><span class="at">FALSE</span><span class="st">`</span> <span class="ot">=</span> nanas_pal[[<span class="st">"grey"</span>]], <span class="st">`</span><span class="at">TRUE</span><span class="st">`</span> <span class="ot">=</span> nanas_pal[[<span class="st">"accent"</span>]]),</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>                      <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"ארבעה אפקטים בורחים מהקו"</span>,</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"15 אפקטים של ניסוי 2^4 עם הדפסה אחת בכל ריצה"</span>,</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Effect (microns)"</span>, <span class="at">y =</span> <span class="st">"Normal quantile"</span>)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="10-doe_files/figure-html/plot-normal-effects-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1200"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>הקו המקווקו.</strong> אם כל האפקטים היו רעש, הם היו יושבים על קו ישר שעובר ב-0, עם שיפוע <span class="math inline">\(1/\sigma_{\text{eff}}\)</span>. את <span class="math inline">\(\sigma_{\text{eff}}\)</span> אומדים בצורה <strong>חסינה</strong> מהאפקטים עצמם: <span class="math inline">\(1.5 \times\)</span> החציון של הערכים המוחלטים. החציון לא מושפע מכמה אפקטים גדולים, ולכן האומדן משקף את הרעש. זה הרעיון של שיטת <span class="en">Lenth</span>, שגם מאפשרת מבחן פורמלי. בבחינה מספיק לזהות בעין אילו נקודות רחוקות מהקו.</p>
+</section>
+<section id="מה-למדנו-על-פני-השטח" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="מה-למדנו-על-פני-השטח">מה למדנו על פני השטח?</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>אפקט</th>
+<th>ערך (מיקרון)</th>
+<th>פירוש</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B: כיול צירים</td>
+<td>-3.85</td>
+<td>הכיול מקטין את החספוס הכי הרבה</td>
+</tr>
+<tr class="even">
+<td>A: מרצפת כבדה</td>
+<td>-3.43</td>
+<td>בסיס כבד בולע רעידות</td>
+</tr>
+<tr class="odd">
+<td>AB</td>
+<td>2.55</td>
+<td><strong>חיובי:</strong> כשהכיול פעיל, המרצפת עוזרת פחות</td>
+</tr>
+<tr class="even">
+<td>C: <span class="en">CoreXY</span></td>
+<td>-2.08</td>
+<td>פחות מסה בתנועה, פחות רעידות</td>
+</tr>
+<tr class="odd">
+<td>D: ריבוי חומרים</td>
+<td>-0.18</td>
+<td><strong>כלום</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>AB חיובי</strong> פירושו ששני הפתרונות <strong>מחליפים</strong> זה את זה חלקית. שניהם מטפלים באותה בעיה, רעידות. מי שכבר כייל, ירוויח פחות מהמרצפת</li>
+<li><strong>D לא משפיע:</strong> הקופסה של ריבוי החומרים לא פוגעת באיכות. אפשר להשאיר אותה מחוברת</li>
+</ul>
+</section>
+<section id="הטלה-הגורם-שנפל-הופך-לחזרות" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="הטלה-הגורם-שנפל-הופך-לחזרות">הטלה: הגורם שנפל הופך לחזרות</h2>
+<p><strong>הבחנה:</strong> D לא משפיע על כלום. אז מה ההבדל בין הריצה <span class="math inline">\(a\)</span> לריצה <span class="math inline">\(ad\)</span>? רק רעש. כלומר, יש לנו <strong>שתי חזרות</strong> של כל שילוב של A, B ו-C.</p>
+<ul>
+<li>מוציאים את D מהמודל, ומקבלים <strong>ניסוי <span class="math inline">\(2^3\)</span> מלא עם <span class="math inline">\(n = 2\)</span></strong>. זו <strong>הטלה</strong> (<span class="en">projection</span>) של הניסוי לממד נמוך יותר</li>
+<li>עכשיו יש <span class="math inline">\(2^3(2-1) = 8\)</span> דרגות חופש לשגיאה, <strong>בלי להניח</strong> שאינטראקציות מסדר שלישי הן אפס</li>
+</ul>
+<div class="cell" data-layout-align="center">
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(<span class="fu">lm</span>(Ra <span class="sc">~</span> A <span class="sc">*</span> B <span class="sc">*</span> C, <span class="at">data =</span> d4))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Analysis of Variance Table
+
+Response: Ra
+          Df Sum Sq Mean Sq F value  Pr(&gt;F)    
+A          1   46.9    46.9  184.01 8.4e-07 ***
+B          1   59.3    59.3  232.51 3.4e-07 ***
+C          1   17.2    17.2   67.54 3.6e-05 ***
+A:B        1   26.0    26.0  102.00 7.9e-06 ***
+A:C        1    0.1     0.1    0.48    0.51    
+B:C        1    0.0     0.0    0.04    0.85    
+A:B:C      1    0.6     0.6    2.51    0.15    
+Residuals  8    2.0     0.3                    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<ul>
+<li>התוצאה עקבית: A, B, C ו-AB. אף אינטראקציה אחרת לא מובהקת</li>
+</ul>
+</section>
+</section>
+<section id="תרגיל" class="level1">
+<h1>תרגיל</h1>
+<section id="תרגיל-1-חישוב-ידני-של-22" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="תרגיל-1-חישוב-ידני-של-22">תרגיל 1: חישוב ידני של <span class="math inline">\(2^2\)</span></h2>
+<p>בודקים את <strong>הדיוק</strong> של קוביית כיול בגודל 20 מ”מ: הסטייה מהמידה הנכונה, במיקרון. שני גורמים:</p>
+<ul>
+<li><strong>A: כיול צירים</strong> (<span class="math inline">\(-\)</span> כבוי, <span class="math inline">\(+\)</span> פעיל)</li>
+<li><strong>B: רוחב הנחיר</strong> (<span class="math inline">\(-\)</span> 0.4 מ”מ, <span class="math inline">\(+\)</span> 0.6 מ”מ)</li>
+</ul>
+<p><span class="math inline">\(n = 4\)</span> הדפסות בכל ריצה. <strong>סכומי</strong> הסטיות:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\((1)\)</span></th>
+<th><span class="math inline">\(a\)</span></th>
+<th><span class="math inline">\(b\)</span></th>
+<th><span class="math inline">\(ab\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>480</td>
+<td>300</td>
+<td>520</td>
+<td>360</td>
+</tr>
+</tbody>
+</table>
+<p>ידוע ש-<span class="math inline">\(MS_E = 400\)</span>.</p>
+<ol type="1">
+<li>רשמו את טבלת הסימנים, והראו ש-A ו-AB אורתוגונליים</li>
+<li>חשבו את שלושת האפקטים ואת ה-<span class="math inline">\(SS\)</span> שלהם</li>
+<li>בנו טבלת ANOVA (בלי <span class="math inline">\(SS_T\)</span>) ובדקו מובהקות ב-<span class="math inline">\(\alpha = 0.05\)</span>. מה המסקנה?</li>
+</ol>
+</section>
+<section id="פתרון-תרגיל-1" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="פתרון-תרגיל-1">פתרון תרגיל 1</h2>
+<p><strong>1.</strong> עמודות הסימנים, ומכפלת A ב-AB:</p>
+<p><span class="math display">\[
+A = (-,+,-,+) \quad B = (-,-,+,+) \quad AB = (+,-,-,+) \qquad\quad \textstyle\sum c^A c^{AB} = -1 - 1 + 1 + 1 = 0 \;\checkmark
+\]</span></p>
+<p><strong>2.</strong> הניגודים, האפקטים (מחלקים ב-8) וסכומי הריבועים (מחלקים ב-16):</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{Contrast}_A &amp;= -480 + 300 - 520 + 360 = -340 &amp; A &amp;= -42.5 &amp; SS_A &amp;= 340^2/16 = 7225 \\
+\text{Contrast}_B &amp;= -480 - 300 + 520 + 360 = 100 &amp; B &amp;= 12.5 &amp; SS_B &amp;= 100^2/16 = 625 \\
+\text{Contrast}_{AB} &amp;= 480 - 300 - 520 + 360 = 20 &amp; AB &amp;= 2.5 &amp; SS_{AB} &amp;= 20^2/16 = 25
+\end{aligned}
+\]</span></p>
+<p><strong>3.</strong> דרגות חופש לשגיאה, וערך הסף של F:</p>
+<p><span class="math display">\[
+\text{df}_E = 2^2(4 - 1) = 12 \qquad\qquad F_{0.95;\,1,\,12} = 4.75
+\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>מקור</th>
+<th><span class="math inline">\(SS\)</span></th>
+<th>df</th>
+<th><span class="math inline">\(F_0\)</span></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>7225</td>
+<td>1</td>
+<td>18.06</td>
+<td>מובהק</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>625</td>
+<td>1</td>
+<td>1.56</td>
+<td>לא מובהק</td>
+</tr>
+<tr class="odd">
+<td>AB</td>
+<td>25</td>
+<td>1</td>
+<td>0.06</td>
+<td>לא מובהק</td>
+</tr>
+</tbody>
+</table>
+<p><strong>מסקנה:</strong> אין אינטראקציה, ולכן מפרשים את האפקטים הראשיים ישירות. <strong>כיול הצירים מקטין את הסטייה ב-42.5 מיקרון</strong> בממוצע. לרוחב הנחיר אין השפעה מובהקת על הדיוק.</p>
+</section>
+</section>
+<section id="סיכום" class="level1">
+<h1>סיכום</h1>
+<section id="מה-יכול-להשתבש" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="מה-יכול-להשתבש">מה יכול להשתבש</h2>
+<ul>
+<li><strong>בלי רנדומיזציה:</strong> הנחיר נשחק, הסליל נגמר, החדר מתחמם. אם הסדר קבוע, כל אלה <strong>מתערבבים</strong> עם הגורמים. מגרילים את סדר ההדפסות</li>
+<li><strong>גורמים שקשה לשנות:</strong> להעביר מדפסת למרצפת ובחזרה 16 פעמים זה מייגע, והנטייה היא לקבץ. אז הניסוי כבר לא אקראי לגמרי (<span class="en">split-plot</span>, מחוץ לחומר)</li>
+<li><strong>רמות קרובות מדי:</strong> אם 0.4 מול 0.45 מ”מ, האפקט יטבע ברעש. בוחרים רמות רחוקות, אבל מציאותיות</li>
+<li><strong>שתי רמות מניחות קו ישר:</strong> אם הקשר מתעקם (למשל, טמפרטורה אופטימלית באמצע), ניסוי <span class="math inline">\(2^k\)</span> לא יראה את זה. מוסיפים <strong>נקודות מרכז</strong> (<span class="en">center points</span>) כדי לבדוק</li>
+<li><strong>ההנחות של ANOVA:</strong> שונות שווה ונורמליות. בודקים בשאריות, כמו בהרצאה 4</li>
+</ul>
+</section>
+<section id="איפה-פוגשים-תכנון-ניסויים-בעבודה" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="איפה-פוגשים-תכנון-ניסויים-בעבודה">איפה פוגשים תכנון ניסויים בעבודה</h2>
+<ul>
+<li><strong>ייצור ותעשייה:</strong> כיול מכונות, תהליכי הזרקה, ריתוך, הדפסת תלת-ממד. מקור השיטה (חקלאות, ואחר כך תעשייה)</li>
+<li><strong>בדיקות A/B:</strong> בדיקת A/B היא ניסוי <span class="math inline">\(2^1\)</span>. כשבודקים כמה שינויים באתר בבת אחת (צבע כפתור × כותרת × מחיר), זה ניסוי עצרתי (<span class="en">multivariate testing</span>)</li>
+<li><strong>מערכות AI:</strong> בהערכת מודל שפה משנים בבת אחת את הנוסח של ההנחיה, את מספר הדוגמאות, את הטמפרטורה ואת המודל. ניסוי עצרתי (או חלקי) מראה אילו בחירות משפיעות על הציון, ואילו שילובים עובדים יחד</li>
+<li><strong>כוונון היפר-פרמטרים</strong> (<span class="en">hyperparameter tuning</span>): חיפוש ברשת (<span class="en">grid search</span>) הוא בעצם ניסוי עצרתי מלא. עם הרבה פרמטרים, ניסוי חלקי חוסך הרבה זמן חישוב</li>
+<li><strong>שיפור תהליכים ואבטחת איכות:</strong> DOE הוא אחד הכלים המרכזיים למציאת הגורמים לתקלות ולשונות בתהליך</li>
+</ul>
+</section>
+<section id="מה-לקחת-מההרצאה" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="מה-לקחת-מההרצאה">מה לקחת מההרצאה</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>השאלה</th>
+<th>התשובה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>למה ניסוי עצרתי?</td>
+<td>כל תצפית משמשת לכל האפקטים, ורואים אינטראקציות</td>
+</tr>
+<tr class="even">
+<td>מה זה <span class="math inline">\((1)\)</span>, <span class="math inline">\(a\)</span>, <span class="math inline">\(ab\)</span>?</td>
+<td>ריצה: האותיות של הגורמים ברמה הגבוהה. וגם <strong>סכום</strong> התצפיות שלה</td>
+</tr>
+<tr class="odd">
+<td>אפקט</td>
+<td><span class="math inline">\(\text{Contrast} / (n 2^{k-1})\)</span>. ב-<code>lm()</code> עם <span class="math inline">\(\pm1\)</span>: פעמיים המקדם</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(SS\)</span> של אפקט</td>
+<td><span class="math inline">\(\text{Contrast}^2 / (n 2^k)\)</span>, דרגת חופש אחת</td>
+</tr>
+<tr class="odd">
+<td>למה האפקטים אורתוגונליים?</td>
+<td>איזון. אלגברית: <span class="math inline">\(X \cdot X = I\)</span>, והמכפלה של שתי עמודות היא עמודה שסכומה 0</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(n = 1\)</span>?</td>
+<td>מאחדים אינטראקציות גבוהות לשגיאה, תרשים נורמלי, הטלה</td>
+</tr>
+</tbody>
+</table>
+<p><strong>בשבוע הבא:</strong> ניסויים חלקיים <span class="math inline">\(2^{k-p}\)</span>. מריצים רק חלק מהשילובים, ומשלמים על זה ב<strong>ערבוב</strong> של אפקטים (<span class="en">aliasing</span>).</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "הצג/הסתר מצב חשוך");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "הצג/הסתר מצב חשוך");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "הועתק!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "הועתק!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/adisarid\.github\.io\/nanas-tau\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"קוד הניתן לגלילה","output":"פלט הניתן לגלילה"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>ד״ר עדי שריד · הפקולטה להנדסה, אוניברסיטת תל אביב · תשפ״ז</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/adisarid/nanas-tau/blob/main/lectures/10-doe.qmd" class="toc-action"><i class="bi bi-github"></i>הצג מקור</a></li><li><a href="https://github.com/adisarid/nanas-tau/issues/new" class="toc-action"><i class="bi empty"></i>דווח על בעיה</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>עודכן לאחרונה: 14.12.2026</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

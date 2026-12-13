@@ -79,6 +79,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -322,6 +351,14 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./lectures/09-pca.html">
  <span class="dropdown-text">9. ניתוח גורמים ראשיים (PCA)</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./lectures/10-doe.html">
+ <span class="dropdown-text">10. תכנון ניסויים (DOE)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lectures/11-fractional-factorial.html">
+ <span class="dropdown-text">11. ניסויים חלקיים (DOE, המשך)</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -454,13 +491,13 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>10</td>
-<td>תכנון ניסויים (DOE)</td>
-<td></td>
+<td>תכנון ניסויים (DOE): ניסויי <span class="math inline">\(2^k\)</span>, ניגודים ואורתוגונליות, חזרה אחת בכל ריצה. הכול סביב מדפסת תלת-ממד. מתחיל ביום ב׳ 14.12, אחרי השלמת PCA</td>
+<td><a href="./lectures/10-doe.html">סיכום</a> · <a href="lectures/10-doe-slides.html">מצגת</a> · <a href="lectures/pdf/10-doe-slides.pdf">PDF</a></td>
 </tr>
 <tr class="odd">
 <td>11</td>
-<td>סדרות עתיות וחיזוי (א)</td>
-<td></td>
+<td>ניסויים חלקיים <span class="math inline">\(2^{k-p}\)</span> (המשך תכנון ניסויים): יוצרים, יחס מגדיר, אליאסים ורזולוציה. יום ב׳ 21.12, ובהמשך השיעור סדרות עתיות וחיזוי (א)</td>
+<td><a href="./lectures/11-fractional-factorial.html">סיכום</a> · <a href="lectures/11-fractional-factorial-slides.html">מצגת</a> · <a href="lectures/pdf/11-fractional-factorial-slides.pdf">PDF</a></td>
 </tr>
 <tr class="even">
 <td>12</td>
@@ -1012,7 +1049,7 @@ ul.task-list li input[type="checkbox"] {
 <p>ד״ר עדי שריד · הפקולטה להנדסה, אוניברסיטת תל אביב · תשפ״ז</p>
 <div class="toc-actions"><ul><li><a href="https://github.com/adisarid/nanas-tau/blob/main/lectures.qmd" class="toc-action"><i class="bi bi-github"></i>הצג מקור</a></li><li><a href="https://github.com/adisarid/nanas-tau/issues/new" class="toc-action"><i class="bi empty"></i>דווח על בעיה</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>עודכן לאחרונה: 06.12.2026</p>
+<p>עודכן לאחרונה: 14.12.2026</p>
 </div>
   </div>
 </footer>

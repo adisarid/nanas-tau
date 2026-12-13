@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="he" xml:lang="he" dir="rtl"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="ד״ר עדי שריד">
+
+<title>11. ניסויים חלקיים (המשך תכנון ניסויים) – ניתוח נתונים סטטיסטי</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-df99d872f4c54f7aa56ff7441a5fca8a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-8c4e33a7014a71d15d08e1b4dbb43596.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-df99d872f4c54f7aa56ff7441a5fca8a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-9e4085d24a3cd2353716fada89707f24.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-46b8634e85de03ed2fd3669700cb3f8d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-9e4085d24a3cd2353716fada89707f24.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "אין תוצאות",
+    "search-matching-documents-text": "מסמכים תואמים",
+    "search-copy-link-title": "העתק קישור לחיפוש",
+    "search-hide-matches-text": "הסתר התאמות נוספות",
+    "search-more-match-text": "התאמה נוספת במסמך זה",
+    "search-more-matches-text": "התאמות נוספות במסמך זה",
+    "search-clear-button-title": "נקה",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "בטל",
+    "search-submit-button-title": "שלח",
+    "search-label": "חפש"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="אתר אינטרנט">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">ניתוח נתונים סטטיסטי</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="הצג/הסתר ניווט" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">בית</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">הרצאות</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-">    
+        <li>
+    <a class="dropdown-item" href="../lectures.html">
+ <span class="dropdown-text">כל ההרצאות</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../lectures/00-course-intro.html">
+ <span class="dropdown-text">0. פתיחה: על הקורס</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/01-nonparametric.html">
+ <span class="dropdown-text">1. שיטות א-פרמטריות</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/02-exit-polls.html">
+ <span class="dropdown-text">בונוס: למה טעו מדגמי היציאה?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/03-multiple-regression.html">
+ <span class="dropdown-text">3. רגרסיה לינארית מרובה</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/04-one-way-anova.html">
+ <span class="dropdown-text">4. ניתוח שונות חד-כיווני</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/05-contrasts-multiple-comparisons.html">
+ <span class="dropdown-text">5. ניגודים, השוואות מרובות וא-פרמטרי</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/06-two-way-anova.html">
+ <span class="dropdown-text">6. השוואות מרובות (המשך) וניתוח שונות דו-כיווני</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/07-two-way-anova-exercise.html">
+ <span class="dropdown-text">7. דו-כיווני (המשך) ותרגיל מסכם</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/08-logistic-regression.html">
+ <span class="dropdown-text">8. רגרסיה לוגיסטית</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/09-pca.html">
+ <span class="dropdown-text">9. ניתוח גורמים ראשיים (PCA)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/10-doe.html">
+ <span class="dropdown-text">10. תכנון ניסויים (DOE)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../lectures/11-fractional-factorial.html">
+ <span class="dropdown-text">11. ניסויים חלקיים (DOE, המשך)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">מחשבונים אונליין</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--1">    
+        <li>
+    <a class="dropdown-item" href="../calculators/prediction-intervals.html">
+ <span class="dropdown-text">רווח סמך מול רווח חיזוי</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../syllabus.html"> 
+<span class="menu-text">סילבוס</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://moodle.tau.ac.il/course/view.php?id=571313701" target="_blank"> 
+<span class="menu-text">Moodle</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/adisarid/nanas-tau"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="הצג/הסתר מצב חשוך" aria-label="הצג/הסתר מצב חשוך"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="חפש"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">בעמוד זה</h2>
+   
+  <ul>
+  <li><a href="#על-מה-נדבר-היום" id="toc-על-מה-נדבר-היום" class="nav-link active" data-scroll-target="#על-מה-נדבר-היום">על מה נדבר היום</a></li>
+  <li><a href="#תזכורת-ניסוי-23" id="toc-תזכורת-ניסוי-23" class="nav-link" data-scroll-target="#תזכורת-ניסוי-23">תזכורת: ניסוי <span class="math inline">\(2^3\)</span></a></li>
+  <li><a href="#ניסויים-חלקיים-2k-p" id="toc-ניסויים-חלקיים-2k-p" class="nav-link" data-scroll-target="#ניסויים-חלקיים-2k-p">ניסויים חלקיים <span class="math inline">\(2^{k-p}\)</span></a>
+  <ul class="collapse">
+  <li><a href="#למה-לא-להריץ-את-כל-השילובים" id="toc-למה-לא-להריץ-את-כל-השילובים" class="nav-link" data-scroll-target="#למה-לא-להריץ-את-כל-השילובים">למה לא להריץ את כל השילובים?</a></li>
+  <li><a href="#חצי-ניסוי-23-1-איך-בוחרים" id="toc-חצי-ניסוי-23-1-איך-בוחרים" class="nav-link" data-scroll-target="#חצי-ניסוי-23-1-איך-בוחרים">חצי ניסוי <span class="math inline">\(2^{3-1}\)</span>: איך בוחרים?</a></li>
+  <li><a href="#מה-הולך-לאיבוד-ערבוב-aliasing" id="toc-מה-הולך-לאיבוד-ערבוב-aliasing" class="nav-link" data-scroll-target="#מה-הולך-לאיבוד-ערבוב-aliasing">מה הולך לאיבוד: ערבוב (<span class="en">aliasing</span>)</a></li>
+  <li><a href="#היחס-המגדיר-וכלל-הכפל" id="toc-היחס-המגדיר-וכלל-הכפל" class="nav-link" data-scroll-target="#היחס-המגדיר-וכלל-הכפל">היחס המגדיר וכלל הכפל</a></li>
+  <li><a href="#החצי-השני-היוצר-השלילי" id="toc-החצי-השני-היוצר-השלילי" class="nav-link" data-scroll-target="#החצי-השני-היוצר-השלילי">החצי השני: היוצר השלילי</a></li>
+  <li><a href="#דוגמה-חוזק-של-וו-מודפס" id="toc-דוגמה-חוזק-של-וו-מודפס" class="nav-link" data-scroll-target="#דוגמה-חוזק-של-וו-מודפס">דוגמה: חוזק של וו מודפס</a></li>
+  <li><a href="#בונים-את-התכנון-d-abc" id="toc-בונים-את-התכנון-d-abc" class="nav-link" data-scroll-target="#בונים-את-התכנון-d-abc">בונים את התכנון: <span class="math inline">\(D = ABC\)</span></a></li>
+  <li><a href="#מבנה-האליאסים-של-i-abcd" id="toc-מבנה-האליאסים-של-i-abcd" class="nav-link" data-scroll-target="#מבנה-האליאסים-של-i-abcd">מבנה האליאסים של <span class="math inline">\(I = ABCD\)</span></a></li>
+  <li><a href="#התוצאות-ב-r-מה-זה-na" id="toc-התוצאות-ב-r-מה-זה-na" class="nav-link" data-scroll-target="#התוצאות-ב-r-מה-זה-na">התוצאות ב-R: מה זה NA?</a></li>
+  <li><a href="#חישוב-ידני" id="toc-חישוב-ידני" class="nav-link" data-scroll-target="#חישוב-ידני">חישוב ידני</a></li>
+  <li><a href="#ad-או-bc" id="toc-ad-או-bc" class="nav-link" data-scroll-target="#ad-או-bc">AD או BC?</a></li>
+  <li><a href="#הטלה-מ-24-1-ל-22-עם-חזרות" id="toc-הטלה-מ-24-1-ל-22-עם-חזרות" class="nav-link" data-scroll-target="#הטלה-מ-24-1-ל-22-עם-חזרות">הטלה: מ-<span class="math inline">\(2^{4-1}\)</span> ל-<span class="math inline">\(2^2\)</span> עם חזרות</a></li>
+  <li><a href="#ניסוי-2k-p-יותר-מיוצר-אחד" id="toc-ניסוי-2k-p-יותר-מיוצר-אחד" class="nav-link" data-scroll-target="#ניסוי-2k-p-יותר-מיוצר-אחד">ניסוי <span class="math inline">\(2^{k-p}\)</span>: יותר מיוצר אחד</a></li>
+  <li><a href="#הרזולוציה-של-ניסוי-חלקי" id="toc-הרזולוציה-של-ניסוי-חלקי" class="nav-link" data-scroll-target="#הרזולוציה-של-ניסוי-חלקי">הרזולוציה של ניסוי חלקי</a></li>
+  <li><a href="#ב-r-בונים-26-2" id="toc-ב-r-בונים-26-2" class="nav-link" data-scroll-target="#ב-r-בונים-26-2">ב-R: בונים <span class="math inline">\(2^{6-2}\)</span></a></li>
+  </ul></li>
+  <li><a href="#תרגיל" id="toc-תרגיל" class="nav-link" data-scroll-target="#תרגיל">תרגיל</a>
+  <ul class="collapse">
+  <li><a href="#תרגיל-ניסוי-חלקי" id="toc-תרגיל-ניסוי-חלקי" class="nav-link" data-scroll-target="#תרגיל-ניסוי-חלקי">תרגיל: ניסוי חלקי</a></li>
+  </ul></li>
+  <li><a href="#סיכום" id="toc-סיכום" class="nav-link" data-scroll-target="#סיכום">סיכום</a>
+  <ul class="collapse">
+  <li><a href="#מה-יכול-להשתבש" id="toc-מה-יכול-להשתבש" class="nav-link" data-scroll-target="#מה-יכול-להשתבש">מה יכול להשתבש</a></li>
+  <li><a href="#מה-לקחת-מההרצאה" id="toc-מה-לקחת-מההרצאה" class="nav-link" data-scroll-target="#מה-לקחת-מההרצאה">מה לקחת מההרצאה</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/adisarid/nanas-tau/blob/main/lectures/11-fractional-factorial.qmd" class="toc-action"><i class="bi bi-github"></i>הצג מקור</a></li><li><a href="https://github.com/adisarid/nanas-tau/issues/new" class="toc-action"><i class="bi empty"></i>דווח על בעיה</a></li></ul></div><div class="quarto-alternate-formats"><h2>תבניות אחרות</h2><ul><li><a href="11-fractional-factorial-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">11. ניסויים חלקיים (המשך תכנון ניסויים)</h1>
+<p class="subtitle lead">ניתוח נתונים סטטיסטי · הרצאה 11</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">כותב</div>
+    <div class="quarto-title-meta-contents">
+             <p>ד״ר עדי שריד </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">פורסם</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">13 בדצמבר 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="על-מה-נדבר-היום" class="level2">
+<h2 class="anchored" data-anchor-id="על-מה-נדבר-היום">על מה נדבר היום</h2>
+<ul>
+<li><strong>תזכורת:</strong> ניסויי <span class="math inline">\(2^k\)</span> מהשבוע שעבר, טבלת הסימנים וכלל הכפל</li>
+<li><strong>ניסויים חלקיים <span class="math inline">\(2^{k-p}\)</span>:</strong> מריצים חלק מהשילובים, ומשלמים על זה ב<strong>ערבוב</strong> של אפקטים (<span class="en">aliasing</span>)</li>
+<li><strong>יוצרים, יחס מגדיר, אליאסים ורזולוציה</strong></li>
+<li>תרגיל בסגנון בחינה</li>
+<li>הדוגמאות שוב: <strong>מדפסת תלת-ממד</strong></li>
+</ul>
+</section>
+<section id="תזכורת-ניסוי-23" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="תזכורת-ניסוי-23">תזכורת: ניסוי <span class="math inline">\(2^3\)</span></h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: center;">ריצה</th>
+<th style="text-align: center;">I</th>
+<th style="text-align: center;">A</th>
+<th style="text-align: center;">B</th>
+<th style="text-align: center;">AB</th>
+<th style="text-align: center;">C</th>
+<th style="text-align: center;">AC</th>
+<th style="text-align: center;">BC</th>
+<th style="text-align: center;">ABC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">(1)</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">a</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">b</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">ab</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">c</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">ac</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">bc</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">abc</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li><strong>שם הריצה:</strong> האותיות של הגורמים ברמה הגבוהה. <span class="math inline">\((1)\)</span> = כולם נמוכים. בחישובים, השם מסמן גם את <strong>סכום</strong> התצפיות של הריצה</li>
+<li><strong>עמודות האינטראקציות</strong> הן מכפלות של עמודות הגורמים, למשל <span class="math inline">\(AC = A \cdot C\)</span></li>
+<li><strong>כלל הכפל:</strong> <span class="math inline">\(A \cdot A = I\)</span>, ולכן <span class="math inline">\(A \cdot AB = B\)</span>. כל זוג עמודות <strong>אורתוגונלי</strong></li>
+</ul>
+<p><span class="math display">\[
+\text{Effect} = \frac{\text{Contrast}}{n 2^{k-1}} \qquad SS = \frac{\text{Contrast}^2}{n 2^k}
+\]</span></p>
+</section>
+<section id="ניסויים-חלקיים-2k-p" class="level1">
+<h1>ניסויים חלקיים <span class="math inline">\(2^{k-p}\)</span></h1>
+<section id="למה-לא-להריץ-את-כל-השילובים" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="למה-לא-להריץ-את-כל-השילובים">למה לא להריץ את כל השילובים?</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>מספר גורמים <span class="math inline">\(k\)</span></th>
+<th>ריצות בניסוי מלא <span class="math inline">\(2^k\)</span></th>
+<th>הדפסות של שעתיים</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4</td>
+<td>16</td>
+<td>יומיים</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>32</td>
+<td>ארבעה ימים</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>64</td>
+<td>יותר משבוע</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>128</td>
+<td>שבועיים וחצי</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>בניסוי <span class="math inline">\(2^6\)</span> יש 63 אפקטים: 6 ראשיים, 15 זוגיים, ו-<strong>42</strong> מסדר שלישי ומעלה, שכנראה זניחים</li>
+<li>רוב הריצות “משלמות” על אומדן של אפקטים שלא מעניינים אותנו</li>
+<li><strong>ניסוי חלקי</strong> (<span class="en">fractional factorial</span>): מריצים <strong>חצי</strong> (או רבע, או שמינית) מהשילובים. בוחרים <strong>אילו</strong> בצורה חכמה, כך שעדיין אפשר לאמוד את האפקטים החשובים</li>
+</ul>
+<p><strong>המחיר:</strong> חלק מהאפקטים <strong>מתערבבים</strong> זה בזה, ואי אפשר להפריד ביניהם. נראה בדיוק מה זה אומר.</p>
+</section>
+<section id="חצי-ניסוי-23-1-איך-בוחרים" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="חצי-ניסוי-23-1-איך-בוחרים">חצי ניסוי <span class="math inline">\(2^{3-1}\)</span>: איך בוחרים?</h2>
+<p>שלושה גורמים, תקציב של <strong>4 הדפסות</strong> בלבד. לוקחים את טבלת הסימנים של <span class="math inline">\(2^3\)</span> ומשאירים רק את השורות שבהן <strong><span class="math inline">\(ABC = +\)</span></strong>:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: center;">ריצה</th>
+<th style="text-align: center;">I</th>
+<th style="text-align: center;">A</th>
+<th style="text-align: center;">B</th>
+<th style="text-align: center;">C</th>
+<th style="text-align: center;">AB</th>
+<th style="text-align: center;">AC</th>
+<th style="text-align: center;">BC</th>
+<th style="text-align: center;">ABC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">a</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">b</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">c</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">abc</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li>4 ריצות: <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span>, <span class="math inline">\(abc\)</span></li>
+<li>עמודות A, B, C עדיין <strong>מאוזנות</strong>: בכל אחת שני <span class="math inline">\(+\)</span> ושני <span class="math inline">\(-\)</span></li>
+<li><strong>אבל תסתכלו על עמודה A ועמודה BC. הן זהות.</strong> וגם <span class="math inline">\(B = AC\)</span> ו-<span class="math inline">\(C = AB\)</span>. ועמודה ABC זהה ל-I</li>
+</ul>
+</section>
+<section id="מה-הולך-לאיבוד-ערבוב-aliasing" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="מה-הולך-לאיבוד-ערבוב-aliasing">מה הולך לאיבוד: ערבוב (<span class="en">aliasing</span>)</h2>
+<p>הניגוד שמחושב עם הסימנים של עמודה A:</p>
+<p><span class="math display">\[
+\ell_A = \tfrac{1}{2}\big[a - b - c + abc\big]
+\]</span></p>
+<p>הוא <strong>בדיוק</strong> אותו ניגוד שמחושב עם הסימנים של BC. לכן מה שהוא אומד הוא <strong>סכום</strong> שני האפקטים:</p>
+<p><span class="math display">\[
+\ell_A \;\rightarrow\; A + BC \qquad \ell_B \;\rightarrow\; B + AC \qquad \ell_C \;\rightarrow\; C + AB
+\]</span></p>
+<ul>
+<li><strong>A ו-BC הם אליאסים</strong> (<span class="en">aliases</span>): שני שמות לאותו מספר. מהנתונים אי אפשר לדעת איזה חלק שייך לכל אחד</li>
+<li><strong>אם מניחים ש-BC זניחה</strong>, <span class="math inline">\(\ell_A\)</span> אומד את A. זו ההימור של ניסוי חלקי: ויתרנו על המידע על האינטראקציות, וחסכנו חצי מהריצות</li>
+<li>הסימון המקובל: <span class="math inline">\([A] = A + BC\)</span>. הסוגריים אומרים “מה שהאומדן הזה באמת מודד”</li>
+</ul>
+</section>
+<section id="היחס-המגדיר-וכלל-הכפל" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="היחס-המגדיר-וכלל-הכפל">היחס המגדיר וכלל הכפל</h2>
+<p><strong>היוצר</strong> (<span class="en">generator</span>): בחרנו את הריצות לפי <span class="math inline">\(ABC = +\)</span>. כותבים את זה כ<strong>יחס מגדיר</strong> (<span class="en">defining relation</span>):</p>
+<p><span class="math display">\[
+I = ABC
+\]</span></p>
+<p>(בניסוי הזה, עמודה ABC <strong>שווה</strong> לעמודה I: הכול <span class="math inline">\(+\)</span>.)</p>
+<p><strong>איך מוצאים את האליאסים של כל אפקט:</strong> מכפילים את האפקט ב-<span class="math inline">\(I = ABC\)</span>, ומשתמשים בכלל <span class="math inline">\(A^2 = B^2 = C^2 = I\)</span>:</p>
+<p><span class="math display">\[
+A \cdot I = A \cdot ABC = A^2 BC = BC \quad\Longrightarrow\quad A = BC
+\]</span> <span class="math display">\[
+B = B \cdot ABC = AB^2C = AC \qquad\qquad C = C \cdot ABC = ABC^2 = AB
+\]</span></p>
+<ul>
+<li><strong>זה בדיוק כלל הכפל של העמודות</strong> מהשבוע שעבר. בשורות שנבחרו, עמודה ABC היא הכול <span class="math inline">\(+\)</span>, ולכן A·ABC = A, כלומר A = BC</li>
+<li><strong>בכל ניסוי <span class="math inline">\(2^{k-1}\)</span></strong> כל אפקט מתערבב עם <strong>בדיוק אפקט אחד</strong> אחר: <span class="math inline">\(2^k\)</span> האפקטים (כולל I) מתחלקים ל-<span class="math inline">\(2^{k-1}\)</span> זוגות</li>
+</ul>
+</section>
+<section id="החצי-השני-היוצר-השלילי" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="החצי-השני-היוצר-השלילי">החצי השני: היוצר השלילי</h2>
+<p>אפשר היה לבחור את <strong>החצי השני</strong>, השורות שבהן <span class="math inline">\(ABC = -\)</span>: <span class="math inline">\((1)\)</span>, <span class="math inline">\(ab\)</span>, <span class="math inline">\(ac\)</span>, <span class="math inline">\(bc\)</span>. היחס המגדיר: <span class="math inline">\(I = -ABC\)</span>.</p>
+<p><span class="math display">\[
+A = A \cdot (-ABC) = -BC \quad\Longrightarrow\quad [A]' = A - BC, \quad [B]' = B - AC, \quad [C]' = C - AB
+\]</span></p>
+<ul>
+<li>שני החצאים <strong>שקולים</strong>. בוחרים אחד מהם (אפשר בהגרלה)</li>
+<li><strong>אם מריצים את שניהם</strong> (למשל, בשבוע הבא), חוזרים לניסוי המלא, ואפשר <strong>להפריד</strong>:</li>
+</ul>
+<p><span class="math display">\[
+\tfrac{1}{2}\big([A] + [A]'\big) = A \qquad\qquad \tfrac{1}{2}\big([A] - [A]'\big) = BC
+\]</span></p>
+<ul>
+<li>זו דרך מקובלת לעבוד: מתחילים מחצי, ואם יש תוצאה מבלבלת, משלימים את החצי השני (<span class="en">fold-over</span>)</li>
+</ul>
+</section>
+<section id="דוגמה-חוזק-של-וו-מודפס" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="דוגמה-חוזק-של-וו-מודפס">דוגמה: חוזק של וו מודפס</h2>
+<p>מדפיסים <strong>וו לתלייה</strong> ותולים עליו משקל הולך וגדל עד שהוא נשבר. התגובה: <strong>כוח השבירה</strong> (ניוטון). ארבעה גורמים:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>גורם</th>
+<th><span class="math inline">\(-\)</span></th>
+<th><span class="math inline">\(+\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A: פילמנט</td>
+<td>PLA</td>
+<td>PETG</td>
+</tr>
+<tr class="even">
+<td>B: רוחב הנחיר</td>
+<td>0.4 מ”מ</td>
+<td>0.6 מ”מ</td>
+</tr>
+<tr class="odd">
+<td>C: חומר הנחיר</td>
+<td>פליז</td>
+<td>פלדה מוקשית</td>
+</tr>
+<tr class="even">
+<td>D: ייבוש הפילמנט</td>
+<td>סליל שעמד חודש פתוח</td>
+<td>ייבוש 8 שעות במייבש</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>PETG</strong> פחות שביר מ-PLA. <strong>נחיר רחב</strong> מניח קווים עבים, שנצמדים טוב יותר זה לזה</li>
+<li><strong>פלדה מוקשית</strong> (<span class="en">hardened steel</span>) עמידה בשחיקה (לחומרים עם סיבי פחמן), אבל מוליכה חום פחות טוב מפליז</li>
+<li><strong>לחות:</strong> פילמנט סופג מים מהאוויר. בנחיר החם המים רותחים ויוצרים בועות, והחלק נחלש. <strong>PETG סופג יותר מ-PLA</strong></li>
+</ul>
+<p><strong>תקציב:</strong> 8 הדפסות. ניסוי מלא הוא 16. לכן: <strong><span class="math inline">\(2^{4-1}\)</span></strong>.</p>
+</section>
+<section id="בונים-את-התכנון-d-abc" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="בונים-את-התכנון-d-abc">בונים את התכנון: <span class="math inline">\(D = ABC\)</span></h2>
+<p><strong>השיטה:</strong> כותבים ניסוי <strong>מלא</strong> <span class="math inline">\(2^3\)</span> ב-A, B, C. את העמודה של D <strong>מגדירים</strong> כמכפלה <span class="math inline">\(D = ABC\)</span>. היחס המגדיר: <span class="math inline">\(I = ABCD\)</span>.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: center;">ריצה</th>
+<th style="text-align: center;">A</th>
+<th style="text-align: center;">B</th>
+<th style="text-align: center;">C</th>
+<th style="text-align: center;">D = ABC</th>
+<th style="text-align: center;">כוח שבירה (N)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">(1)</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">249</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">ad</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">383</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">bd</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">276</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">ab</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">294</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">cd</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">264</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">ac</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">291</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">bc</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">−</td>
+<td style="text-align: center;">260</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">abcd</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">+</td>
+<td style="text-align: center;">389</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li>השם של כל ריצה כולל את D אם <span class="math inline">\(D = +\)</span>. למשל בשורה השנייה A גבוה, B ו-C נמוכים, ולכן <span class="math inline">\(D = (+)(-)(-) = +\)</span>: הריצה <strong><span class="math inline">\(ad\)</span></strong></li>
+<li>8 ריצות מתוך 16. כל אחד מארבעת הגורמים מאוזן: 4 פעמים <span class="math inline">\(+\)</span>, ו-4 פעמים <span class="math inline">\(-\)</span></li>
+</ul>
+</section>
+<section id="מבנה-האליאסים-של-i-abcd" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="מבנה-האליאסים-של-i-abcd">מבנה האליאסים של <span class="math inline">\(I = ABCD\)</span></h2>
+<p>מכפילים כל אפקט ב-<span class="math inline">\(ABCD\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+A &amp;= A \cdot ABCD = BCD &amp; B &amp;= ACD &amp; C &amp;= ABD &amp; D &amp;= ABC \\
+AB &amp;= AB \cdot ABCD = CD &amp; AC &amp;= BD &amp; AD &amp;= BC
+\end{aligned}
+\]</span></p>
+<ul>
+<li><strong>אפקטים ראשיים</strong> מתערבבים עם אינטראקציות <strong>משולשות</strong>. אם המשולשות זניחות, האפקטים הראשיים נאמדים “נקי”</li>
+<li><strong>אינטראקציות זוגיות</strong> מתערבבות <strong>זו בזו</strong>: <span class="math inline">\(AB = CD\)</span>, <span class="math inline">\(\;AC = BD\)</span>, <span class="math inline">\(\;AD = BC\)</span>. אם אחת מהן גדולה, לא נדע איזו</li>
+<li>סך הכול <span class="math inline">\(16 / 2 = 8\)</span> קבוצות: <span class="math inline">\(I\)</span>, 4 ראשיים ו-3 זוגות של אינטראקציות זוגיות. 7 אפקטים שאפשר לאמוד מ-8 הדפסות</li>
+</ul>
+</section>
+<section id="התוצאות-ב-r-מה-זה-na" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="התוצאות-ב-r-מה-זה-na">התוצאות ב-R: מה זה NA?</h2>
+<div class="cell" data-layout-align="center">
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>fit_f <span class="ot">&lt;-</span> <span class="fu">lm</span>(force <span class="sc">~</span> (A <span class="sc">+</span> B <span class="sc">+</span> C <span class="sc">+</span> D)<span class="sc">^</span><span class="dv">2</span>, <span class="at">data =</span> f4)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="sc">*</span> <span class="fu">coef</span>(fit_f)[<span class="sc">-</span><span class="dv">1</span>]    <span class="co"># effects</span></span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>   A    B    C    D  A:B  A:C  A:D  B:C  B:D  C:D 
+77.0  8.0  0.5 54.5 -3.5  1.0 39.0   NA   NA   NA </code></pre>
+</div>
+</div>
+<ul>
+<li>R מנסה לאמוד את כל 6 האינטראקציות הזוגיות, ומחזיר <strong>NA</strong> לשלוש מהן: BC, BD, CD</li>
+<li><strong>זה לא באג. זה הערבוב.</strong> עמודה BC זהה לעמודה AD, ו-R לא יכול לאמוד שני מקדמים לאותה עמודה. הוא אומד את הראשונה (<span class="en">AD</span>) ומוותר על השנייה</li>
+<li>לכן המספר שליד <code>A:D</code> הוא בעצם <span class="math inline">\([AD] = AD + BC\)</span></li>
+<li>הפונקציה <code>alias(fit_f)</code> מראה את המבנה. כדאי להריץ אותה <strong>לפני</strong> שמפרשים מקדמים של ניסוי חלקי</li>
+</ul>
+</section>
+<section id="חישוב-ידני" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="חישוב-ידני">חישוב ידני</h2>
+<p>בניסוי <span class="math inline">\(2^{k-p}\)</span> עם הדפסה אחת בכל ריצה יש <span class="math inline">\(2^{k-p}\)</span> ריצות, חצי <span class="math inline">\(+\)</span> וחצי <span class="math inline">\(-\)</span>. לכן: <span class="math inline">\(\text{Effect} = \dfrac{\text{Contrast}}{2^{k-p-1}}\)</span>. כאן מחלקים ב-4.</p>
+<p><span class="math display">\[
+[A] = \tfrac{1}{4}\big[-(1) + ad - bd + ab - cd + ac - bc + abcd\big]
+\]</span> <span class="math display">\[
+= \tfrac{1}{4}\big[-249 + 383 - 276 + 294 - 264 + 291 - 260 + 389\big] = \tfrac{308}{4} = 77.00
+\]</span></p>
+<p><strong>[AD]</strong>: הסימנים של A·D (שורה אחרי שורה):</p>
+<p><span class="math display">\[
+[AD] = \tfrac{1}{4}\big[(1) + ad - bd - ab - cd - ac + bc + abcd\big] = \tfrac{156}{4} = 39.00
+\]</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>[A]</th>
+<th>[B]</th>
+<th>[C]</th>
+<th>[D]</th>
+<th>[AB]</th>
+<th>[AC]</th>
+<th>[AD]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>אפקט (N)</strong></td>
+<td>77.0</td>
+<td>8.0</td>
+<td>0.5</td>
+<td>54.5</td>
+<td>-3.5</td>
+<td>1.0</td>
+<td>39.0</td>
+</tr>
+<tr class="even">
+<td><strong>מה הוא אומד</strong></td>
+<td>A+BCD</td>
+<td>B+ACD</td>
+<td>C+ABD</td>
+<td>D+ABC</td>
+<td>AB+CD</td>
+<td>AC+BD</td>
+<td>AD+BC</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ad-או-bc" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="ad-או-bc">AD או BC?</h2>
+<p>שלושה אפקטים גדולים: <strong>[A]</strong>, <strong>[D]</strong> ו-<strong>[AD]</strong>. את A ואת D מפרשים בלי בעיה (האליאסים שלהם משולשים). אבל <span class="math inline">\([AD] = AD + BC\)</span>. מי מהשתיים?</p>
+<ul>
+<li><strong>AD:</strong> פילמנט × ייבוש. ידוע ש-PETG סופג יותר לחות, ולכן הייבוש אמור לעזור לו <strong>יותר</strong>. מנגנון פיזיקלי סביר</li>
+<li><strong>BC:</strong> רוחב הנחיר × חומר הנחיר. אין סיבה לחשוב שהשילוב הזה חשוב, במיוחד כש-B ו-C עצמם כמעט לא משפיעים</li>
+<li><strong>כלל אצבע</strong> (<span class="en">heredity</span>): אינטראקציה גדולה מופיעה בדרך כלל בין גורמים שגם להם יש אפקט ראשי גדול. A ו-D גדולים, B ו-C לא</li>
+</ul>
+<p><strong>המסקנה (הסבירה):</strong> זו AD. <strong>ייבוש מחזק את הוו, ובעיקר כשמדפיסים ב-PETG.</strong> אם רוצים לוודא, מריצים את החצי השני (<span class="math inline">\(I = -ABCD\)</span>) ומפרידים.</p>
+<p><strong>זו נקודה חשובה לבחינה ולחיים.</strong> הנתונים לבדם <strong>לא</strong> מכריעים בין AD ל-BC. ההכרעה מבוססת על ידע מקצועי ועל עקרון ה-<span class="en">heredity</span>. בדוח צריך לכתוב את זה במפורש: “האפקט המשולב AD + BC גדול. אנו מייחסים אותו ל-AD מהסיבות הבאות…”. מי שכותב “AD מובהקת” בלי להזכיר את BC טועה.</p>
+</section>
+<section id="הטלה-מ-24-1-ל-22-עם-חזרות" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="הטלה-מ-24-1-ל-22-עם-חזרות">הטלה: מ-<span class="math inline">\(2^{4-1}\)</span> ל-<span class="math inline">\(2^2\)</span> עם חזרות</h2>
+<p>B ו-C לא משפיעים. מוציאים אותם, ונשארים עם <strong>A ו-D בלבד</strong>. כל אחד מ-4 השילובים של A ו-D מופיע <strong>פעמיים</strong>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>A</th>
+<th>D</th>
+<th>ריצות</th>
+<th>כוח שבירה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\((1)\)</span>, <span class="math inline">\(bc\)</span></td>
+<td>249, 260</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(ab\)</span>, <span class="math inline">\(ac\)</span></td>
+<td>294, 291</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(-\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(bd\)</span>, <span class="math inline">\(cd\)</span></td>
+<td>276, 264</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(+\)</span></td>
+<td><span class="math inline">\(ad\)</span>, <span class="math inline">\(abcd\)</span></td>
+<td>383, 389</td>
+</tr>
+</tbody>
+</table>
+<p>זה ניסוי <span class="math inline">\(2^2\)</span> <strong>מלא</strong> עם <span class="math inline">\(n = 2\)</span>, ויש בו <span class="math inline">\(2^2(2-1) = 4\)</span> דרגות חופש לשגיאה:</p>
+<div class="cell" data-layout-align="center">
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(<span class="fu">lm</span>(force <span class="sc">~</span> A <span class="sc">*</span> D, <span class="at">data =</span> f4))</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Analysis of Variance Table
+
+Response: force
+          Df Sum Sq Mean Sq F value  Pr(&gt;F)    
+A          1  11858   11858   306.0 6.3e-05 ***
+D          1   5941    5941   153.3 0.00024 ***
+A:D        1   3042    3042    78.5 0.00090 ***
+Residuals  4    155      39                    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<p><strong>למה זה עובד?</strong> ניסוי <span class="math inline">\(2^{4-1}\)</span> עם <span class="math inline">\(I = ABCD\)</span> הופך לניסוי <strong>מלא</strong> בכל שלושה גורמים שנבחר, ולניסוי מלא עם חזרות בכל שניים. זה נכון כי האליאס הקצר ביותר הוא באורך 4: אין תלות בין שלושה גורמים או פחות. כאן ההטלה ל-A ו-D מתאימה, כי שני הגורמים האחרים לא השפיעו. השונות שלהם (הקטנה) נכנסת לשגיאה.</p>
+</section>
+<section id="ניסוי-2k-p-יותר-מיוצר-אחד" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="ניסוי-2k-p-יותר-מיוצר-אחד">ניסוי <span class="math inline">\(2^{k-p}\)</span>: יותר מיוצר אחד</h2>
+<p>שישה גורמים, 16 הדפסות במקום 64: <strong>רבע ניסוי</strong>, <span class="math inline">\(2^{6-2}\)</span>. צריך <strong>שני יוצרים</strong>:</p>
+<p><span class="math display">\[
+E = ABC \qquad F = BCD \qquad\Longrightarrow\qquad I = ABCE = BCDF
+\]</span></p>
+<p><strong>חשוב: גם המכפלה של היוצרים נכנסת ליחס המגדיר</strong> (המכפלה של שתי עמודות שכולן <span class="math inline">\(+\)</span> היא שוב כולה <span class="math inline">\(+\)</span>):</p>
+<p><span class="math display">\[
+ABCE \cdot BCDF = AB^2C^2DEF = ADEF
+\qquad\Longrightarrow\qquad
+I = ABCE = BCDF = ADEF
+\]</span></p>
+<p><strong>האליאסים:</strong> מכפילים כל אפקט <strong>בשלוש</strong> המילים. כל אפקט מתערבב עם 3 אחרים:</p>
+<p><span class="math display">\[
+A = BCE = ABCDF = DEF \qquad\qquad AB = CE = ACDF = BDEF
+\]</span></p>
+<ul>
+<li>בניסוי <span class="math inline">\(2^{k-p}\)</span>: <span class="math inline">\(p\)</span> יוצרים, <span class="math inline">\(2^p - 1\)</span> מילים ביחס המגדיר, וכל אפקט בקבוצה של <span class="math inline">\(2^p\)</span> אליאסים</li>
+</ul>
+</section>
+<section id="הרזולוציה-של-ניסוי-חלקי" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="הרזולוציה-של-ניסוי-חלקי">הרזולוציה של ניסוי חלקי</h2>
+<p><strong>רזולוציה</strong> (<span class="en">resolution</span>) = אורך המילה <strong>הקצרה ביותר</strong> ביחס המגדיר. היא אומרת עד כמה ה”ערבוב” מזיק:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>רזולוציה</th>
+<th>מה מתערבב</th>
+<th>דוגמה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>III</strong></td>
+<td>ראשיים עם <strong>זוגיות</strong></td>
+<td><span class="math inline">\(2^{3-1}\)</span>, <span class="math inline">\(I = ABC\)</span>: <span class="math inline">\(A = BC\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>IV</strong></td>
+<td>ראשיים עם משולשות. זוגיות <strong>עם זוגיות</strong></td>
+<td><span class="math inline">\(2^{4-1}\)</span>, <span class="math inline">\(I = ABCD\)</span>: <span class="math inline">\(AB = CD\)</span></td>
+</tr>
+<tr class="odd">
+<td><strong>V</strong></td>
+<td>ראשיים עם רביעיות. זוגיות עם <strong>משולשות</strong></td>
+<td><span class="math inline">\(2^{5-1}\)</span>, <span class="math inline">\(I = ABCDE\)</span>: <span class="math inline">\(AB = CDE\)</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>זיכרון:</strong> ראשי (1) + האליאס שלו = לפחות הרזולוציה. ב-IV: <span class="math inline">\(1 + 3 = 4\)</span>, <span class="math inline">\(2 + 2 = 4\)</span></li>
+<li><strong>III:</strong> אפשר לאמוד אפקטים ראשיים <strong>רק אם מניחים</strong> שאין אינטראקציות. מתאים לסינון ראשוני של הרבה גורמים</li>
+<li><strong>IV:</strong> אפקטים ראשיים נקיים. אינטראקציות זוגיות מעורבבות זו בזו (כמו AD ו-BC בוו)</li>
+<li><strong>V:</strong> גם האינטראקציות הזוגיות נקיות. כמעט כמו ניסוי מלא</li>
+<li>ה-<span class="math inline">\(2^{6-2}\)</span> מהשקף הקודם: המילים באורך 4, 4, 4. <strong>רזולוציה IV</strong>. מסמנים <span class="math inline">\(2^{6-2}_{IV}\)</span></li>
+</ul>
+</section>
+<section id="ב-r-בונים-26-2" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="ב-r-בונים-26-2">ב-R: בונים <span class="math inline">\(2^{6-2}\)</span></h2>
+<div class="cell" data-layout-align="center">
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>des <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">A =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>), <span class="at">B =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>), <span class="at">C =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>), <span class="at">D =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>des<span class="sc">$</span>E <span class="ot">&lt;-</span> <span class="fu">with</span>(des, A <span class="sc">*</span> B <span class="sc">*</span> C)      <span class="co"># generator 1</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>des<span class="sc">$</span>F <span class="ot">&lt;-</span> <span class="fu">with</span>(des, B <span class="sc">*</span> C <span class="sc">*</span> D)      <span class="co"># generator 2</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>des<span class="sc">$</span>run <span class="ot">&lt;-</span> <span class="fu">run_label</span>(des[, <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>])</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(des, <span class="dv">6</span>)</span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>   A  B  C  D  E  F run
+1 -1 -1 -1 -1 -1 -1 (1)
+2  1 -1 -1 -1  1 -1  ae
+3 -1  1 -1 -1  1  1 bef
+4  1  1 -1 -1 -1  1 abf
+5 -1 -1  1 -1  1  1 cef
+6  1 -1  1 -1 -1  1 acf</code></pre>
+</div>
+<details open="" class="code-fold">
+<summary>קוד</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">ABCE =</span> <span class="fu">all</span>(<span class="fu">with</span>(des, A <span class="sc">*</span> B <span class="sc">*</span> C <span class="sc">*</span> E) <span class="sc">==</span> <span class="dv">1</span>),</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">BCDF =</span> <span class="fu">all</span>(<span class="fu">with</span>(des, B <span class="sc">*</span> C <span class="sc">*</span> D <span class="sc">*</span> F) <span class="sc">==</span> <span class="dv">1</span>),</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">ADEF =</span> <span class="fu">all</span>(<span class="fu">with</span>(des, A <span class="sc">*</span> D <span class="sc">*</span> E <span class="sc">*</span> F) <span class="sc">==</span> <span class="dv">1</span>))   <span class="co"># the generalized interaction is also all +1</span></span></code></pre></div><button title="העתק ללוח" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>ABCE BCDF ADEF 
+TRUE TRUE TRUE </code></pre>
+</div>
+</div>
+<ul>
+<li>16 ריצות. ארבע עמודות בסיס בניסוי מלא, ושתיים מוגדרות כמכפלות</li>
+<li>בפועל משתמשים בחבילה ייעודית (למשל <span class="en">FrF2</span>) שבוחרת יוצרים עם הרזולוציה הגבוהה ביותר. אבל העיקרון זהה</li>
+</ul>
+</section>
+</section>
+<section id="תרגיל" class="level1">
+<h1>תרגיל</h1>
+<section id="תרגיל-ניסוי-חלקי" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="תרגיל-ניסוי-חלקי">תרגיל: ניסוי חלקי</h2>
+<p>רוצים לבדוק <strong>חמישה</strong> גורמים על חוזק הוו מהדוגמה: A פילמנט, B רוחב נחיר, C חומר נחיר, D ייבוש, ו-E <strong>מדפסת פתוחה או סגורה</strong>. יש תקציב ל-<strong>16</strong> הדפסות.</p>
+<ol type="1">
+<li>איזה ניסוי חלקי מתאים? הציעו יוצר ורשמו את היחס המגדיר</li>
+<li>האם הריצה <span class="math inline">\(ae\)</span> כלולה בניסוי? והריצה <span class="math inline">\(abcde\)</span>? והריצה <span class="math inline">\((1)\)</span>?</li>
+<li>מה האליאסים של A ושל AB? מה הרזולוציה?</li>
+<li>מה אפשר לאמוד “נקי” בניסוי הזה, ותחת איזו הנחה?</li>
+</ol>
+<div class="fragment">
+<p><strong>פתרון.</strong></p>
+<ol type="1">
+<li>מספר השילובים הוא <span class="math inline">\(2^5 = 32\)</span>, ולכן חצי ניסוי: <span class="math inline">\(2^{5-1}\)</span>. יוצר: <span class="math inline">\(E = ABCD\)</span>, כלומר <span class="math inline">\(I = ABCDE\)</span></li>
+<li>ריצה כלולה אם מכפלת הסימנים של חמשת הגורמים היא <span class="math inline">\(+\)</span>:
+<ul>
+<li><span class="math inline">\(ae\)</span>: המכפלה <span class="math inline">\((+)(-)(-)(-)(+)\)</span> שלילית. <strong>לא כלולה</strong></li>
+<li><span class="math inline">\(abcde\)</span>: המכפלה <span class="math inline">\((+)^5\)</span> חיובית. <strong>כלולה</strong></li>
+<li><span class="math inline">\((1)\)</span>: המכפלה <span class="math inline">\((-)^5\)</span> שלילית. <strong>לא כלולה</strong></li>
+</ul></li>
+<li>האליאסים: <span class="math inline">\(A = A \cdot ABCDE = BCDE\)</span> ו-<span class="math inline">\(AB = CDE\)</span>. המילה היחידה באורך 5: <strong>רזולוציה V</strong></li>
+<li>כל 5 האפקטים הראשיים וכל 10 האינטראקציות הזוגיות, בהנחה שאינטראקציות מסדר שלישי ומעלה זניחות</li>
+</ol>
+</div>
+</section>
+</section>
+<section id="סיכום" class="level1">
+<h1>סיכום</h1>
+<section id="מה-יכול-להשתבש" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="מה-יכול-להשתבש">מה יכול להשתבש</h2>
+<ul>
+<li><strong>פירוש אליאס כאילו היה אפקט נקי:</strong> “AD מובהקת” כשבעצם נמדד <span class="math inline">\(AD + BC\)</span>. כותבים במפורש מה האליאסים, ועל סמך מה מכריעים ביניהם</li>
+<li><strong>רזולוציה III בלי לשים לב:</strong> אפקטים ראשיים מתערבבים עם אינטראקציות זוגיות. אם יש אינטראקציה חזקה, אפקט ראשי “יופיע” או “ייעלם” בטעות</li>
+<li><strong>לשכוח את המכפלה של היוצרים:</strong> ב-<span class="math inline">\(2^{k-p}\)</span> עם <span class="math inline">\(p \geq 2\)</span> גם המכפלות נכנסות ליחס המגדיר. בלעדיהן מפספסים אליאסים</li>
+<li><strong>בלי רנדומיזציה:</strong> כמו בניסוי מלא, מגרילים את סדר ההדפסות</li>
+</ul>
+</section>
+<section id="מה-לקחת-מההרצאה" class="level2 smaller">
+<h2 class="smaller anchored" data-anchor-id="מה-לקחת-מההרצאה">מה לקחת מההרצאה</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>השאלה</th>
+<th>התשובה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ניסוי חלקי</td>
+<td>מריצים <span class="math inline">\(2^{k-p}\)</span> מתוך <span class="math inline">\(2^k\)</span> השילובים. בוחרים ריצות לפי <strong>יוצר</strong></td>
+</tr>
+<tr class="even">
+<td>יחס מגדיר</td>
+<td>$I = $ היוצרים <strong>וכל המכפלות שלהם</strong></td>
+</tr>
+<tr class="odd">
+<td>אליאסים</td>
+<td>מכפילים את האפקט בכל מילה ביחס המגדיר, עם <span class="math inline">\(A^2 = I\)</span></td>
+</tr>
+<tr class="even">
+<td>אפקט</td>
+<td><span class="math inline">\(\text{Contrast} / 2^{k-p-1}\)</span> (הדפסה אחת בכל ריצה)</td>
+</tr>
+<tr class="odd">
+<td>רזולוציה</td>
+<td>אורך המילה הקצרה ביותר. III, IV, V</td>
+</tr>
+<tr class="even">
+<td>אליאס גדול?</td>
+<td>מכריעים בעזרת ידע מקצועי ו-<span class="en">heredity</span>, או משלימים את החצי השני (<span class="en">fold-over</span>)</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "הצג/הסתר מצב חשוך");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "הצג/הסתר מצב חשוך");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "הועתק!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "הועתק!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/adisarid\.github\.io\/nanas-tau\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"קוד הניתן לגלילה","output":"פלט הניתן לגלילה"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>ד״ר עדי שריד · הפקולטה להנדסה, אוניברסיטת תל אביב · תשפ״ז</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/adisarid/nanas-tau/blob/main/lectures/11-fractional-factorial.qmd" class="toc-action"><i class="bi bi-github"></i>הצג מקור</a></li><li><a href="https://github.com/adisarid/nanas-tau/issues/new" class="toc-action"><i class="bi empty"></i>דווח על בעיה</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>עודכן לאחרונה: 14.12.2026</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
