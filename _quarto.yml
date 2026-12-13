@@ -61,6 +61,10 @@ website:
             text: "8. רגרסיה לוגיסטית"
           - href: lectures/09-pca.qmd
             text: "9. ניתוח גורמים ראשיים (PCA)"
+          - href: lectures/10-doe.qmd
+            text: "10. תכנון ניסויים (DOE)"
+          - href: lectures/11-fractional-factorial.qmd
+            text: "11. ניסויים חלקיים (DOE, המשך)"
       - text: מחשבונים אונליין
         menu:
           - href: calculators/prediction-intervals.qmd
@@ -76,7 +80,7 @@ website:
         aria-label: GitHub
   page-footer:
     center: "ד״ר עדי שריד · הפקולטה להנדסה, אוניברסיטת תל אביב · תשפ״ז"
-    right: "עודכן לאחרונה: 06.12.2026"   # update on every push to main (see README)
+    right: "עודכן לאחרונה: 14.12.2026"   # update on every push to main (see README)
 
 format:
   html:

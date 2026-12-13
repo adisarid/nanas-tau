@@ -38,6 +38,7 @@ lectures/
   _metadata.yml           shared html + revealjs formats for every lecture
   NN-slug.qmd             one lecture → NN-slug.html + NN-slug-slides.html
   pdf/NN-slug-slides.pdf  printable slide PDF. COMMITTED, made by scripts/slides-pdf.sh
+  images/                photos used in lectures. Openly licensed only (e.g. Wikimedia Commons), credited with author + licence on the slide
 calculators/               online calculators ("מחשבונים אונליין" menu). Client-side JS, no R, no Shiny
   slug.qmd                page: controls + chart in a raw-HTML block, then explanation and formulas
   js/stats.js             shared helpers (seeded RNG, t quantile, simple regression), checked against R
@@ -136,7 +137,8 @@ This order was agreed with Avital and differs from the official syllabus order.
 | 7 | Two-way ANOVA completed from 6 (model, hand calculation, simple effects, blocks, random effects, nested), end-to-end exam-style exercise (audiobook pricing by genre: log transform, one-way, Tukey, two-way, regression, confounding) (Mon 23.11). Logistic regression moved to 8 to fit ~60–65 slides per 3h; if time remains, continue in the lecture 8 deck | accordingly |
 | 8 | Logistic regression part 1 (odds, logit, two-point exercise, OR, MLE, `glm()` output via `summary()`, deviance test, moved from 7; exam-style churn exercise with several predictors and a partial deviance test; spare classification slides: confusion matrix, sensitivity/specificity, precision–recall, ROC/AUC, fraud exercise) and part 2 (multiple predictors, partial deviance test, classification; not written yet) (Mon 30.11) | accordingly |
 | 9 | PCA: covariance/correlation, eigen-decomposition (2×2 by hand), `prcomp()` output, scree plot and stopping rules, biplot, scaling, loadings and communality, prediction from percentiles and from partial observations; exam-style exercise. Simplified to an intuitive level: derivations (Lagrange, full factor model Σ = LL′ + Ψ) are notes-only (Mon 7.12) | accordingly |
-| 10 | Design of experiments | accordingly |
+| 10 | Design of experiments, all examples on 3D printing (warping, surface roughness, hook strength): why factorial vs one-factor-at-a-time, 2² by hand with a contrasts reminder and explicit orthogonality (sign table, column products, A² = I), SS from contrasts, ±1 regression, 2³ and 2^k formulas, single replicate (pooling, normal plot of effects, projection), one exam-style exercise (2² by hand). Starts Mon 14.12 after the end of PCA | accordingly |
+| 11 | Fractional factorials 2^(k-1) and 2^(k-p), moved from 10 (`11-fractional-factorial.qmd`): recap of 2^k, generators, defining relation, aliases, fold-over, resolution, hook-strength example, exam-style exercise (Mon 21.12). Time series starts in the rest of the session | accordingly |
 | 11–12 | Time series & forecasting (the buffer lecture was given up to make room) | accordingly |
 | 13 | Exam review | accordingly |
 | TBD | | Lab: data visualization (content and date still under discussion) |
