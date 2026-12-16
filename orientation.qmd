@@ -1,0 +1,233 @@
+---
+title: "מפת הקורס"
+subtitle: "כל הנושאים במקום אחד: מהתמונה הגדולה ועד השקף הבודד"
+toc: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("R/setup.R")
+source("R/orientation.R")
+```
+
+הדף הזה עוזר להתמצא בחומר. הוא בנוי בשלוש רמות: **פרק** (שאלה גדולה שהקורס עונה עליה), **נושא** (שיטה או רעיון אחד), ו**שקף**. לחצו על פרק כדי לראות את הנושאים שלו, ועל נושא כדי לראות את השקפים. כל שקף מקשר ישר למקום שלו ב**דף הסיכום** של ההרצאה, ואייקון הלוח <i class="bi bi-easel"></i> פותח אותו במצגת.
+
+כשמשלימים חומר, כדאי לקרוא את **דף הסיכום** ולא רק את המצגת. בדף הסיכום יש את ההסברים המלאים, שלא נכנסים לשקפים.
+
+כדי לחזור על סוג מסוים של חומר, סננו לפי סוג השקף. למשל, **תרגיל** מציג רק תרגילים ופתרונות, ו**חישוב ביד** מציג את מה שצריך לדעת לחשב בבחינה בלי מחשב. התיוג נעשה אוטומטית לפי כותרות השקפים, ולכן הוא לא מושלם.
+
+```{r}
+#| label: map
+#| echo: false
+#| output: asis
+pal_css <- paste0("--om-", names(nanas_pal), ":", nanas_pal, ";", collapse = "")
+cat("```{=html}\n")
+cat(sprintf("<style>.om-root{%s}</style>\n", pal_css))
+cat('<div class="om-root">\n')
+cat(build_orientation("R/orientation-map.yml", "lectures", nanas_pal))
+cat("\n</div>\n```\n")
+```
+
+```{=html}
+<style>
+.om-root { --om-border: var(--bs-border-color); margin-top: 1.5rem; }
+.om-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.7rem; height: 1.7rem; border-radius: 50%; flex: none;
+  background: var(--om-c); color: #fff; font-weight: 800; font-size: 0.9rem;
+}
+
+/* Overview cards: one per chapter, in course order */
+.om-cards {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.75rem; margin-bottom: 1.5rem;
+}
+.om-card {
+  display: flex; flex-direction: column; gap: 0.3rem; padding: 0.8rem 0.9rem;
+  border: 1px solid var(--om-border); border-top: 4px solid var(--om-c);
+  border-radius: 0.5rem; text-decoration: none; color: inherit;
+  transition: transform .12s, box-shadow .12s;
+}
+.om-card:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,.12); color: inherit; }
+.om-card strong { font-size: 1.02rem; }
+.om-card span:not(.om-num) { font-size: 0.86rem; color: var(--bs-secondary-color); }
+.om-card .om-card-lec { margin-top: auto; font-size: 0.8rem; }
+
+/* Tools: search, filters, open/close */
+.om-tools {
+  position: sticky; top: 0; z-index: 5; background: var(--bs-body-bg);
+  padding: 0.6rem 0; margin-bottom: 0.75rem; border-bottom: 1px solid var(--om-border);
+  display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center;
+}
+.om-tools #om-search { flex: 1 1 260px; max-width: 420px; }
+.om-filters { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.om-filter {
+  border: 1px solid var(--om-border); background: transparent; color: inherit;
+  border-radius: 999px; padding: 0.15rem 0.7rem; font-size: 0.85rem; cursor: pointer;
+}
+.om-filter.active { background: var(--om-primary); border-color: var(--om-primary); color: #fff; }
+.om-expand { display: flex; gap: 0.35rem; }
+.om-status { width: 100%; margin: 0; font-size: 0.85rem; color: var(--bs-secondary-color); min-height: 1.2em; }
+
+/* Tree */
+.om-block {
+  border: 1px solid var(--om-border); border-inline-start: 5px solid var(--om-c);
+  border-radius: 0.5rem; margin-bottom: 0.75rem; scroll-margin-top: 7rem;
+}
+.om-block > summary {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.7rem;
+  padding: 0.75rem 0.9rem; cursor: pointer; list-style: none;
+}
+.om-block > summary::-webkit-details-marker, .om-topic > summary::-webkit-details-marker { display: none; }
+.om-block > summary::before, .om-topic > summary::before {
+  content: "‹"; display: inline-block; width: 0.8rem; font-weight: 800;
+  transition: transform .15s; color: var(--bs-secondary-color);
+}
+.om-block[open] > summary::before, .om-topic[open] > summary::before { transform: rotate(-90deg); }
+.om-block-name { font-weight: 800; font-size: 1.1rem; }
+.om-block-q { flex-basis: 100%; padding-inline-start: 3.3rem; font-size: 0.9rem; color: var(--bs-secondary-color); }
+.om-topics { padding: 0 0.9rem 0.6rem; }
+.om-soon { padding-inline-start: 2.5rem; color: var(--bs-secondary-color); font-style: italic; }
+
+.om-topic { border-top: 1px dashed var(--om-border); }
+.om-topic > summary {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.6rem;
+  padding: 0.5rem 0.2rem; cursor: pointer; list-style: none;
+}
+.om-topic-name { font-weight: 600; }
+.om-chips { display: inline-flex; gap: 0.3rem; }
+.om-chip {
+  font-size: 0.75rem; padding: 0.05rem 0.5rem; border-radius: 999px; text-decoration: none;
+  background: color-mix(in srgb, var(--om-c) 15%, transparent); color: inherit;
+}
+.om-chip:hover { background: color-mix(in srgb, var(--om-c) 30%, transparent); color: inherit; }
+.om-count { margin-inline-start: auto; font-size: 0.78rem; color: var(--bs-secondary-color); }
+.om-q { margin: 0 1.2rem 0.3rem; font-size: 0.9rem; }
+
+/* Topic refresher: hover card on a closed topic, box inside an open one */
+.om-topic > summary { position: relative; }
+.om-pop {
+  position: absolute; top: calc(100% - 0.2rem); inset-inline-start: 1.2rem; z-index: 20;
+  width: min(480px, 92%); padding: 0.65rem 0.8rem; font-size: 0.88rem; font-weight: 400; line-height: 1.55;
+  background: var(--bs-body-bg); color: var(--bs-body-color);
+  border: 1px solid var(--om-border); border-top: 3px solid var(--om-c); border-radius: 0.5rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,.15);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .12s ease 0s, visibility 0s linear .12s;
+}
+.om-pop strong, .om-explain strong { display: block; font-size: 0.78rem; color: var(--bs-secondary-color); margin-bottom: 0.15rem; }
+.om-topic:not([open]) > summary:hover .om-pop,
+.om-topic:not([open]) > summary:focus-visible .om-pop {
+  opacity: 1; visibility: visible; transition-delay: .3s, .3s;
+}
+@media (hover: none) { .om-pop { display: none; } }
+.om-explain {
+  margin: 0.2rem 1.2rem 0.5rem; padding: 0.55rem 0.75rem; font-size: 0.9rem; line-height: 1.6;
+  background: color-mix(in srgb, var(--om-c) 8%, transparent);
+  border-inline-start: 3px solid var(--om-c); border-radius: 0.35rem;
+}
+.om-explain a { white-space: nowrap; }
+.om-also { margin: 0 1.2rem 0.3rem; font-size: 0.8rem; color: var(--bs-secondary-color); }
+.om-slides { margin: 0 0 0.6rem; padding-inline-start: 2.6rem; }
+.om-slide { padding: 0.12rem 0; font-size: 0.92rem; }
+.om-slide > a:first-child { text-decoration: none; }
+.om-slide > a:first-child:hover { text-decoration: underline; }
+.om-deck { margin-inline-start: 0.4rem; font-size: 0.85rem; color: var(--bs-secondary-color); text-decoration: none; }
+.om-notes-only { margin-inline-start: 0.4rem; font-size: 0.72rem; color: var(--bs-secondary-color); }
+.om-math { direction: ltr; unicode-bidi: isolate; font-family: "Times New Roman", serif; font-style: italic; }
+
+/* Slide kinds */
+.om-badge {
+  display: inline-block; margin-inline-start: 0.35rem; padding: 0 0.4rem; border-radius: 0.3rem;
+  font-size: 0.7rem; font-weight: 600; vertical-align: 0.1em;
+  background: color-mix(in srgb, var(--om-k) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--om-k) 45%, transparent);
+}
+.om-example  { --om-k: var(--om-sky); }
+.om-exercise { --om-k: var(--om-accent); }
+.om-hand     { --om-k: var(--om-yellow); }
+.om-r        { --om-k: var(--om-primary); }
+.om-summary  { --om-k: var(--om-green); }
+.om-filter.om-example, .om-filter.om-exercise, .om-filter.om-hand, .om-filter.om-r, .om-filter.om-summary {
+  border-color: color-mix(in srgb, var(--om-k) 60%, transparent);
+}
+.om-filter.active.om-example, .om-filter.active.om-exercise, .om-filter.active.om-hand,
+.om-filter.active.om-r, .om-filter.active.om-summary { background: var(--om-k); border-color: var(--om-k); }
+.om-slide mark { padding: 0; background: color-mix(in srgb, var(--om-yellow) 40%, transparent); color: inherit; }
+</style>
+
+<script>
+(function () {
+  const root = document.querySelector(".om-root");
+  if (!root) return;
+  const blocks = [...root.querySelectorAll(".om-block")];
+  const search = document.getElementById("om-search");
+  const status = document.getElementById("om-status");
+  const filters = [...root.querySelectorAll(".om-filter")];
+  let kind = "";
+
+  const norm = s => (s || "").toLowerCase().trim();
+
+  function apply() {
+    const q = norm(search.value);
+    const active = q !== "" || kind !== "";
+    let nSlides = 0, nTopics = 0;
+    blocks.forEach(b => {
+      const bHit = q !== "" && b.dataset.search.includes(q);
+      let bVisible = false;
+      const topics = [...b.querySelectorAll(".om-topic")];
+      topics.forEach(t => {
+        const tHit = bHit || (q !== "" && t.dataset.search.includes(q));
+        let tCount = 0;
+        const slides = [...t.querySelectorAll(".om-slide")];
+        // If some slides match the search, show just those; else a topic/chapter match shows all.
+        const direct = q !== "" && slides.some(s => s.dataset.search.includes(q));
+        slides.forEach(s => {
+          const kindOk = kind === "" || s.dataset.kinds.split(" ").includes(kind);
+          const textOk = q === "" || s.dataset.search.includes(q) || (tHit && !direct);
+          const show = kindOk && textOk;
+          s.hidden = !show;
+          if (show) tCount++;
+        });
+        const tShow = !active || tCount > 0;
+        t.hidden = !tShow;
+        if (active) t.open = tShow;
+        if (tShow) { bVisible = true; if (active) { nTopics++; nSlides += tCount; } }
+      });
+      if (!topics.length) bVisible = !active;
+      b.hidden = !bVisible;
+      if (active) b.open = bVisible;
+    });
+    status.textContent = active
+      ? (nSlides ? `נמצאו ${nSlides} שקפים ב-${nTopics} נושאים.` : "לא נמצאו שקפים. נסו מילה אחרת.")
+      : "";
+  }
+
+  function setAll(open) {
+    root.querySelectorAll(".om-block, .om-topic").forEach(d => { if (!d.hidden) d.open = open; });
+  }
+
+  search.addEventListener("input", apply);
+  filters.forEach(f => f.addEventListener("click", () => {
+    kind = f.dataset.kind;
+    filters.forEach(g => g.classList.toggle("active", g === f));
+    apply();
+  }));
+  document.getElementById("om-open").addEventListener("click", () => setAll(true));
+  document.getElementById("om-close").addEventListener("click", () => setAll(false));
+
+  // Overview card -> open its chapter and scroll to it.
+  function openFromHash() {
+    const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.classList.contains("om-block")) { el.hidden = false; el.open = true; el.scrollIntoView({ block: "start" }); }
+  }
+  root.querySelectorAll(".om-card").forEach(c => c.addEventListener("click", e => {
+    e.preventDefault();
+    history.replaceState(null, "", "#" + c.dataset.block);
+    openFromHash();
+  }));
+  openFromHash();
+})();
+</script>
+```

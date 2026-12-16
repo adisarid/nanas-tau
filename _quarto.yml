@@ -65,6 +65,8 @@ website:
             text: "10. תכנון ניסויים (DOE)"
           - href: lectures/11-fractional-factorial.qmd
             text: "11. ניסויים חלקיים (DOE, המשך)"
+      - href: orientation.qmd
+        text: מפת הקורס
       - text: מחשבונים אונליין
         menu:
           - href: calculators/prediction-intervals.qmd
@@ -80,7 +82,7 @@ website:
         aria-label: GitHub
   page-footer:
     center: "ד״ר עדי שריד · הפקולטה להנדסה, אוניברסיטת תל אביב · תשפ״ז"
-    right: "עודכן לאחרונה: 14.12.2026"   # update on every push to main (see README)
+    right: "עודכן לאחרונה: 16.12.2026"   # update on every push to main (see README)
 
 format:
   html:

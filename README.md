@@ -33,6 +33,7 @@ Read this section before you edit anything.
 _quarto.yml               site config, navbar (lecture menu lives here), footer (last-updated date)
 index.qmd                 home page (course info, staff, times)
 lectures.qmd              lecture schedule table, links to notes + slides
+orientation.qmd           course map ("מפת הקורס"): chapter → topic → slide, with search and slide-kind filters
 syllabus.qmd              syllabus summary
 lectures/
   _metadata.yml           shared html + revealjs formats for every lecture
@@ -44,6 +45,8 @@ calculators/               online calculators ("מחשבונים אונליין"
   js/stats.js             shared helpers (seeded RNG, t quantile, simple regression), checked against R
   js/slug.js              one calculator's logic + ECharts drawing
 R/setup.R                 shared ggplot theme (theme_nanas), palette (nanas_pal), seed
+R/orientation.R           builds the course map from the lecture headings (# = section, ## = slide)
+R/orientation-map.yml     hand-written map: chapters → topics → lecture sections
 assets/styles.scss        site theme (Heebo font, RTL fixes for code/figures)
 assets/slides.scss        slide theme (RTL, title slide)
 _templates/               lecture-template.qmd. Not rendered (leading underscore)
@@ -60,7 +63,19 @@ renv/, renv.lock          R package environment
 3. Add it to the `הרצאות` menu in `_quarto.yml` and fill in its row in `lectures.qmd` (links to the `.qmd`, the `-slides.html` and `pdf/NN-slug-slides.pdf`).
 4. Render locally: `quarto render lectures/NN-slug.qmd`, or `quarto preview` while writing.
 5. Export the printable PDF: `scripts/slides-pdf.sh lectures/NN-slug.qmd` (needs Chrome and Node; it reads `_site/`, so render first). Re-run it whenever the slides change.
-6. Commit the `.qmd`, the matching `_freeze/lectures/NN-slug/` folder **and** `lectures/pdf/NN-slug-slides.pdf`.
+6. Add the lecture's `#` sections to `R/orientation-map.yml` and re-render the course map (see below).
+7. Commit the `.qmd`, the matching `_freeze/lectures/NN-slug/` folder **and** `lectures/pdf/NN-slug-slides.pdf`.
+
+### The course map (`orientation.qmd`)
+
+**Every update to the course content must include an update to the course map** (`R/orientation-map.yml` + a re-render of `orientation.qmd`). The map is how students find their way around the material, so it must never lag behind the lectures.
+
+The map is generated from the lecture sources: every `#` heading is a section, every `##` heading a slide, and links go to the notes page (`#id`) and the deck (`-slides.html#/id`). Chapters and topics are curated in `R/orientation-map.yml`; each topic lists the sections it covers (`"NN: # heading exactly as in the .qmd"`, `"NN: intro"` for slides before the first `#`, or `"NN: all"`).
+
+- Rendering stops with a list of any `#` section that is not on the map, so a new or renamed section must be added there.
+- Each topic has `q` (a one-line question) and `explain` (a 2–4 sentence refresher shown on hover and at the top of the open topic). Inline `$math$` there supports sub/superscripts, Greek letters, `\sum` and `\sqrt{}` only (no MathJax on this page). Write a refresher for every new topic, and check existing ones when a lecture changes what it teaches.
+- Slide badges (example, exercise, hand calculation, R output, summary) are guessed from the heading text in `slide_kinds()`.
+- Freeze does not notice lecture changes, so re-render the map explicitly: `quarto render orientation.qmd` (a single-file render always re-executes).
 
 ### Adding an online calculator
 
@@ -82,7 +97,8 @@ Go through this checklist every time. CI only republishes what is committed: it 
    - If shared slide styling or setup changed (`assets/slides.scss`, `assets/mathjax-slides.html`, `lectures/_metadata.yml`, `R/setup.R`), regenerate **all** of them: `quarto render && scripts/slides-pdf.sh`.
    - A forgotten PDF fails silently: the site keeps serving the old one. Don't skip this step.
 3. **Update the last-updated date** in the site footer: `website.page-footer.right` in `_quarto.yml` (`עודכן לאחרונה: DD.MM.YYYY`). Set it to the push date.
-4. **Commit together:** the `.qmd`, its `_freeze/lectures/NN-slug/` folder, `lectures/pdf/NN-slug-slides.pdf` and `_quarto.yml`.
+4. **Update the course map.** Every update to lecture content must include it: add new or renamed `#` sections (and new topics or chapters) to `R/orientation-map.yml`, then `quarto render orientation.qmd` and commit `R/orientation-map.yml` and `_freeze/orientation/`. Do this even if only `##` slides changed: the map lists every slide, and freeze won't refresh it on its own.
+5. **Commit together:** the `.qmd`, its `_freeze/lectures/NN-slug/` folder, `lectures/pdf/NN-slug-slides.pdf` and `_quarto.yml`.
 
 ### Authoring conventions
 
